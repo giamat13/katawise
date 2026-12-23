@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>אנה הלכה קטה?</title>
-<meta name="claude:search" content="משחק חידות בארבעה ממדים. מחפשים חתולה בשם קטה על איים של קוביות, ומסובבים את העולם אל הממד הרביעי, שבו ארבע העונות עומדות זו לצד זו. A four-dimensional voxel puzzle game in Hebrew: walk, push crates and turn a 3D slice of a 4D world (tesseract, hypercube) through winter, spring, summer and autumn to find a cat. Twelve months, a secret one, a puzzle for every day, hints and music.">
+<title>Katawise</title>
+<meta name="claude:search" content="Katawise (אנה הלכה קטה?), a four-dimensional voxel puzzle game in English and Hebrew: walk, push crates and turn a 3D slice of a 4D world (tesseract, hypercube) through winter, spring, summer and autumn to find a cat. Twelve months, a secret one, a puzzle for every day, hints and music. משחק חידות בארבעה ממדים, באנגלית ובעברית, עם חתולה בשם קטה.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Handjet:wght@500;700&display=swap">
@@ -18,6 +18,7 @@
   --display: 'Handjet', 'Secular One', Arial, sans-serif;
   --book: 'Frank Ruhl Libre', 'David Libre', David, serif;
   --gap: max(16px, env(safe-area-inset-right, 0px));
+  --side: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --top: max(14px, env(safe-area-inset-top, 0px));
   --bot: max(16px, env(safe-area-inset-bottom, 0px));
 }
@@ -112,7 +113,7 @@ button:focus-visible,
 #where {
   position: absolute;
   top: var(--top);
-  right: var(--gap);
+  inset-inline-start: var(--side);
   font: 500 24px/1.1 var(--display);
   background: rgba(7, 34, 43, 0.72);
   padding: 9px 14px 10px;
@@ -128,7 +129,7 @@ button:focus-visible,
 #tools {
   position: absolute;
   top: var(--top);
-  left: max(16px, env(safe-area-inset-left, 0px));
+  inset-inline-end: var(--side);
   display: flex;
   gap: 6px;
 }
@@ -295,8 +296,25 @@ claude-share {
 #title claude-share {
   position: fixed;
   top: var(--top);
-  left: max(16px, env(safe-area-inset-left, 0px));
+  inset-inline-end: var(--side);
   pointer-events: auto;
+}
+
+/* English and Hebrew: on the title and in the calendar */
+#lang {
+  position: fixed;
+  top: var(--top);
+  inset-inline-start: var(--side);
+  display: none;
+  min-height: 46px;
+  padding: 4px 16px 6px;
+  font-size: 22px;
+  background: rgba(7, 34, 43, 0.72);
+  color: var(--paper);
+}
+[data-mode='title'] #lang,
+#year:not([hidden]) ~ #lang {
+  display: block;
 }
 
 /* title */
@@ -325,6 +343,9 @@ claude-share {
   margin: 0;
   letter-spacing: 0;
   text-shadow: 0 3px 0 var(--ink);
+}
+[lang='en'] #title h1 {
+  font-size: clamp(66px, min(12.5vw, 17vh), 128px);
 }
 #title p {
   font-size: clamp(19px, 2.3vw, 24px);
@@ -539,9 +560,14 @@ button.quiet {
     height: 44px;
   }
   #names span {
+    flex-direction: column;
     font-size: 17px;
     padding: 2px 5px 3px;
-    gap: 3px;
+    gap: 1px;
+  }
+  [lang='en'] #names span {
+    font-size: 15px;
+    padding: 2px 4px 3px;
   }
   #names svg {
     width: 13px;
@@ -617,8 +643,9 @@ button.quiet {
     width: 122px;
     height: 122px;
   }
-  #title h1 {
-    font-size: 44px;
+  #title h1,
+  [lang='en'] #title h1 {
+    font-size: 50px;
   }
   #title p {
     margin: 4px 0 10px;
@@ -650,7 +677,7 @@ button.quiet {
 </style>
 </head>
 <body data-mode="title">
-<canvas id="view" tabindex="0" aria-label="אי של קוביות. חיצים כדי ללכת, רווח כדי לסובב לממד הרביעי."></canvas>
+<canvas id="view" tabindex="0" data-a="view" aria-label="An island of blocks. Arrows to walk, space to turn into the fourth dimension."></canvas>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="i-paw" viewBox="0 0 24 24"><path d="M12 11.2c-2.9 0-5.6 3-5.6 5.6 0 1.9 1.4 2.8 3 2.8 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.6 0 3-.9 3-2.8 0-2.600-2.700-5.600-5.600-5.600z"/><ellipse cx="5" cy="10.700" rx="1.900" ry="2.500"/><ellipse cx="9.300" cy="6.500" rx="2" ry="2.700"/><ellipse cx="14.700" cy="6.500" rx="2" ry="2.700"/><ellipse cx="19" cy="10.700" rx="1.900" ry="2.500"/></symbol>
@@ -668,43 +695,44 @@ button.quiet {
   <div id="names" aria-hidden="true"></div>
   <div id="where"><b id="month"></b> <span id="steps"></span></div>
   <div id="tools">
-    <button id="b-hint" title="רמז (H)" aria-label="רמז"><svg><use href="#i-paw"/></svg></button>
-    <button id="b-undo" title="צעד אחורה (Z)" aria-label="צעד אחורה"><svg><use href="#i-undo"/></svg></button>
-    <button id="b-again" title="מהתחלה (R)" aria-label="להתחיל את החודש מחדש"><svg><use href="#i-again"/></svg></button>
-    <button id="b-sound" title="צליל (M)" aria-label="צליל"><svg><use id="u-sound" href="#i-sound"/></svg></button>
-    <button id="b-year" title="השנה (Esc)" aria-label="לוח השנה"><svg><use href="#i-year"/></svg></button>
+    <button id="b-hint" data-tip="hintKey" data-a="hint" aria-label="Hint"><svg><use href="#i-paw"/></svg></button>
+    <button id="b-undo" data-tip="undoKey" data-a="undo" aria-label="One step back"><svg><use href="#i-undo"/></svg></button>
+    <button id="b-again" data-tip="againKey" data-a="again" aria-label="Start the month over"><svg><use href="#i-again"/></svg></button>
+    <button id="b-sound" data-tip="soundKey" data-a="sound" aria-label="Sound"><svg><use id="u-sound" href="#i-sound"/></svg></button>
+    <button id="b-year" data-tip="calendarKey" data-a="calendar" aria-label="Calendar"><svg><use href="#i-year"/></svg></button>
   </div>
-  <button id="dial" aria-label="לסובב אל הממד הרביעי"><canvas id="dialc"></canvas><span id="dialk">רווח</span></button>
+  <button id="dial" data-a="dial" aria-label="Turn into the fourth dimension"><canvas id="dialc"></canvas><span id="dialk" data-t="space">Space</span></button>
 </div>
 <p id="say" role="status" aria-live="polite"></p>
 
-<section id="title" aria-label="מסך פתיחה">
+<section id="title" data-a="titleScreen" aria-label="Title screen">
   <claude-share></claude-share>
   <div id="titlebox">
-    <h1>אנה הלכה קטה?</h1>
-    <p>משחק חתולים בארבעה ממדים</p>
-    <div class="row"><button id="go" class="main">לצאת לחפש</button><button id="today">החידה של היום</button><button id="toyear">לוח השנה</button></div>
+    <h1 data-t="title">Katawise</h1>
+    <p data-t="sub">A cat game in four dimensions</p>
+    <div class="row"><button id="go" class="main">Go find her</button><button id="today" data-t="today">Today’s puzzle</button><button id="toyear" data-t="calendar">Calendar</button></div>
     <p id="todayn"></p>
   </div>
 </section>
 
-<section id="won" aria-label="סוף החודש" hidden>
+<section id="won" data-a="won" aria-label="The end of the month" hidden>
   <h2 id="wonline"></h2>
-  <ul><li id="m-cat"><svg><use href="#i-paw"/></svg><span>קטה</span></li><li id="m-yarn"><svg><use href="#i-yarn"/></svg><span>צמר</span></li><li id="m-par"><svg><use href="#i-star"/></svg><span>הכי קצר</span></li></ul>
+  <ul><li id="m-cat"><svg><use href="#i-paw"/></svg><span data-t="badgeCat">Kata</span></li><li id="m-yarn"><svg><use href="#i-yarn"/></svg><span data-t="badgeYarn">Yarn</span></li><li id="m-par"><svg><use href="#i-star"/></svg><span data-t="badgePar">Shortest</span></li></ul>
   <p id="wonsteps"></p>
-  <div id="route" role="img" aria-label="הדרך שלכם בין העונות"></div>
-  <div class="row"><button id="next" class="main"></button><button id="retry">עוד פעם</button><button id="copy" class="quiet">העתקת התוצאה</button><button id="home" class="quiet">מסך הפתיחה</button></div>
+  <div id="route" role="img" data-a="route" aria-label="Your way through the seasons"></div>
+  <div class="row"><button id="next" class="main"></button><button id="retry" data-t="retry">Again</button><button id="copy" class="quiet" data-t="copy">Copy result</button><button id="home" class="quiet" data-t="titleScreen">Title screen</button></div>
 </section>
 
-<section id="year" aria-label="לוח השנה" hidden>
+<section id="year" data-a="calendar" aria-label="Calendar" hidden>
   <div id="wheelbox"></div>
   <p id="rule"></p>
   <p id="fact"></p>
-  <p id="keys"><kbd>חיצים</kbd> הולכים, <kbd>רווח</kbd> מסובב, <kbd>Z</kbd> צעד אחורה, <kbd>R</kbd> מהתחלה, <kbd>H</kbd> רמז, <kbd>M</kbd> צליל</p>
-  <div class="row"><button id="yback" class="main">חזרה</button><button id="yhome">מסך הפתיחה</button></div>
+  <p id="keys"></p>
+  <div class="row"><button id="yback" class="main">Close</button><button id="yhome" data-t="titleScreen">Title screen</button></div>
 </section>
+<button id="lang" lang="he">עברית</button>
 
-<section id="fail" hidden><h2>הדפדפן הזה לא מצליח להציג תלת־ממד</h2><p>המשחק צריך WebGL 2. נסו דפדפן מעודכן, או הפעילו האצת חומרה בהגדרות.</p></section>
+<section id="fail" hidden><h2 data-t="fail">This browser can’t show 3D</h2><p data-t="failHow">The game needs WebGL 2. Try an up-to-date browser, or turn on hardware acceleration in its settings.</p></section>
 
 <script>
 /* ---------------------------------------------------------------
@@ -1335,7 +1363,7 @@ const LEVELS = [
   },
 ];
 
-/* Shortest answers, found by the solver: [to Kata, to Kata with the yarn]. Written by tools/pars.js. */
+/* Shortest answers, found by the solver: [to Kata, to Kata with the yarn]. Written by tools/months.js. */
 const PARS = {
   tishrei: [9, 13],
   cheshvan: [23, 25],
@@ -1760,6 +1788,7 @@ class Engine {
     });
     canvas.addEventListener('webglcontextrestored', () => {
       this.lost = false;
+      this.T = null; // what was drawn into went with the old context
       this.setup();
       this.onrestore && this.onrestore();
     });
@@ -2923,6 +2952,78 @@ const YARN_COL = [
   '#ffffff',
 ].map(hex);
 
+/* The title is a sculpture that reads one word from inside a season, and another across the seasons. */
+const TITLE_CELL = 0.182;
+const TITLE = {
+  en: [
+    [
+      '###..###...####...########...####..',
+      '###..###..######..########..######.',
+      '###.###..###..###.########.###..###',
+      '######...###..###....###...###..###',
+      '#####....###..###....###...###..###',
+      '####.....########....###...########',
+      '#####....########....###...########',
+      '######...###..###....###...###..###',
+      '###.###..###..###....###...###..###',
+      '###..###.###..###....###...###..###',
+      '###..###.###..###....###...###..###',
+    ],
+    [
+      '###.....###.###..######..#######',
+      '###.....###.###.########.#######',
+      '###.....###.###.###..###.###....',
+      '###.....###.###.###......###....',
+      '###..#..###.###.#######..######.',
+      '###.###.###.###.########.######.',
+      '###.###.###.###..#######.######.',
+      '###########.###......###.###....',
+      '###########.###.###..###.###....',
+      '.####.####..###.########.#######',
+      '..##...##...###..######..#######',
+    ],
+  ],
+  he: [
+    [
+      '#######.....#####....#.....##',
+      '#########...#####...###...###',
+      '#########...#####...####..###',
+      '.......##.....###....###..###',
+      '.......###....###....########',
+      '.#.....###....###....#######.',
+      '###....###....###...###.###..',
+      '###....###....###...###.####.',
+      '###....###....###...##...###.',
+      '###....###.######..###....###',
+      '###....###.######..###....###',
+    ],
+    [
+      '#######.....##..####....#########',
+      '#########...###.#####...#########',
+      '#########...###.######..#########',
+      '.......###..###....###.........##',
+      '.......###..###....###.........##',
+      '.#.....###..###....###..##....###',
+      '###....###..###....##...###...###',
+      '###....###..###...###...###..####',
+      '###....###..########....###.####.',
+      '###....###..#######.....###.###..',
+      '###....###..######......###..#...',
+      '........................###......',
+      '........................###......',
+      '........................##.......',
+    ],
+  ],
+};
+/* Each word is cut through by the slice that shows the other one. The cut is clean where it falls between two letters:
+   how far that gap is from the middle of the word. */
+const titleGap = lang =>
+  TITLE[lang].map(M => {
+    const n = M[0].length,
+      gaps = [...M[0]].map((_, k) => k + 0.5 - n / 2).filter((_, k) => M.every(row => row[k] === '.'));
+    return gaps.sort((a, b) => Math.abs(a) - Math.abs(b))[0] * TITLE_CELL;
+  });
+
 function buildModels() {
   const B = new Boxes(1400),
     R = {},
@@ -3181,43 +3282,15 @@ function buildModels() {
       B.add(-0.12, 0.12, 1.99, 2.012, -0.12, 0.12, -0.12, 0.12, c, M.GLOW, 0, 0.5);
     });
   });
-  /* ---- one sculpture that reads אנה from inside a season and קטה across the seasons ---- */
-  def('letters', () => {
-    const A = [
-      '#######.....#####....#.....##',
-      '#########...#####...###...###',
-      '#########...#####...####..###',
-      '.......##.....###....###..###',
-      '.......###....###....########',
-      '.#.....###....###....#######.',
-      '###....###....###...###.###..',
-      '###....###....###...###.####.',
-      '###....###....###...##...###.',
-      '###....###.######..###....###',
-      '###....###.######..###....###',
-    ];
-    const Q = [
-      '#######.....##..####....#########',
-      '#########...###.#####...#########',
-      '#########...###.######..#########',
-      '.......###..###....###.........##',
-      '.......###..###....###.........##',
-      '.#.....###..###....###..##....###',
-      '###....###..###....##...###...###',
-      '###....###..###...###...###..####',
-      '###....###..########....###.####.',
-      '###....###..#######.....###.###..',
-      '###....###..######......###..#...',
-      '........................###......',
-      '........................###......',
-      '........................##.......',
-    ];
-    const s = 0.182,
+  /* ---- the title ---- */
+  const sculpture = lang => () => {
+    const s = TITLE_CELL,
       W = hex('#fffdf6'),
       E = hex('#ff6a4d'),
       E2 = hex('#e8452f');
-    [A, Q].forEach((M, f) => {
-      const n = M[0].length;
+    TITLE[lang].forEach((M, f) => {
+      const n = M[0].length,
+        reach = 0.16 + Math.abs(titleGap(lang)[1 - f]); // as far as the other word's cut, at least
       M.forEach((row, r) => {
         for (let k = 0; k < n; k++)
           if (row[k] === '#') {
@@ -3225,7 +3298,7 @@ function buildModels() {
               b = a + s,
               y1 = (11 - r) * s,
               y0 = y1 - s,
-              keep = 0.16 + Math.pow(rnd(), 1.6) * 2.9,
+              keep = reach + Math.pow(rnd(), 1.6) * 2.9,
               front = 0.2;
             const e = (r + k) % 2 ? E : E2;
             if (f === 0) {
@@ -3238,7 +3311,8 @@ function buildModels() {
           }
       });
     });
-  });
+  };
+  for (const lang in TITLE) def('letters-' + lang, sculpture(lang));
   /* ---- the sea of clouds under the island ---- */
   def('clouds', () => {
     for (let i = 0; i < 34; i++) {
@@ -4088,113 +4162,396 @@ class Sound {
 }
 
 /* ---------------------------------------------------------------
-   Words. [square brackets] are drawn as a key. Lines that name a key have a
-   second version for touch screens.
+   Words, in English and in Hebrew. TXT is the language in use.
+   [square brackets] are drawn as a key. A line that names a key has
+   a second version for touch screens.
    --------------------------------------------------------------- */
-const MONTHS = {
-  tishrei: 'תשרי',
-  cheshvan: 'חשוון',
-  kislev: 'כסלו',
-  tevet: 'טבת',
-  shvat: 'שבט',
-  adar: 'אדר',
-  nisan: 'ניסן',
-  iyar: 'אייר',
-  sivan: 'סיוון',
-  tammuz: 'תמוז',
-  av: 'אב',
-  elul: 'אלול',
-  adarb: 'אדר ב׳',
-};
-const SEASON = ['חורף', 'אביב', 'קיץ', 'סתיו'];
-const RULE = 'הדרך חסומה? עוברים לעונה שבה היא פתוחה, מתקדמים, וחוזרים לעונה של קטה.';
 const touchy = () =>
   document.body.classList.contains('touch') || (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches);
 const K2 = (keys, touch) => ({ keys, touch });
 
-/* Said once in the whole game, the first time it happens. */
-const COMMON = {
-  edge: 'פה נגמר העולם. בכיוון הזה, לפחות.',
-  water: 'המים קרים. כל המים, תמיד, לדעת קטה.',
-  yarn: 'כדור צמר. היא משאירה אותם בכוונה.',
-  climb: 'ארגז שנתקע הוא מדרגה.',
-  pushw: 'הארגז עבר עונה. מישהו שם יופתע.',
-  splash: 'ארגז במים הוא גשר.',
-  plate: 'השער פתוח כל עוד משהו יושב על הכפתור.',
-  gate: 'השער סגור. הכפתור שלו נמצא במקום אחר בשנה.',
-  here: 'קטה יושבת בדיוק כאן, רק בעונה אחרת.',
-};
-/* The first month teaches the one idea of the game. Every line is the next thing to do, worked out from where
-   you stand and from the solver's way to the cat, and it stays on the screen until it is done. */
-const COACH = {
-  toWall: K2('קטה יושבת מעבר לקיר. [חיצים] כדי ללכת אליה.', 'קטה יושבת מעבר לקיר. החליקו על המסך כדי ללכת אליה.'),
-  shut: K2('בסתיו הקיר סגור. [רווח] מראה את אותו מקום בכל העונות.', 'בסתיו הקיר סגור. געו בעיגול למטה, ותראו את אותו מקום בכל העונות.'),
-  stripes: K2('כל פס הוא עונה, ואתם עומדים בסתיו. [→] פעם אחת, אל החורף.', 'כל פס הוא עונה, ואתם עומדים בסתיו. החליקו פעם אחת אל החורף.'),
-  enter: K2('עכשיו אתם בחורף. שוב [רווח], כדי להיכנס אליו.', 'עכשיו אתם בחורף. געו שוב בעיגול, כדי להיכנס אליו.'),
-  gap: 'אותו מקום, בחורף. פה יש פתח בקיר. לכו דרכו.',
-  ghost: 'קטה השקופה מראה איפה היא יושבת בסתיו. לכו עד אליה.',
-  here: K2('קטה יושבת בדיוק כאן, אבל בסתיו. עוד פעם [רווח].', 'קטה יושבת בדיוק כאן, אבל בסתיו. עוד פעם העיגול.'),
-  cat: 'הנה היא, בפס של הסתיו. לכו אליה.',
-  last: key => K2('הנה היא, בפס של הסתיו. [' + key + '], והגעתם.', 'הנה היא, בפס של הסתיו. צעד אחד, והגעתם.'),
-  past: 'עברתם את הקיר. עכשיו פשוט לכו אליה.',
-  other: ['', 'גם באביב הקיר סגור.', 'גם בקיץ הקיר סגור.'],
-  toWinter: 'הפתח בקיר נמצא בחורף. לכו אל הפס הלבן.',
-  toAutumn: 'קטה בסתיו. לכו אל הפס הכתום.',
-  turn: K2('[רווח] מראה את כל העונות.', 'העיגול מראה את כל העונות.'),
-  back: K2('שוב [רווח], כדי להיכנס לעונה הזאת.', 'געו שוב בעיגול, כדי להיכנס לעונה הזאת.'),
-  follow: 'לכו לפי העקבות.',
-};
-const WORDS = {
-  tishrei: {
-    start: ['הבית היה נעול, וקטה יצאה בכל זאת.'],
-    end: 'הקיר לא זז. הלכתם מסביב לו, דרך החורף.',
-  },
-  cheshvan: {
-    start: ['שלושה קירות. כל אחד מהם פתוח בעונה אחרת.', K2('נתקעתם? [H], או הכף למעלה, מראים את הצעד הבא.', 'נתקעתם? הכף למעלה מראה את הצעד הבא.')],
-    wall: K2('הקיר הזה פתוח בעונה אחרת. [רווח], ולחפש אותה.', 'הקיר הזה פתוח בעונה אחרת. העיגול, ולחפש אותה.'),
-    turned: ['מי זה שם, ארבע עונות מפה? זה אתם.', 'אל תנופפו. גם הם ינופפו.'],
-    end: 'הלכתם שנה שלמה ימינה. זה לא אמור לעבוד.',
-  },
-  kislev: {
-    start: ['מדרגה של קובייה אחת זה בסדר. שתיים זה כבר טיפוס.', 'לרדת אפשר מכל גובה. לחתולים זה ברור.'],
-    turned: ['אפשר גם לגרור את העיגול לאט, ולהציץ למה שיש באמצע.'],
-    end: 'היא נחתה על הרגליים. גם אתם, בערך.',
-  },
-  tevet: { start: ['זאת לא קטה. זה רק המקום שלה, בעונה אחרת.'], end: 'אי באמצע אגם. היא לא נרטבה, והיא לא תסביר.' },
-  shvat: {
-    start: ['יש פה ארגז. זה מסביר למה היא עברה פה.', 'לדחוף אפשר. למשוך אי אפשר.'],
-    end: 'הגובה עובר איתכם בין העונות. זה לא היה כתוב בשום מקום.',
-  },
-  adar: { start: ['הנהר קפוא רק עכשיו. בשאר השנה הוא רטוב, כמקובל.'], end: 'בדיוק ככה היא עברה. רק בלי הארגז.' },
-  nisan: { start: ['שער באביב, והכפתור שלו בסתיו. מי שתכנן את זה היה כנראה חתול.'], end: 'השער לא עצר אותה. אף שער לא עצר אותה אף פעם.' },
-  iyar: {
-    start: ['על כל עמוד גבוה, אם מחכים מספיק, מופיעה חתולה.', 'ארגז אחד, ושנה שלמה ללכת סביבו.'],
-    end: 'היא ראתה הכול מלמעלה. היה לה מה להגיד, והיא שתקה.',
-  },
-  sivan: { start: ['שני ארגזים. אף אחד מהם לא איפה שצריך.'], end: 'היא הייתה נכנסת לארגז, אבל אתם עמדתם עליו.' },
-  tammuz: { start: ['בקיץ הנהר יבש. מישהו שתה אותו, ויש חשודה.'], end: 'היא מכחישה. השפם רטוב.' },
-  av: { start: ['סגור מימין. סגור משמאל. סגור מקדימה.', 'נשאר כיוון אחד.'], end: 'גם היא הייתה צריכה לחשוב פה רגע. בערך רגע.' },
-  elul: {
-    start: ['הבית. הדלת נעולה. החלון סגור. היא בפנים.', 'עכשיו אתם יודעים איך היא עושה את זה.'],
-    door: ['באביב הדלת פתוחה. ניקיון של פסח.', 'הרהיטים זזים בין העונות. כולם יודעים מי מזיז אותם.'],
-    end: '',
-  },
-  adarb: { start: ['חודש שקיים רק לפעמים. היא מכירה אותו היטב.'], end: 'זה החודש הכי קשה בשנה, וברוב השנים הוא לא קורה בכלל.' },
-};
-const FACT = 'אָנָה וקָטָה הם השמות האמיתיים של שני הכיוונים בממד הרביעי. המתמטיקאי צ׳ארלס הינטון המציא אותם במאה ה־19.';
+const TEXT = {
+  en: {
+    dir: 'ltr',
+    title: 'Katawise',
+    other: { lang: 'he', name: 'עברית' },
+    space: 'Space',
+    ana: 'ana',
+    kata: 'kata',
+    season: ['Winter', 'Spring', 'Summer', 'Autumn'],
+    months: {
+      tishrei: 'Tishrei',
+      cheshvan: 'Cheshvan',
+      kislev: 'Kislev',
+      tevet: 'Tevet',
+      shvat: 'Shevat',
+      adar: 'Adar',
+      nisan: 'Nisan',
+      iyar: 'Iyar',
+      sivan: 'Sivan',
+      tammuz: 'Tammuz',
+      av: 'Av',
+      elul: 'Elul',
+      adarb: 'Adar II',
+      adara: 'Adar I',
+    },
+    date: (day, month) => day + ' ' + month,
 
-/* One line for every day of the week. The week gets harder as it goes. */
-const WEEK = [
-  'יום ראשון. חידה קצרה, כדי לא להבהיל אף אחד.',
-  'יום שני. יש ארגז. תמיד יש ארגז.',
-  'יום שלישי. פעמיים כי טוב, ופעם אחת קצת רחוק.',
-  'אמצע השבוע. מפה זה רק מסתבך.',
-  'יום חמישי. שני ארגזים, ואף אחד מהם לא עוזר.',
-  'יום שישי. השער נסגר מוקדם.',
-  'שבת. יש לכם זמן, וזה טוב, כי תצטרכו אותו.',
-];
-const DAY_END = ['נתראה מחר. היא לא מבטיחה כלום.', 'היא תהיה פה גם מחר. או איפשהו.', 'זה הספיק לה להיום.'];
-const MORE_END = ['היא הלכה. כרגיל. בכיוון הרגיל.', 'היא כבר בחידה הבאה.', 'היא ראתה שבאתם, ולכן הלכה.'];
+    /* fixed words on the page: data-t, data-a and data-tip in page.html name them */
+    page: {
+      view: 'An island of blocks. Arrows to walk, space to turn into the fourth dimension.',
+      hint: 'Hint',
+      hintKey: 'Hint (H)',
+      undo: 'One step back',
+      undoKey: 'One step back (Z)',
+      again: 'Start the month over',
+      againKey: 'Start over (R)',
+      sound: 'Sound',
+      soundKey: 'Sound (M)',
+      calendar: 'Calendar',
+      calendarKey: 'Calendar (Esc)',
+      dial: 'Turn into the fourth dimension',
+      space: 'Space',
+      titleScreen: 'Title screen',
+      title: 'Katawise',
+      sub: 'A cat game in four dimensions',
+      today: 'Today’s puzzle',
+      won: 'The end of the month',
+      badgeCat: 'Kata',
+      badgeYarn: 'Yarn',
+      badgePar: 'Shortest',
+      route: 'Your way through the seasons',
+      retry: 'Again',
+      copy: 'Copy result',
+      fail: 'This browser can’t show 3D',
+      failHow: 'The game needs WebGL 2. Try an up-to-date browser, or turn on hardware acceleration in its settings.',
+    },
+    keys: '[Arrows] walk, [Space] turns, [Z] steps back, [R] starts over, [H] gives a hint, [M] is sound',
+    go: { first: 'Go find her', more: 'Keep looking', again: 'Again, from Tishrei' },
+    solved: name => name + '. Solved.',
+    steps: n => (n === 1 ? '1 step' : n + ' steps'),
+    best: (n, yarn) => n + ' steps. It can’t be done in fewer' + (yarn ? ', yarn included.' : '.'),
+    could: (n, goal, yarn) => n + ' steps. It can be done in ' + goal + (yarn ? ', yarn included.' : '.'),
+    next: { day: 'Another puzzle', month: name => 'On to ' + name, year: 'To the calendar' },
+    copy: { done: 'Copied', blocked: 'Copying was blocked' },
+    result: (name, n, goal) => ['Katawise, ' + name, n + ' steps, shortest ' + goal],
+    yarnCount: n => n + ' of 12',
+    found: ', found',
+    now: 'Now',
+    wheel: 'The months of the year',
+    back: { game: 'Back to the game', title: 'Close' },
+    rule: 'Way blocked? Go to a season where it’s open, walk on, and come back to the season Kata is in.',
+    fact: 'The year here is the Hebrew one, so it begins in autumn. Ana and kata are the real names of the two directions in the fourth dimension. The mathematician Charles Hinton came up with them in the 19th century.',
+
+    newcomer: 'First time here? The month of Tishrei teaches the idea in a minute. It’s in the calendar.',
+    stuck: K2('Stuck? [H], or the paw above, shows the next step.', 'Stuck? The paw above shows the next step.'),
+    turnNext: K2('Next step: [Space].', 'Next step: the dial below.'),
+    tooDeep: 'That’s too deep for a hint. Try going back a few steps.',
+    noWay: K2(
+      'You can’t reach her from here any more. [Z] takes back a step.',
+      'You can’t reach her from here any more. The arrow above takes back a step.',
+    ),
+    finale: ['Kata is back home.', 'She acts as if nothing happened.'],
+    allYarn: 'You found all the yarn. A month has opened that wasn’t there before.',
+    moreYarn: n =>
+      (n === 1 ? 'One more ball of yarn is' : n + ' more balls of yarn are') + ' out there in the fourth dimension. She knows exactly where.',
+
+    /* said once in the whole game, the first time it happens */
+    common: {
+      edge: 'The world ends here. In this direction, anyway.',
+      water: 'The water’s cold. All water is, always, if you ask Kata.',
+      yarn: 'A ball of yarn. She leaves them on purpose.',
+      climb: 'A crate that won’t budge is a step.',
+      pushw: 'The crate went into another season. Someone there is in for a surprise.',
+      splash: 'A crate in the water is a bridge.',
+      plate: 'The gate stays open as long as something sits on the button.',
+      gate: 'The gate is shut. Its button is somewhere else in the year.',
+      here: 'Kata is sitting right here, only in another season.',
+    },
+    /* The first month teaches the one idea of the game. Every line is the next thing to do, worked out from where
+       you stand and from the solver's way to the cat, and it stays on the screen until it is done. */
+    coach: {
+      toWall: K2('Kata is on the other side of the wall. [Arrows] to walk to her.', 'Kata is on the other side of the wall. Swipe to walk to her.'),
+      shut: K2(
+        'In autumn the wall is shut. [Space] shows this same spot in all the seasons.',
+        'In autumn the wall is shut. Tap the dial below to see this same spot in all the seasons.',
+      ),
+      stripes: K2(
+        'Each stripe is a season, and you are standing in autumn. [→] once, into winter.',
+        'Each stripe is a season, and you are standing in autumn. Swipe once, into winter.',
+      ),
+      enter: K2('Now you are in winter. [Space] again, to go in.', 'Now you are in winter. Tap the dial again, to go in.'),
+      gap: 'The same spot, in winter. Here the wall has a gap. Go through it.',
+      ghost: 'The see-through Kata marks where she sits in autumn. Walk to her.',
+      here: K2(
+        'Kata is sitting right here, only in autumn. [Space] once more.',
+        'Kata is sitting right here, only in autumn. Tap the dial once more.',
+      ),
+      cat: 'There she is, on the autumn stripe. Walk to her.',
+      last: key =>
+        K2('There she is, on the autumn stripe. [' + key + '] and you’re there.', 'There she is, on the autumn stripe. One step, and you’re there.'),
+      past: 'You got past the wall. Now just walk to her.',
+      other: ['', 'The wall is shut in spring too.', 'The wall is shut in summer too.'],
+      toWinter: 'The gap is in winter. Walk to the white stripe.',
+      toAutumn: 'Kata is in autumn. Walk to the orange stripe.',
+      turn: K2('[Space] shows all the seasons.', 'The dial shows all the seasons.'),
+      back: K2('[Space] again, to go into this season.', 'Tap the dial again, to go into this season.'),
+      follow: 'Follow the paw prints.',
+    },
+    words: {
+      tishrei: { start: ['The house was locked, and Kata got out anyway.'], end: 'The wall never moved. You went around it, by way of winter.' },
+      cheshvan: {
+        start: [
+          'Three walls. Each one is open in a different season.',
+          K2('Stuck? [H], or the paw above, shows the next step.', 'Stuck? The paw above shows the next step.'),
+        ],
+        wall: K2(
+          'This wall is open in some other season. [Space], and go find it.',
+          'This wall is open in some other season. Tap the dial, and go find it.',
+        ),
+        turned: ['Who’s that, four seasons away? That’s you.', 'Don’t wave. They’ll wave back.'],
+        end: 'You kept going right for a whole year. That’s not supposed to work.',
+      },
+      kislev: {
+        start: ['One block up is a step. Two is climbing.', 'You can drop from any height. Cats take this for granted.'],
+        turned: ['You can also drag the dial slowly, and peek at what’s in between.'],
+        end: 'She landed on her feet. So did you, roughly.',
+      },
+      tevet: {
+        start: ['That’s not Kata. It’s only her spot, in another season.'],
+        end: 'An island in the middle of a lake. She’s dry, and she won’t explain.',
+      },
+      shvat: {
+        start: ['There’s a crate here. That explains why she came this way.', 'You can push. You can’t pull.'],
+        end: 'Your height comes along from one season to the next. Nobody wrote that down anywhere.',
+      },
+      adar: {
+        start: ['The river is frozen only now. The rest of the year it’s wet, as rivers tend to be.'],
+        end: 'That’s exactly how she crossed. Minus the crate.',
+      },
+      nisan: {
+        start: ['A gate in spring, and its button in autumn. Whoever planned this was probably a cat.'],
+        end: 'The gate didn’t stop her. No gate has ever stopped her.',
+      },
+      iyar: {
+        start: ['On every tall pillar, if you wait long enough, a cat appears.', 'One crate, and a whole year to walk around it.'],
+        end: 'She saw everything from up there. She had notes, and kept them to herself.',
+      },
+      sivan: {
+        start: ['Two crates. Neither of them is where you need it.'],
+        end: 'She would have climbed into the crate, but you were standing on it.',
+      },
+      tammuz: { start: ['In summer the river is dry. Somebody drank it, and there’s a suspect.'], end: 'She denies it. Her whiskers are wet.' },
+      av: {
+        start: ['Blocked on the right. Blocked on the left. Blocked in front.', 'That leaves one more direction.'],
+        end: 'She had to think for a moment here too. About a moment.',
+      },
+      elul: {
+        start: ['The house. The door is locked. The window is closed. She’s inside.', 'Now you know how she does it.'],
+        door: ['In spring the door is open. Spring cleaning.', 'The furniture moves between seasons. Everyone knows who moves it.'],
+        end: '',
+      },
+      adarb: {
+        start: ['A month that exists only in some years. She knows it well.'],
+        end: 'This is the hardest month of the year, and most years it doesn’t happen at all.',
+      },
+    },
+    /* daily puzzles: one line for every day of the week, which gets harder as it goes */
+    puzzle: no => 'Puzzle ' + no,
+    puzzleStart: (no, all, level) => 'Puzzle ' + no + ' of ' + all + '. Level ' + level + ' of 7.',
+    week: [
+      'Sunday. A short one, so nobody gets scared off.',
+      'Monday. There’s a crate. There’s always a crate.',
+      'Tuesday. It isn’t far. It just isn’t in a straight line.',
+      'The middle of the week. From here on it only gets more tangled.',
+      'Thursday. Two crates, and neither of them is any help.',
+      'Friday. The gate closes early.',
+      'Saturday. You’ve got time, which is good, because you’ll need it.',
+    ],
+    dayEnd: ['See you tomorrow. She makes no promises.', 'She’ll be here tomorrow too. Or somewhere.', 'That was enough for her today.'],
+    moreEnd: ['She left. As usual. In the usual direction.', 'She’s already in the next puzzle.', 'She saw you coming, so she went.'],
+  },
+
+  he: {
+    dir: 'rtl',
+    title: 'אנה הלכה קטה?',
+    other: { lang: 'en', name: 'English' },
+    space: 'רווח',
+    ana: 'אנה',
+    kata: 'קטה',
+    season: ['חורף', 'אביב', 'קיץ', 'סתיו'],
+    months: {
+      tishrei: 'תשרי',
+      cheshvan: 'חשוון',
+      kislev: 'כסלו',
+      tevet: 'טבת',
+      shvat: 'שבט',
+      adar: 'אדר',
+      nisan: 'ניסן',
+      iyar: 'אייר',
+      sivan: 'סיוון',
+      tammuz: 'תמוז',
+      av: 'אב',
+      elul: 'אלול',
+      adarb: 'אדר ב׳',
+      adara: 'אדר א׳',
+    },
+    date: (day, month) => letters(day) + ' ב' + month,
+
+    page: {
+      view: 'אי של קוביות. חיצים כדי ללכת, רווח כדי לסובב לממד הרביעי.',
+      hint: 'רמז',
+      hintKey: 'רמז (H)',
+      undo: 'צעד אחורה',
+      undoKey: 'צעד אחורה (Z)',
+      again: 'להתחיל את החודש מחדש',
+      againKey: 'מהתחלה (R)',
+      sound: 'צליל',
+      soundKey: 'צליל (M)',
+      calendar: 'לוח השנה',
+      calendarKey: 'השנה (Esc)',
+      dial: 'לסובב אל הממד הרביעי',
+      space: 'רווח',
+      titleScreen: 'מסך הפתיחה',
+      title: 'אנה הלכה קטה?',
+      sub: 'משחק חתולים בארבעה ממדים',
+      today: 'החידה של היום',
+      won: 'סוף החודש',
+      badgeCat: 'קטה',
+      badgeYarn: 'צמר',
+      badgePar: 'הכי קצר',
+      route: 'הדרך שלכם בין העונות',
+      retry: 'עוד פעם',
+      copy: 'העתקת התוצאה',
+      fail: 'הדפדפן הזה לא מצליח להציג תלת־ממד',
+      failHow: 'המשחק צריך WebGL 2. נסו דפדפן מעודכן, או הפעילו האצת חומרה בהגדרות.',
+    },
+    keys: '[חיצים] הולכים, [רווח] מסובב, [Z] צעד אחורה, [R] מהתחלה, [H] רמז, [M] צליל',
+    go: { first: 'לצאת לחפש', more: 'להמשיך לחפש', again: 'שוב, מתשרי' },
+    solved: name => name + '. נפתרה.',
+    steps: n => (n === 1 ? 'צעד אחד' : n + ' צעדים'),
+    best: (n, yarn) => n + ' צעדים. אי אפשר לקצר' + (yarn ? ', עם הצמר.' : '.'),
+    could: (n, goal, yarn) => n + ' צעדים. אפשר ב־' + goal + (yarn ? ', עם הצמר.' : '.'),
+    next: { day: 'עוד חידה', month: name => 'ל' + name, year: 'ללוח השנה' },
+    copy: { done: 'הועתק', blocked: 'ההעתקה נחסמה' },
+    result: (name, n, goal) => ['אנה הלכה קטה? ' + name, n + ' צעדים, הכי קצר ' + goal],
+    yarnCount: n => n + ' מתוך 12',
+    found: ', נמצאה',
+    now: 'עכשיו',
+    wheel: 'חודשי השנה',
+    back: { game: 'חזרה למשחק', title: 'סגירה' },
+    rule: 'הדרך חסומה? עוברים לעונה שבה היא פתוחה, מתקדמים, וחוזרים לעונה של קטה.',
+    fact: 'אָנָה וקָטָה הם השמות האמיתיים של שני הכיוונים בממד הרביעי. המתמטיקאי צ׳ארלס הינטון המציא אותם במאה ה־19.',
+
+    newcomer: 'פעם ראשונה פה? חודש תשרי מלמד את הרעיון בדקה. הוא מחכה בלוח השנה.',
+    stuck: K2('נתקעתם? [H], או הכף למעלה, מראים את הצעד הבא.', 'נתקעתם? הכף למעלה מראה את הצעד הבא.'),
+    turnNext: K2('הצעד הבא: [רווח].', 'הצעד הבא: העיגול למטה.'),
+    tooDeep: 'זה עמוק מדי בשביל רמז. נסו לחזור כמה צעדים.',
+    noWay: K2('מפה כבר אי אפשר להגיע אליה. [Z] מחזיר צעד.', 'מפה כבר אי אפשר להגיע אליה. החץ למעלה מחזיר צעד.'),
+    finale: ['קטה חזרה הביתה.', 'היא מתנהגת כאילו כלום לא קרה.'],
+    allYarn: 'אספתם את כל הצמר. נפתח חודש שלא היה שם קודם.',
+    moreYarn: n => (n === 1 ? 'נשאר עוד כדור צמר אחד' : 'נשארו עוד ' + n + ' כדורי צמר') + ' בממד הרביעי. היא יודעת בדיוק איפה.',
+
+    common: {
+      edge: 'פה נגמר העולם. בכיוון הזה, לפחות.',
+      water: 'המים קרים. כל המים, תמיד, לדעת קטה.',
+      yarn: 'כדור צמר. היא משאירה אותם בכוונה.',
+      climb: 'ארגז שנתקע הוא מדרגה.',
+      pushw: 'הארגז עבר עונה. מישהו שם יופתע.',
+      splash: 'ארגז במים הוא גשר.',
+      plate: 'השער פתוח כל עוד משהו יושב על הכפתור.',
+      gate: 'השער סגור. הכפתור שלו נמצא במקום אחר בשנה.',
+      here: 'קטה יושבת בדיוק כאן, רק בעונה אחרת.',
+    },
+    coach: {
+      toWall: K2('קטה יושבת מעבר לקיר. [חיצים] כדי ללכת אליה.', 'קטה יושבת מעבר לקיר. החליקו על המסך כדי ללכת אליה.'),
+      shut: K2('בסתיו הקיר סגור. [רווח] מראה את אותו מקום בכל העונות.', 'בסתיו הקיר סגור. געו בעיגול למטה, ותראו את אותו מקום בכל העונות.'),
+      stripes: K2('כל פס הוא עונה, ואתם עומדים בסתיו. [→] פעם אחת, אל החורף.', 'כל פס הוא עונה, ואתם עומדים בסתיו. החליקו פעם אחת אל החורף.'),
+      enter: K2('עכשיו אתם בחורף. שוב [רווח], כדי להיכנס אליו.', 'עכשיו אתם בחורף. געו שוב בעיגול, כדי להיכנס אליו.'),
+      gap: 'אותו מקום, בחורף. פה יש פתח בקיר. לכו דרכו.',
+      ghost: 'קטה השקופה מראה איפה היא יושבת בסתיו. לכו עד אליה.',
+      here: K2('קטה יושבת בדיוק כאן, אבל בסתיו. עוד פעם [רווח].', 'קטה יושבת בדיוק כאן, אבל בסתיו. עוד פעם העיגול.'),
+      cat: 'הנה היא, בפס של הסתיו. לכו אליה.',
+      last: key => K2('הנה היא, בפס של הסתיו. [' + key + '], והגעתם.', 'הנה היא, בפס של הסתיו. צעד אחד, והגעתם.'),
+      past: 'עברתם את הקיר. עכשיו פשוט לכו אליה.',
+      other: ['', 'גם באביב הקיר סגור.', 'גם בקיץ הקיר סגור.'],
+      toWinter: 'הפתח בקיר נמצא בחורף. לכו אל הפס הלבן.',
+      toAutumn: 'קטה בסתיו. לכו אל הפס הכתום.',
+      turn: K2('[רווח] מראה את כל העונות.', 'העיגול מראה את כל העונות.'),
+      back: K2('שוב [רווח], כדי להיכנס לעונה הזאת.', 'געו שוב בעיגול, כדי להיכנס לעונה הזאת.'),
+      follow: 'לכו לפי העקבות.',
+    },
+    words: {
+      tishrei: { start: ['הבית היה נעול, וקטה יצאה בכל זאת.'], end: 'הקיר לא זז. הלכתם מסביב לו, דרך החורף.' },
+      cheshvan: {
+        start: [
+          'שלושה קירות. כל אחד מהם פתוח בעונה אחרת.',
+          K2('נתקעתם? [H], או הכף למעלה, מראים את הצעד הבא.', 'נתקעתם? הכף למעלה מראה את הצעד הבא.'),
+        ],
+        wall: K2('הקיר הזה פתוח בעונה אחרת. [רווח], ולחפש אותה.', 'הקיר הזה פתוח בעונה אחרת. העיגול, ולחפש אותה.'),
+        turned: ['מי זה שם, ארבע עונות מפה? זה אתם.', 'אל תנופפו. גם הם ינופפו.'],
+        end: 'הלכתם שנה שלמה ימינה. זה לא אמור לעבוד.',
+      },
+      kislev: {
+        start: ['מדרגה של קובייה אחת זה בסדר. שתיים זה כבר טיפוס.', 'לרדת אפשר מכל גובה. לחתולים זה ברור.'],
+        turned: ['אפשר גם לגרור את העיגול לאט, ולהציץ למה שיש באמצע.'],
+        end: 'היא נחתה על הרגליים. גם אתם, בערך.',
+      },
+      tevet: { start: ['זאת לא קטה. זה רק המקום שלה, בעונה אחרת.'], end: 'אי באמצע אגם. היא לא נרטבה, והיא לא תסביר.' },
+      shvat: {
+        start: ['יש פה ארגז. זה מסביר למה היא עברה פה.', 'לדחוף אפשר. למשוך אי אפשר.'],
+        end: 'הגובה עובר איתכם בין העונות. זה לא היה כתוב בשום מקום.',
+      },
+      adar: { start: ['הנהר קפוא רק עכשיו. בשאר השנה הוא רטוב, כמקובל.'], end: 'בדיוק ככה היא עברה. רק בלי הארגז.' },
+      nisan: { start: ['שער באביב, והכפתור שלו בסתיו. מי שתכנן את זה היה כנראה חתול.'], end: 'השער לא עצר אותה. אף שער לא עצר אותה אף פעם.' },
+      iyar: {
+        start: ['על כל עמוד גבוה, אם מחכים מספיק, מופיעה חתולה.', 'ארגז אחד, ושנה שלמה ללכת סביבו.'],
+        end: 'היא ראתה הכול מלמעלה. היה לה מה להגיד, והיא שתקה.',
+      },
+      sivan: { start: ['שני ארגזים. אף אחד מהם לא איפה שצריך.'], end: 'היא הייתה נכנסת לארגז, אבל אתם עמדתם עליו.' },
+      tammuz: { start: ['בקיץ הנהר יבש. מישהו שתה אותו, ויש חשודה.'], end: 'היא מכחישה. השפם רטוב.' },
+      av: { start: ['סגור מימין. סגור משמאל. סגור מקדימה.', 'נשאר כיוון אחד.'], end: 'גם היא הייתה צריכה לחשוב פה רגע. בערך רגע.' },
+      elul: {
+        start: ['הבית. הדלת נעולה. החלון סגור. היא בפנים.', 'עכשיו אתם יודעים איך היא עושה את זה.'],
+        door: ['באביב הדלת פתוחה. ניקיון של פסח.', 'הרהיטים זזים בין העונות. כולם יודעים מי מזיז אותם.'],
+        end: '',
+      },
+      adarb: { start: ['חודש שקיים רק לפעמים. היא מכירה אותו היטב.'], end: 'זה החודש הכי קשה בשנה, וברוב השנים הוא לא קורה בכלל.' },
+    },
+    puzzle: no => 'חידה ' + no,
+    puzzleStart: (no, all, level) => 'חידה ' + no + ' מתוך ' + all + '. רמה ' + level + ' מתוך 7.',
+    week: [
+      'יום ראשון. חידה קצרה, כדי לא להבהיל אף אחד.',
+      'יום שני. יש ארגז. תמיד יש ארגז.',
+      'יום שלישי. פעמיים כי טוב, ופעם אחת קצת רחוק.',
+      'אמצע השבוע. מפה זה רק מסתבך.',
+      'יום חמישי. שני ארגזים, ואף אחד מהם לא עוזר.',
+      'יום שישי. השער נסגר מוקדם.',
+      'שבת. יש לכם זמן, וזה טוב, כי תצטרכו אותו.',
+    ],
+    dayEnd: ['נתראה מחר. היא לא מבטיחה כלום.', 'היא תהיה פה גם מחר. או איפשהו.', 'זה הספיק לה להיום.'],
+    moreEnd: ['היא הלכה. כרגיל. בכיוון הרגיל.', 'היא כבר בחידה הבאה.', 'היא ראתה שבאתם, ולכן הלכה.'],
+  },
+};
+
+let LANG = 'en',
+  TXT = TEXT.en;
+/* choose a language and write it into everything fixed on the page */
+function speak(lang) {
+  LANG = TEXT[lang] ? lang : 'en';
+  TXT = TEXT[LANG];
+  const html = document.documentElement,
+    each = (what, put) => document.querySelectorAll('[data-' + what + ']').forEach(e => put(e, TXT.page[e.getAttribute('data-' + what)]));
+  html.lang = LANG;
+  html.dir = TXT.dir;
+  document.title = TXT.title;
+  each('t', (e, text) => (e.textContent = text));
+  each('a', (e, text) => e.setAttribute('aria-label', text));
+  each('tip', (e, text) => (e.title = text));
+  const b = document.getElementById('lang');
+  b.textContent = TXT.other.name;
+  b.lang = TXT.other.lang;
+}
 
 /* ---------------------------------------------------------------
    A puzzle for every day. A program searched for these and solved each one, so
@@ -4682,10 +5039,14 @@ function dayLevel(no, date) {
     id: 'day',
     no,
     date: date || '',
-    name: date ? hebrewDate(new Date(date + 'T12:00')) : 'חידה ' + no,
+    get name() {
+      return date ? hebrewDate(new Date(date + 'T12:00')) : TXT.puzzle(no);
+    },
     maps,
     par: +par,
-    words: { start: [date ? WEEK[t] : 'חידה ' + no + ' מתוך ' + BANK_N + '. רמה ' + (t + 1) + ' מתוך 7.'], end: (date ? DAY_END : MORE_END)[no % 3] },
+    get words() {
+      return { start: [date ? TXT.week[t] : TXT.puzzleStart(no, BANK_N, t + 1)], end: (date ? TXT.dayEnd : TXT.moreEnd)[no % 3] };
+    },
   };
 }
 const localDate = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -4708,14 +5069,39 @@ const letters = n => {
   const a = n === 15 ? 'טו' : n === 16 ? 'טז' : ['', 'י', 'כ', 'ל'][(n / 10) | 0] + ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'][n % 10];
   return a.length === 1 ? a + '׳' : a.slice(0, -1) + '״' + a.slice(-1);
 };
-function hebrewDate(d) {
+/* A day in the Hebrew calendar, as the browser knows it. The names it gives, and the months of this game. */
+const HEBREW = {
+  תשרי: 'tishrei',
+  חשוון: 'cheshvan',
+  חשון: 'cheshvan',
+  מרחשוון: 'cheshvan',
+  כסלו: 'kislev',
+  טבת: 'tevet',
+  שבט: 'shvat',
+  אדר: 'adar',
+  אדרא: 'adara',
+  אדרב: 'adarb',
+  ניסן: 'nisan',
+  אייר: 'iyar',
+  סיוון: 'sivan',
+  סיון: 'sivan',
+  תמוז: 'tammuz',
+  אב: 'av',
+  אלול: 'elul',
+};
+function hebrewDay(d) {
   try {
     const p = new Intl.DateTimeFormat('he-u-ca-hebrew-nu-latn', { day: 'numeric', month: 'long' }).formatToParts(d),
       g = k => (p.find(q => q.type === k) || {}).value,
-      n = parseInt(g('day'), 10);
-    if (n > 0 && g('month')) return letters(n) + ' ב' + g('month');
+      day = parseInt(g('day'), 10),
+      month = HEBREW[g('month').replace(/[׳'"״\s]/g, '')];
+    if (day > 0 && month) return { day, month };
   } catch (e) {}
-  return d.getDate() + '.' + (d.getMonth() + 1);
+  return null;
+}
+function hebrewDate(d) {
+  const h = hebrewDay(d);
+  return h ? TXT.date(h.day, TXT.months[h.month]) : d.getDate() + '.' + (d.getMonth() + 1);
 }
 
 /* ---------------------------------------------------------------
@@ -4739,7 +5125,7 @@ const KID = 1.12,
 
 const Save = {
   key: 'ana-halcha-kata',
-  d: { done: {}, days: {}, bank: {}, sound: true, last: 0, met: {} },
+  d: { done: {}, days: {}, bank: {}, sound: true, last: 0, met: {}, lang: 'en' },
   load() {
     try {
       const t = JSON.parse(localStorage.getItem(this.key));
@@ -4820,17 +5206,34 @@ class Game {
     this.intro = CALM ? 1 : 0;
     this.caps = [];
     this.say('');
-    {
-      const d = todayLevel();
-      $('today').textContent = 'החידה של היום';
-      $('todayn').textContent = d.name + ((Save.d.days || {})[d.date] ? '. נפתרה.' : '');
-    }
-    const n = Save.d.last,
-      any = LEVELS.slice(0, 12).filter(d => Save.d.done[d.id]).length;
-    this.finished = any >= 12;
-    $('go').textContent = this.finished ? 'שוב, מתשרי' : any ? 'להמשיך לחפש' : 'לצאת לחפש';
-    this.goto = this.finished ? 0 : clamp(n, 0, 11);
+    this.any = LEVELS.slice(0, 12).filter(d => Save.d.done[d.id]).length;
+    this.finished = this.any >= 12;
+    this.goto = this.finished ? 0 : clamp(Save.d.last, 0, 11);
+    this.labels();
     this.camSnap();
+  }
+  /* the words that depend on where you are */
+  labels() {
+    if (this.mode === 'title') {
+      const d = todayLevel();
+      $('todayn').textContent = (Save.d.days || {})[d.date] ? TXT.solved(d.name) : d.name;
+      $('go').textContent = this.finished ? TXT.go.again : this.any ? TXT.go.more : TXT.go.first;
+      return;
+    }
+    $('month').textContent = this.day ? this.def.name : TXT.months[this.def.id];
+    this.count();
+  }
+  /* the other language, without losing your place */
+  speak(lang) {
+    speak(lang);
+    Save.d.lang = LANG;
+    Save.put();
+    this.labels();
+    this.say('');
+    this.caps = [];
+    this.coachAt = '';
+    if (!$('year').hidden) this.year.show();
+    $('lang').focus({ preventScroll: true });
   }
   /* i: a month (0..12), or a daily puzzle made by dayLevel() */
   open(i, opt) {
@@ -4866,8 +5269,7 @@ class Game {
     this.idle = 0;
     this.cat = { mode: 'sit', look: 0, blinkAt: this.time + 2 };
     this.orbit = { yaw: 0, pitch: 0, zoom: 1 };
-    $('month').textContent = day ? def.name : MONTHS[def.id];
-    this.count();
+    this.labels();
     this.intro = CALM || o.state ? 1 : 0;
     this.camSnap(!fresh);
     if (!CALM && !o.state) this.cam.dist *= 1.35;
@@ -4876,13 +5278,13 @@ class Game {
     this.say('');
     this.coachAt = '';
     this.opening = true;
-    const lost = day && !Save.d.done.tishrei ? ['פעם ראשונה פה? חודש תשרי מלמד את הרעיון בדקה. הוא מחכה בלוח השנה.'] : [];
+    const lost = day && !Save.d.done.tishrei ? [TXT.newcomer] : [];
     if (!o.state) lost.concat(this.words().start || []).forEach((t, k) => this.say(t, k ? 'later' : 'now'));
     $('view').focus({ preventScroll: true });
     this.keepHot();
   }
   words() {
-    return this.def.words || WORDS[this.def.id] || {};
+    return this.def.words || TXT.words[this.def.id] || {};
   }
   place(s) {
     const L = this.L,
@@ -4904,7 +5306,7 @@ class Game {
     }
   }
   count() {
-    $('steps').textContent = this.steps === 1 ? 'צעד אחד' : this.steps + ' צעדים';
+    $('steps').textContent = TXT.steps(this.steps);
     $('b-undo').disabled = !this.hist.length;
   }
 
@@ -4926,14 +5328,7 @@ class Game {
   }
   showCap(t) {
     const p = $('say');
-    p.textContent = '';
-    for (const s of t.split(/(\[[^\]]+\])/)) {
-      if (s[0] === '[') {
-        const k = document.createElement('kbd');
-        k.textContent = s.slice(1, -1);
-        p.append(k);
-      } else p.append(s);
-    }
+    keyed(p, t);
     p.style.width = '';
     const q = document.createRange();
     q.selectNodeContents(p);
@@ -4950,7 +5345,7 @@ class Game {
   }
   once(key) {
     const W = this.words(),
-      t = W[key] || (COMMON[key] && !Save.d.met[key] ? COMMON[key] : null);
+      t = W[key] || (TXT.common[key] && !Save.d.met[key] ? TXT.common[key] : null);
     if (!t || this.said[key]) return;
     this.said[key] = 1;
     if (key === 'wall') this.wakeDial(6);
@@ -5335,16 +5730,14 @@ class Game {
     $('m-yarn').className = r.yarn ? 'got' : '';
     $('m-par').className = r.par ? 'got' : '';
     const goal = r.yarn ? r.goalY : r.goal;
-    $('wonsteps').textContent = r.par
-      ? r.steps + ' צעדים. אי אפשר לקצר' + (r.yarn ? ', עם הצמר.' : '.')
-      : r.steps + ' צעדים. אפשר ב־' + goal + (r.yarn ? ', עם הצמר.' : '.');
+    $('wonsteps').textContent = r.par ? TXT.best(r.steps, r.yarn) : TXT.could(r.steps, goal, r.yarn);
     $('route').innerHTML = r.seen
       .slice(0, 40)
-      .map(w => `<i class="s${w}" title="${SEASON[w]}"></i>`)
+      .map(w => `<i class="s${w}" title="${TXT.season[w]}"></i>`)
       .join('');
     $('copy').hidden = !this.day;
-    $('copy').textContent = 'העתקת התוצאה';
-    $('next').textContent = this.day ? 'עוד חידה' : this.idx < 11 ? 'ל' + MONTHS[LEVELS[this.idx + 1].id] : 'ללוח השנה';
+    $('copy').textContent = TXT.page.copy;
+    $('next').textContent = this.day ? TXT.next.day : this.idx < 11 ? TXT.next.month(TXT.months[LEVELS[this.idx + 1].id]) : TXT.next.year;
     $('home').hidden = !this.day;
     $('next').focus({ preventScroll: true });
   }
@@ -5362,15 +5755,14 @@ class Game {
   copy() {
     const r = this.result,
       t = [
-        'אנה הלכה קטה? ' + this.def.name,
-        r.steps + ' צעדים, הכי קצר ' + r.goal,
+        ...TXT.result(this.def.name, r.steps, r.goal),
         r.seen
           .slice(0, 40)
           .map(w => ['⬜', '🟩', '🟨', '🟧'][w])
           .join(''),
       ].join('\n'),
       ok = v => {
-        $('copy').textContent = v ? 'הועתק' : 'ההעתקה נחסמה';
+        $('copy').textContent = v ? TXT.copy.done : TXT.copy.blocked;
       };
     try {
       navigator.clipboard.writeText(t).then(
@@ -5394,10 +5786,7 @@ class Game {
       all = n >= 12;
     this.setMode('end');
     this.say('');
-    const T = ['קטה חזרה הביתה.', 'היא מתנהגת כאילו כלום לא קרה.'];
-    if (all) T.push('אספתם את כל הצמר. נפתח חודש שלא היה שם קודם.');
-    else T.push((n === 11 ? 'נשאר עוד כדור צמר אחד' : 'נשארו עוד ' + (12 - n) + ' כדורי צמר') + ' בממד הרביעי. היא יודעת בדיוק איפה.');
-    T.forEach((q, i) => this.say(q, i ? 'later' : 'now'));
+    [...TXT.finale, all ? TXT.allYarn : TXT.moreYarn(12 - n)].forEach((q, i) => this.say(q, i ? 'later' : 'now'));
     this.endT = 0;
     this.snd.purr(9);
   }
@@ -5408,11 +5797,7 @@ class Game {
     $('b-hint').classList.remove('wake');
     const r = solve(this.L, this.s, { limit: 300000 });
     if (!r.path) {
-      this.say(
-        r.gaveUp
-          ? 'זה עמוק מדי בשביל רמז. נסו לחזור כמה צעדים.'
-          : K2('מפה כבר אי אפשר להגיע אליה. [Z] מחזיר צעד.', 'מפה כבר אי אפשר להגיע אליה. החץ למעלה מחזיר צעד.'),
-      );
+      this.say(r.gaveUp ? TXT.tooDeep : TXT.noWay);
       $('b-undo').classList.add('wake');
       setTimeout(() => $('b-undo').classList.remove('wake'), 2600);
       this.snd.bump();
@@ -5422,7 +5807,7 @@ class Game {
     if (r.path[0] === 4) {
       this.trail = [];
       this.wakeDial(4);
-      this.say(K2('הצעד הבא: [רווח].', 'הצעד הבא: העיגול למטה.'));
+      this.say(TXT.turnNext);
       return;
     }
     this.track(r.path);
@@ -5455,7 +5840,7 @@ class Game {
       if (!this.trail.length && this.trailTurn) this.wakeDial(4);
     } else this.trail = [];
   }
-  /* The first month explains itself, one instruction at a time (see COACH). */
+  /* The first month explains itself, one instruction at a time (see coach in words.js). */
   coach() {
     if (this.idx !== 0 || this.mode !== 'play' || this.anim || this.intro < 1 || this.cat.mode !== 'sit' || this.peek !== undefined) return;
     const L = this.L,
@@ -5495,7 +5880,7 @@ class Game {
       there = x === cellX(L, L.cat) && cellZ(L, s.c) === cellZ(L, L.cat),
       past = x > 3,
       turn = p[0] === 4,
-      C = COACH;
+      C = TXT.coach;
     if (there) Save.d.met.here = 1;
     if (!s.r) {
       if (!turn) return w === 3 ? (past ? C.past : C.toWall) : w === 0 ? (x < 3 ? C.gap : C.ghost) : C.follow;
@@ -5824,6 +6209,10 @@ class Game {
     on('go', () => {
       this.snd.click();
       this.leave(() => this.open(this.goto));
+    });
+    on('lang', () => {
+      this.snd.click();
+      this.speak(TXT.other.lang);
     });
     on('toyear', () => {
       this.snd.click();
@@ -6208,7 +6597,7 @@ class Game {
     if (this.mode === 'play' && this.idx !== 0 && this.idle > 45 && !this.nudged) {
       this.nudged = true;
       $('b-hint').classList.add('wake');
-      this.say(K2('נתקעתם? [H], או הכף למעלה, מראים את הצעד הבא.', 'נתקעתם? הכף למעלה מראה את הצעד הבא.'), 'later');
+      this.say(TXT.stuck, 'later');
     }
     if (this.mode === 'end') this.years(dt);
     this.camMove(dt);
@@ -6279,8 +6668,18 @@ class Game {
       title = this.L === this.home,
       an = this.U;
     C.put('clouds', T(-(an * 0.55) % 40, 0, 0, 0, 0, 0, 1, 1, 1), null, true);
-    if (title)
-      things.push({ name: 'letters', x: 0 + V.x, y: 3.15 + Math.sin(t * 0.8) * 0.07 - (1 - this.intro) * 9, z: 1.0, w: Math.round(V.w), once: true });
+    if (title) {
+      const [gx, gw] = titleGap(LANG),
+        k = sn * sn;
+      things.push({
+        name: 'letters-' + LANG,
+        x: V.x - gx * k,
+        y: 3.15 + Math.sin(t * 0.8) * 0.07 - (1 - this.intro) * 9,
+        z: 1.0,
+        w: Math.round(V.w) - gw * (1 - k),
+        once: true,
+      });
+    }
     /* the kid, and the kid a year away, and the kid two years away */
     const sq = V.squash || 0,
       br = Math.sin(t * 2.6) * 0.012,
@@ -6532,7 +6931,7 @@ class Game {
       const p = M4.pt(F.vp, u, L.ground[cellAt(L, x, z, w)] - 0.6, z + 0.5),
         b = e.lastChild,
         c = (k ? '' : 'me ') + (w === cat ? 'cat' : '');
-      if (b.textContent !== SEASON[w]) b.textContent = SEASON[w];
+      if (b.textContent !== TXT.season[w]) b.textContent = TXT.season[w];
       if (e.className !== c) e.className = c;
       e.style.transform = 'translate(' + (((p[0] + 1) / 2) * W).toFixed(1) + 'px,' + (((1 - p[1]) / 2) * H).toFixed(1) + 'px) translate(-50%,-50%)';
     }
@@ -6662,8 +7061,8 @@ class Game {
     g.fillStyle = '#fbfdfc';
     const rr = S * 0.432;
     for (const [name, k] of [
-      ['אנה', 1],
-      ['קטה', -1],
+      [TXT.ana, 1],
+      [TXT.kata, -1],
     ]) {
       const a = -this.theta - 0,
         X = Math.sin(this.theta) * rr * k,
@@ -6693,6 +7092,18 @@ class Game {
   }
 }
 const near = a => Math.atan2(Math.sin(a), Math.cos(a));
+
+/* a sentence with keys in it */
+function keyed(p, text) {
+  p.textContent = '';
+  for (const s of text.split(/(\[[^\]]+\])/)) {
+    if (s[0] === '[') {
+      const k = document.createElement('kbd');
+      k.textContent = s.slice(1, -1);
+      p.append(k);
+    } else p.append(s);
+  }
+}
 
 /* ---------------- the year: twelve months, and sometimes one more ---------------- */
 class YearWheel {
@@ -6725,29 +7136,7 @@ class YearWheel {
       ['#f7d679', '#f0c75f', '#e8b84a'],
     ];
     let h = '';
-    let now = -1;
-    try {
-      const m = new Intl.DateTimeFormat('he-u-ca-hebrew', { month: 'long' }).format(new Date()).replace(/[׳'"״\s]/g, '');
-      now = {
-        תשרי: 0,
-        חשוון: 1,
-        חשון: 1,
-        מרחשוון: 1,
-        כסלו: 2,
-        טבת: 3,
-        שבט: 4,
-        אדר: 5,
-        אדרא: 5,
-        אדרב: 12,
-        ניסן: 6,
-        אייר: 7,
-        סיוון: 8,
-        סיון: 8,
-        תמוז: 9,
-        אב: 10,
-        אלול: 11,
-      }[m];
-    } catch (e) {}
+    const today = hebrewDay(new Date()) || {};
     LEVELS.slice(0, 12).forEach((d, i) => {
       const a = i * D,
         m = a + D / 2,
@@ -6756,32 +7145,33 @@ class YearWheel {
         [x, y] = pt(214, m),
         [mx, my] = pt(150, m),
         [nx, ny] = pt(292, m),
-        here = now === i;
+        here = today.month === d.id || (today.month === 'adara' && d.id === 'adar');
       h +=
-        `<g ${ok ? `role="button" tabindex="0" data-i="${i}"` : 'class="shut"'} aria-label="${MONTHS[d.id]}${done ? ', נמצאה' : ''}"><path class="s" d="${arc(112, 270, a + 0.008, m + D / 2 - 0.008)}" fill="${col[(i / 3) | 0][i % 3]}"/><text x="${x}" y="${y}">${MONTHS[d.id]}</text>` +
+        `<g ${ok ? `role="button" tabindex="0" data-i="${i}"` : 'class="shut"'} aria-label="${TXT.months[d.id]}${done ? TXT.found : ''}"><path class="s" d="${arc(112, 270, a + 0.008, m + D / 2 - 0.008)}" fill="${col[(i / 3) | 0][i % 3]}"/><text x="${x}" y="${y}">${TXT.months[d.id]}</text>` +
         (done
           ? `<svg x="${mx - (done.yarn ? 25 : 13)}" y="${my - 13}" width="26" height="26" fill="#07222b"><use href="#i-paw"/></svg>` +
             (done.yarn
               ? `<svg x="${mx - -1}" y="${my - 13}" width="26" height="26" fill="rgb(${YARN_COL[i]})" color="rgb(${YARN_COL[i]})"><use href="#i-yarn"/></svg>`
               : '')
           : '') +
-        (here ? `<circle cx="${nx}" cy="${ny}" r="7" fill="#ff5747"><title>עכשיו</title></circle>` : '') +
+        (here ? `<circle cx="${nx}" cy="${ny}" r="7" fill="#ff5747"><title>${TXT.now}</title></circle>` : '') +
         '</g>';
     });
     const s = 6 * D;
     if (all) {
       const [x, y] = pt(318, s);
-      h += `<g role="button" tabindex="0" data-i="12" aria-label="אדר ב׳"><path class="s" d="${arc(112, 296, s - 0.055, s + 0.055)}" fill="#07222b" stroke="#ffbe4d" stroke-width="4"/><text x="${x}" y="${y}" style="fill:#ffbe4d">אדר ב׳</text></g>`;
+      h += `<g role="button" tabindex="0" data-i="12" aria-label="${TXT.months.adarb}"><path class="s" d="${arc(112, 296, s - 0.055, s + 0.055)}" fill="#07222b" stroke="#ffbe4d" stroke-width="4"/><text x="${x}" y="${y}" style="fill:#ffbe4d">${TXT.months.adarb}</text></g>`;
     } else
       h += `<path d="M${pt(112, s)}L${pt(140, s + 0.02)}L${pt(168, s - 0.018)}L${pt(200, s + 0.02)}L${pt(236, s - 0.012)}L${pt(270, s + 0.006)}" fill="none" stroke="#07222b" stroke-width="5" stroke-linejoin="round"/>`;
     const n = g.yarns();
-    h += `<circle r="100" fill="#0f4a57"/><svg x="-34" y="-62" width="68" height="68" fill="#ffbe4d" color="#ffbe4d"><use href="#i-yarn"/></svg><text y="36" style="fill:#fbfdfc;font-size:40px">${n} מתוך 12</text>`;
-    $('wheelbox').innerHTML = `<svg viewBox="-330 -330 660 660" role="group" aria-label="חודשי השנה">${h}</svg>`;
+    h += `<circle r="100" fill="#0f4a57"/><svg x="-34" y="-62" width="68" height="68" fill="#ffbe4d" color="#ffbe4d"><use href="#i-yarn"/></svg><text y="36" style="fill:#fbfdfc;font-size:40px">${TXT.yarnCount(n)}</text>`;
+    $('wheelbox').innerHTML = `<svg viewBox="-330 -330 660 660" role="group" aria-label="${TXT.wheel}">${h}</svg>`;
     $('year').hidden = false;
     $('yhome').hidden = g.mode === 'title';
-    $('rule').textContent = RULE;
-    $('fact').textContent = FACT;
-    $('yback').textContent = g.mode === 'title' ? 'סגירה' : 'חזרה למשחק';
+    $('rule').textContent = TXT.rule;
+    $('fact').textContent = TXT.fact;
+    keyed($('keys'), TXT.keys);
+    $('yback').textContent = g.mode === 'title' ? TXT.back.title : TXT.back.game;
     $('wheelbox')
       .querySelectorAll('[data-i]')
       .forEach(e => {
@@ -6812,6 +7202,7 @@ class YearWheel {
 let game;
 {
   Save.load();
+  speak(Save.d.lang);
   const start = d => {
     try {
       game = new Game();

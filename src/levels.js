@@ -411,7 +411,7 @@ const LEVELS = [
   },
 ];
 
-/* Shortest answers, found by the solver: [to Kata, to Kata with the yarn]. Written by tools/pars.js. */
+/* Shortest answers, found by the solver: [to Kata, to Kata with the yarn]. Written by tools/months.js. */
 const PARS = {
   tishrei: [9, 13],
   cheshvan: [23, 25],

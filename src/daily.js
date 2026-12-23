@@ -484,10 +484,14 @@ function dayLevel(no, date) {
     id: 'day',
     no,
     date: date || '',
-    name: date ? hebrewDate(new Date(date + 'T12:00')) : 'חידה ' + no,
+    get name() {
+      return date ? hebrewDate(new Date(date + 'T12:00')) : TXT.puzzle(no);
+    },
     maps,
     par: +par,
-    words: { start: [date ? WEEK[t] : 'חידה ' + no + ' מתוך ' + BANK_N + '. רמה ' + (t + 1) + ' מתוך 7.'], end: (date ? DAY_END : MORE_END)[no % 3] },
+    get words() {
+      return { start: [date ? TXT.week[t] : TXT.puzzleStart(no, BANK_N, t + 1)], end: (date ? TXT.dayEnd : TXT.moreEnd)[no % 3] };
+    },
   };
 }
 const localDate = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -510,12 +514,37 @@ const letters = n => {
   const a = n === 15 ? 'טו' : n === 16 ? 'טז' : ['', 'י', 'כ', 'ל'][(n / 10) | 0] + ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'][n % 10];
   return a.length === 1 ? a + '׳' : a.slice(0, -1) + '״' + a.slice(-1);
 };
-function hebrewDate(d) {
+/* A day in the Hebrew calendar, as the browser knows it. The names it gives, and the months of this game. */
+const HEBREW = {
+  תשרי: 'tishrei',
+  חשוון: 'cheshvan',
+  חשון: 'cheshvan',
+  מרחשוון: 'cheshvan',
+  כסלו: 'kislev',
+  טבת: 'tevet',
+  שבט: 'shvat',
+  אדר: 'adar',
+  אדרא: 'adara',
+  אדרב: 'adarb',
+  ניסן: 'nisan',
+  אייר: 'iyar',
+  סיוון: 'sivan',
+  סיון: 'sivan',
+  תמוז: 'tammuz',
+  אב: 'av',
+  אלול: 'elul',
+};
+function hebrewDay(d) {
   try {
     const p = new Intl.DateTimeFormat('he-u-ca-hebrew-nu-latn', { day: 'numeric', month: 'long' }).formatToParts(d),
       g = k => (p.find(q => q.type === k) || {}).value,
-      n = parseInt(g('day'), 10);
-    if (n > 0 && g('month')) return letters(n) + ' ב' + g('month');
+      day = parseInt(g('day'), 10),
+      month = HEBREW[g('month').replace(/[׳'"״\s]/g, '')];
+    if (day > 0 && month) return { day, month };
   } catch (e) {}
-  return d.getDate() + '.' + (d.getMonth() + 1);
+  return null;
+}
+function hebrewDate(d) {
+  const h = hebrewDay(d);
+  return h ? TXT.date(h.day, TXT.months[h.month]) : d.getDate() + '.' + (d.getMonth() + 1);
 }

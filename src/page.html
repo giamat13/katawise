@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>אנה הלכה קטה?</title>
-<meta name="claude:search" content="משחק חידות בארבעה ממדים. מחפשים חתולה בשם קטה על איים של קוביות, ומסובבים את העולם אל הממד הרביעי, שבו ארבע העונות עומדות זו לצד זו. A four-dimensional voxel puzzle game in Hebrew: walk, push crates and turn a 3D slice of a 4D world (tesseract, hypercube) through winter, spring, summer and autumn to find a cat. Twelve months, a secret one, a puzzle for every day, hints and music.">
+<title>Katawise</title>
+<meta name="claude:search" content="Katawise (אנה הלכה קטה?), a four-dimensional voxel puzzle game in English and Hebrew: walk, push crates and turn a 3D slice of a 4D world (tesseract, hypercube) through winter, spring, summer and autumn to find a cat. Twelve months, a secret one, a puzzle for every day, hints and music. משחק חידות בארבעה ממדים, באנגלית ובעברית, עם חתולה בשם קטה.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Handjet:wght@500;700&display=swap">
@@ -12,7 +12,7 @@
 </style>
 </head>
 <body data-mode="title">
-<canvas id="view" tabindex="0" aria-label="אי של קוביות. חיצים כדי ללכת, רווח כדי לסובב לממד הרביעי."></canvas>
+<canvas id="view" tabindex="0" data-a="view" aria-label="An island of blocks. Arrows to walk, space to turn into the fourth dimension."></canvas>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="i-paw" viewBox="0 0 24 24"><path d="M12 11.2c-2.9 0-5.6 3-5.6 5.6 0 1.9 1.4 2.8 3 2.8 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.6 0 3-.9 3-2.8 0-2.600-2.700-5.600-5.600-5.600z"/><ellipse cx="5" cy="10.700" rx="1.900" ry="2.500"/><ellipse cx="9.300" cy="6.500" rx="2" ry="2.700"/><ellipse cx="14.700" cy="6.500" rx="2" ry="2.700"/><ellipse cx="19" cy="10.700" rx="1.900" ry="2.500"/></symbol>
@@ -30,43 +30,44 @@
   <div id="names" aria-hidden="true"></div>
   <div id="where"><b id="month"></b> <span id="steps"></span></div>
   <div id="tools">
-    <button id="b-hint" title="רמז (H)" aria-label="רמז"><svg><use href="#i-paw"/></svg></button>
-    <button id="b-undo" title="צעד אחורה (Z)" aria-label="צעד אחורה"><svg><use href="#i-undo"/></svg></button>
-    <button id="b-again" title="מהתחלה (R)" aria-label="להתחיל את החודש מחדש"><svg><use href="#i-again"/></svg></button>
-    <button id="b-sound" title="צליל (M)" aria-label="צליל"><svg><use id="u-sound" href="#i-sound"/></svg></button>
-    <button id="b-year" title="השנה (Esc)" aria-label="לוח השנה"><svg><use href="#i-year"/></svg></button>
+    <button id="b-hint" data-tip="hintKey" data-a="hint" aria-label="Hint"><svg><use href="#i-paw"/></svg></button>
+    <button id="b-undo" data-tip="undoKey" data-a="undo" aria-label="One step back"><svg><use href="#i-undo"/></svg></button>
+    <button id="b-again" data-tip="againKey" data-a="again" aria-label="Start the month over"><svg><use href="#i-again"/></svg></button>
+    <button id="b-sound" data-tip="soundKey" data-a="sound" aria-label="Sound"><svg><use id="u-sound" href="#i-sound"/></svg></button>
+    <button id="b-year" data-tip="calendarKey" data-a="calendar" aria-label="Calendar"><svg><use href="#i-year"/></svg></button>
   </div>
-  <button id="dial" aria-label="לסובב אל הממד הרביעי"><canvas id="dialc"></canvas><span id="dialk">רווח</span></button>
+  <button id="dial" data-a="dial" aria-label="Turn into the fourth dimension"><canvas id="dialc"></canvas><span id="dialk" data-t="space">Space</span></button>
 </div>
 <p id="say" role="status" aria-live="polite"></p>
 
-<section id="title" aria-label="מסך פתיחה">
+<section id="title" data-a="titleScreen" aria-label="Title screen">
   <claude-share></claude-share>
   <div id="titlebox">
-    <h1>אנה הלכה קטה?</h1>
-    <p>משחק חתולים בארבעה ממדים</p>
-    <div class="row"><button id="go" class="main">לצאת לחפש</button><button id="today">החידה של היום</button><button id="toyear">לוח השנה</button></div>
+    <h1 data-t="title">Katawise</h1>
+    <p data-t="sub">A cat game in four dimensions</p>
+    <div class="row"><button id="go" class="main">Go find her</button><button id="today" data-t="today">Today’s puzzle</button><button id="toyear" data-t="calendar">Calendar</button></div>
     <p id="todayn"></p>
   </div>
 </section>
 
-<section id="won" aria-label="סוף החודש" hidden>
+<section id="won" data-a="won" aria-label="The end of the month" hidden>
   <h2 id="wonline"></h2>
-  <ul><li id="m-cat"><svg><use href="#i-paw"/></svg><span>קטה</span></li><li id="m-yarn"><svg><use href="#i-yarn"/></svg><span>צמר</span></li><li id="m-par"><svg><use href="#i-star"/></svg><span>הכי קצר</span></li></ul>
+  <ul><li id="m-cat"><svg><use href="#i-paw"/></svg><span data-t="badgeCat">Kata</span></li><li id="m-yarn"><svg><use href="#i-yarn"/></svg><span data-t="badgeYarn">Yarn</span></li><li id="m-par"><svg><use href="#i-star"/></svg><span data-t="badgePar">Shortest</span></li></ul>
   <p id="wonsteps"></p>
-  <div id="route" role="img" aria-label="הדרך שלכם בין העונות"></div>
-  <div class="row"><button id="next" class="main"></button><button id="retry">עוד פעם</button><button id="copy" class="quiet">העתקת התוצאה</button><button id="home" class="quiet">מסך הפתיחה</button></div>
+  <div id="route" role="img" data-a="route" aria-label="Your way through the seasons"></div>
+  <div class="row"><button id="next" class="main"></button><button id="retry" data-t="retry">Again</button><button id="copy" class="quiet" data-t="copy">Copy result</button><button id="home" class="quiet" data-t="titleScreen">Title screen</button></div>
 </section>
 
-<section id="year" aria-label="לוח השנה" hidden>
+<section id="year" data-a="calendar" aria-label="Calendar" hidden>
   <div id="wheelbox"></div>
   <p id="rule"></p>
   <p id="fact"></p>
-  <p id="keys"><kbd>חיצים</kbd> הולכים, <kbd>רווח</kbd> מסובב, <kbd>Z</kbd> צעד אחורה, <kbd>R</kbd> מהתחלה, <kbd>H</kbd> רמז, <kbd>M</kbd> צליל</p>
-  <div class="row"><button id="yback" class="main">חזרה</button><button id="yhome">מסך הפתיחה</button></div>
+  <p id="keys"></p>
+  <div class="row"><button id="yback" class="main">Close</button><button id="yhome" data-t="titleScreen">Title screen</button></div>
 </section>
+<button id="lang" lang="he">עברית</button>
 
-<section id="fail" hidden><h2>הדפדפן הזה לא מצליח להציג תלת־ממד</h2><p>המשחק צריך WebGL 2. נסו דפדפן מעודכן, או הפעילו האצת חומרה בהגדרות.</p></section>
+<section id="fail" hidden><h2 data-t="fail">This browser can’t show 3D</h2><p data-t="failHow">The game needs WebGL 2. Try an up-to-date browser, or turn on hardware acceleration in its settings.</p></section>
 
 <script>
 /*JS*/

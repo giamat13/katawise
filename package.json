@@ -4,7 +4,10 @@
   "private": true,
   "description": "A puzzle game in four real dimensions. The fourth one is the seasons.",
   "scripts": {
-    "build": "node tools/build.js"
+    "build": "node tools/build.js",
+    "test": "node test/run.js",
+    "months": "node tools/months.js",
+    "days": "node tools/days.js"
   },
   "devDependencies": {
     "@fontsource/frank-ruhl-libre": "^5.3.1",

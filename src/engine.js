@@ -406,6 +406,7 @@ class Engine {
     });
     canvas.addEventListener('webglcontextrestored', () => {
       this.lost = false;
+      this.T = null; // what was drawn into went with the old context
       this.setup();
       this.onrestore && this.onrestore();
     });

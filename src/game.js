@@ -19,7 +19,7 @@ const KID = 1.12,
 
 const Save = {
   key: 'ana-halcha-kata',
-  d: { done: {}, days: {}, bank: {}, sound: true, last: 0, met: {} },
+  d: { done: {}, days: {}, bank: {}, sound: true, last: 0, met: {}, lang: 'en' },
   load() {
     try {
       const t = JSON.parse(localStorage.getItem(this.key));
@@ -100,17 +100,34 @@ class Game {
     this.intro = CALM ? 1 : 0;
     this.caps = [];
     this.say('');
-    {
-      const d = todayLevel();
-      $('today').textContent = 'החידה של היום';
-      $('todayn').textContent = d.name + ((Save.d.days || {})[d.date] ? '. נפתרה.' : '');
-    }
-    const n = Save.d.last,
-      any = LEVELS.slice(0, 12).filter(d => Save.d.done[d.id]).length;
-    this.finished = any >= 12;
-    $('go').textContent = this.finished ? 'שוב, מתשרי' : any ? 'להמשיך לחפש' : 'לצאת לחפש';
-    this.goto = this.finished ? 0 : clamp(n, 0, 11);
+    this.any = LEVELS.slice(0, 12).filter(d => Save.d.done[d.id]).length;
+    this.finished = this.any >= 12;
+    this.goto = this.finished ? 0 : clamp(Save.d.last, 0, 11);
+    this.labels();
     this.camSnap();
+  }
+  /* the words that depend on where you are */
+  labels() {
+    if (this.mode === 'title') {
+      const d = todayLevel();
+      $('todayn').textContent = (Save.d.days || {})[d.date] ? TXT.solved(d.name) : d.name;
+      $('go').textContent = this.finished ? TXT.go.again : this.any ? TXT.go.more : TXT.go.first;
+      return;
+    }
+    $('month').textContent = this.day ? this.def.name : TXT.months[this.def.id];
+    this.count();
+  }
+  /* the other language, without losing your place */
+  speak(lang) {
+    speak(lang);
+    Save.d.lang = LANG;
+    Save.put();
+    this.labels();
+    this.say('');
+    this.caps = [];
+    this.coachAt = '';
+    if (!$('year').hidden) this.year.show();
+    $('lang').focus({ preventScroll: true });
   }
   /* i: a month (0..12), or a daily puzzle made by dayLevel() */
   open(i, opt) {
@@ -146,8 +163,7 @@ class Game {
     this.idle = 0;
     this.cat = { mode: 'sit', look: 0, blinkAt: this.time + 2 };
     this.orbit = { yaw: 0, pitch: 0, zoom: 1 };
-    $('month').textContent = day ? def.name : MONTHS[def.id];
-    this.count();
+    this.labels();
     this.intro = CALM || o.state ? 1 : 0;
     this.camSnap(!fresh);
     if (!CALM && !o.state) this.cam.dist *= 1.35;
@@ -156,13 +172,13 @@ class Game {
     this.say('');
     this.coachAt = '';
     this.opening = true;
-    const lost = day && !Save.d.done.tishrei ? ['פעם ראשונה פה? חודש תשרי מלמד את הרעיון בדקה. הוא מחכה בלוח השנה.'] : [];
+    const lost = day && !Save.d.done.tishrei ? [TXT.newcomer] : [];
     if (!o.state) lost.concat(this.words().start || []).forEach((t, k) => this.say(t, k ? 'later' : 'now'));
     $('view').focus({ preventScroll: true });
     this.keepHot();
   }
   words() {
-    return this.def.words || WORDS[this.def.id] || {};
+    return this.def.words || TXT.words[this.def.id] || {};
   }
   place(s) {
     const L = this.L,
@@ -184,7 +200,7 @@ class Game {
     }
   }
   count() {
-    $('steps').textContent = this.steps === 1 ? 'צעד אחד' : this.steps + ' צעדים';
+    $('steps').textContent = TXT.steps(this.steps);
     $('b-undo').disabled = !this.hist.length;
   }
 
@@ -206,14 +222,7 @@ class Game {
   }
   showCap(t) {
     const p = $('say');
-    p.textContent = '';
-    for (const s of t.split(/(\[[^\]]+\])/)) {
-      if (s[0] === '[') {
-        const k = document.createElement('kbd');
-        k.textContent = s.slice(1, -1);
-        p.append(k);
-      } else p.append(s);
-    }
+    keyed(p, t);
     p.style.width = '';
     const q = document.createRange();
     q.selectNodeContents(p);
@@ -230,7 +239,7 @@ class Game {
   }
   once(key) {
     const W = this.words(),
-      t = W[key] || (COMMON[key] && !Save.d.met[key] ? COMMON[key] : null);
+      t = W[key] || (TXT.common[key] && !Save.d.met[key] ? TXT.common[key] : null);
     if (!t || this.said[key]) return;
     this.said[key] = 1;
     if (key === 'wall') this.wakeDial(6);
@@ -615,16 +624,14 @@ class Game {
     $('m-yarn').className = r.yarn ? 'got' : '';
     $('m-par').className = r.par ? 'got' : '';
     const goal = r.yarn ? r.goalY : r.goal;
-    $('wonsteps').textContent = r.par
-      ? r.steps + ' צעדים. אי אפשר לקצר' + (r.yarn ? ', עם הצמר.' : '.')
-      : r.steps + ' צעדים. אפשר ב־' + goal + (r.yarn ? ', עם הצמר.' : '.');
+    $('wonsteps').textContent = r.par ? TXT.best(r.steps, r.yarn) : TXT.could(r.steps, goal, r.yarn);
     $('route').innerHTML = r.seen
       .slice(0, 40)
-      .map(w => `<i class="s${w}" title="${SEASON[w]}"></i>`)
+      .map(w => `<i class="s${w}" title="${TXT.season[w]}"></i>`)
       .join('');
     $('copy').hidden = !this.day;
-    $('copy').textContent = 'העתקת התוצאה';
-    $('next').textContent = this.day ? 'עוד חידה' : this.idx < 11 ? 'ל' + MONTHS[LEVELS[this.idx + 1].id] : 'ללוח השנה';
+    $('copy').textContent = TXT.page.copy;
+    $('next').textContent = this.day ? TXT.next.day : this.idx < 11 ? TXT.next.month(TXT.months[LEVELS[this.idx + 1].id]) : TXT.next.year;
     $('home').hidden = !this.day;
     $('next').focus({ preventScroll: true });
   }
@@ -642,15 +649,14 @@ class Game {
   copy() {
     const r = this.result,
       t = [
-        'אנה הלכה קטה? ' + this.def.name,
-        r.steps + ' צעדים, הכי קצר ' + r.goal,
+        ...TXT.result(this.def.name, r.steps, r.goal),
         r.seen
           .slice(0, 40)
           .map(w => ['⬜', '🟩', '🟨', '🟧'][w])
           .join(''),
       ].join('\n'),
       ok = v => {
-        $('copy').textContent = v ? 'הועתק' : 'ההעתקה נחסמה';
+        $('copy').textContent = v ? TXT.copy.done : TXT.copy.blocked;
       };
     try {
       navigator.clipboard.writeText(t).then(
@@ -674,10 +680,7 @@ class Game {
       all = n >= 12;
     this.setMode('end');
     this.say('');
-    const T = ['קטה חזרה הביתה.', 'היא מתנהגת כאילו כלום לא קרה.'];
-    if (all) T.push('אספתם את כל הצמר. נפתח חודש שלא היה שם קודם.');
-    else T.push((n === 11 ? 'נשאר עוד כדור צמר אחד' : 'נשארו עוד ' + (12 - n) + ' כדורי צמר') + ' בממד הרביעי. היא יודעת בדיוק איפה.');
-    T.forEach((q, i) => this.say(q, i ? 'later' : 'now'));
+    [...TXT.finale, all ? TXT.allYarn : TXT.moreYarn(12 - n)].forEach((q, i) => this.say(q, i ? 'later' : 'now'));
     this.endT = 0;
     this.snd.purr(9);
   }
@@ -688,11 +691,7 @@ class Game {
     $('b-hint').classList.remove('wake');
     const r = solve(this.L, this.s, { limit: 300000 });
     if (!r.path) {
-      this.say(
-        r.gaveUp
-          ? 'זה עמוק מדי בשביל רמז. נסו לחזור כמה צעדים.'
-          : K2('מפה כבר אי אפשר להגיע אליה. [Z] מחזיר צעד.', 'מפה כבר אי אפשר להגיע אליה. החץ למעלה מחזיר צעד.'),
-      );
+      this.say(r.gaveUp ? TXT.tooDeep : TXT.noWay);
       $('b-undo').classList.add('wake');
       setTimeout(() => $('b-undo').classList.remove('wake'), 2600);
       this.snd.bump();
@@ -702,7 +701,7 @@ class Game {
     if (r.path[0] === 4) {
       this.trail = [];
       this.wakeDial(4);
-      this.say(K2('הצעד הבא: [רווח].', 'הצעד הבא: העיגול למטה.'));
+      this.say(TXT.turnNext);
       return;
     }
     this.track(r.path);
@@ -735,7 +734,7 @@ class Game {
       if (!this.trail.length && this.trailTurn) this.wakeDial(4);
     } else this.trail = [];
   }
-  /* The first month explains itself, one instruction at a time (see COACH). */
+  /* The first month explains itself, one instruction at a time (see coach in words.js). */
   coach() {
     if (this.idx !== 0 || this.mode !== 'play' || this.anim || this.intro < 1 || this.cat.mode !== 'sit' || this.peek !== undefined) return;
     const L = this.L,
@@ -775,7 +774,7 @@ class Game {
       there = x === cellX(L, L.cat) && cellZ(L, s.c) === cellZ(L, L.cat),
       past = x > 3,
       turn = p[0] === 4,
-      C = COACH;
+      C = TXT.coach;
     if (there) Save.d.met.here = 1;
     if (!s.r) {
       if (!turn) return w === 3 ? (past ? C.past : C.toWall) : w === 0 ? (x < 3 ? C.gap : C.ghost) : C.follow;
@@ -1104,6 +1103,10 @@ class Game {
     on('go', () => {
       this.snd.click();
       this.leave(() => this.open(this.goto));
+    });
+    on('lang', () => {
+      this.snd.click();
+      this.speak(TXT.other.lang);
     });
     on('toyear', () => {
       this.snd.click();
@@ -1488,7 +1491,7 @@ class Game {
     if (this.mode === 'play' && this.idx !== 0 && this.idle > 45 && !this.nudged) {
       this.nudged = true;
       $('b-hint').classList.add('wake');
-      this.say(K2('נתקעתם? [H], או הכף למעלה, מראים את הצעד הבא.', 'נתקעתם? הכף למעלה מראה את הצעד הבא.'), 'later');
+      this.say(TXT.stuck, 'later');
     }
     if (this.mode === 'end') this.years(dt);
     this.camMove(dt);
@@ -1559,8 +1562,18 @@ class Game {
       title = this.L === this.home,
       an = this.U;
     C.put('clouds', T(-(an * 0.55) % 40, 0, 0, 0, 0, 0, 1, 1, 1), null, true);
-    if (title)
-      things.push({ name: 'letters', x: 0 + V.x, y: 3.15 + Math.sin(t * 0.8) * 0.07 - (1 - this.intro) * 9, z: 1.0, w: Math.round(V.w), once: true });
+    if (title) {
+      const [gx, gw] = titleGap(LANG),
+        k = sn * sn;
+      things.push({
+        name: 'letters-' + LANG,
+        x: V.x - gx * k,
+        y: 3.15 + Math.sin(t * 0.8) * 0.07 - (1 - this.intro) * 9,
+        z: 1.0,
+        w: Math.round(V.w) - gw * (1 - k),
+        once: true,
+      });
+    }
     /* the kid, and the kid a year away, and the kid two years away */
     const sq = V.squash || 0,
       br = Math.sin(t * 2.6) * 0.012,
@@ -1812,7 +1825,7 @@ class Game {
       const p = M4.pt(F.vp, u, L.ground[cellAt(L, x, z, w)] - 0.6, z + 0.5),
         b = e.lastChild,
         c = (k ? '' : 'me ') + (w === cat ? 'cat' : '');
-      if (b.textContent !== SEASON[w]) b.textContent = SEASON[w];
+      if (b.textContent !== TXT.season[w]) b.textContent = TXT.season[w];
       if (e.className !== c) e.className = c;
       e.style.transform = 'translate(' + (((p[0] + 1) / 2) * W).toFixed(1) + 'px,' + (((1 - p[1]) / 2) * H).toFixed(1) + 'px) translate(-50%,-50%)';
     }
@@ -1942,8 +1955,8 @@ class Game {
     g.fillStyle = '#fbfdfc';
     const rr = S * 0.432;
     for (const [name, k] of [
-      ['אנה', 1],
-      ['קטה', -1],
+      [TXT.ana, 1],
+      [TXT.kata, -1],
     ]) {
       const a = -this.theta - 0,
         X = Math.sin(this.theta) * rr * k,
@@ -1973,6 +1986,18 @@ class Game {
   }
 }
 const near = a => Math.atan2(Math.sin(a), Math.cos(a));
+
+/* a sentence with keys in it */
+function keyed(p, text) {
+  p.textContent = '';
+  for (const s of text.split(/(\[[^\]]+\])/)) {
+    if (s[0] === '[') {
+      const k = document.createElement('kbd');
+      k.textContent = s.slice(1, -1);
+      p.append(k);
+    } else p.append(s);
+  }
+}
 
 /* ---------------- the year: twelve months, and sometimes one more ---------------- */
 class YearWheel {
@@ -2005,29 +2030,7 @@ class YearWheel {
       ['#f7d679', '#f0c75f', '#e8b84a'],
     ];
     let h = '';
-    let now = -1;
-    try {
-      const m = new Intl.DateTimeFormat('he-u-ca-hebrew', { month: 'long' }).format(new Date()).replace(/[׳'"״\s]/g, '');
-      now = {
-        תשרי: 0,
-        חשוון: 1,
-        חשון: 1,
-        מרחשוון: 1,
-        כסלו: 2,
-        טבת: 3,
-        שבט: 4,
-        אדר: 5,
-        אדרא: 5,
-        אדרב: 12,
-        ניסן: 6,
-        אייר: 7,
-        סיוון: 8,
-        סיון: 8,
-        תמוז: 9,
-        אב: 10,
-        אלול: 11,
-      }[m];
-    } catch (e) {}
+    const today = hebrewDay(new Date()) || {};
     LEVELS.slice(0, 12).forEach((d, i) => {
       const a = i * D,
         m = a + D / 2,
@@ -2036,32 +2039,33 @@ class YearWheel {
         [x, y] = pt(214, m),
         [mx, my] = pt(150, m),
         [nx, ny] = pt(292, m),
-        here = now === i;
+        here = today.month === d.id || (today.month === 'adara' && d.id === 'adar');
       h +=
-        `<g ${ok ? `role="button" tabindex="0" data-i="${i}"` : 'class="shut"'} aria-label="${MONTHS[d.id]}${done ? ', נמצאה' : ''}"><path class="s" d="${arc(112, 270, a + 0.008, m + D / 2 - 0.008)}" fill="${col[(i / 3) | 0][i % 3]}"/><text x="${x}" y="${y}">${MONTHS[d.id]}</text>` +
+        `<g ${ok ? `role="button" tabindex="0" data-i="${i}"` : 'class="shut"'} aria-label="${TXT.months[d.id]}${done ? TXT.found : ''}"><path class="s" d="${arc(112, 270, a + 0.008, m + D / 2 - 0.008)}" fill="${col[(i / 3) | 0][i % 3]}"/><text x="${x}" y="${y}">${TXT.months[d.id]}</text>` +
         (done
           ? `<svg x="${mx - (done.yarn ? 25 : 13)}" y="${my - 13}" width="26" height="26" fill="#07222b"><use href="#i-paw"/></svg>` +
             (done.yarn
               ? `<svg x="${mx - -1}" y="${my - 13}" width="26" height="26" fill="rgb(${YARN_COL[i]})" color="rgb(${YARN_COL[i]})"><use href="#i-yarn"/></svg>`
               : '')
           : '') +
-        (here ? `<circle cx="${nx}" cy="${ny}" r="7" fill="#ff5747"><title>עכשיו</title></circle>` : '') +
+        (here ? `<circle cx="${nx}" cy="${ny}" r="7" fill="#ff5747"><title>${TXT.now}</title></circle>` : '') +
         '</g>';
     });
     const s = 6 * D;
     if (all) {
       const [x, y] = pt(318, s);
-      h += `<g role="button" tabindex="0" data-i="12" aria-label="אדר ב׳"><path class="s" d="${arc(112, 296, s - 0.055, s + 0.055)}" fill="#07222b" stroke="#ffbe4d" stroke-width="4"/><text x="${x}" y="${y}" style="fill:#ffbe4d">אדר ב׳</text></g>`;
+      h += `<g role="button" tabindex="0" data-i="12" aria-label="${TXT.months.adarb}"><path class="s" d="${arc(112, 296, s - 0.055, s + 0.055)}" fill="#07222b" stroke="#ffbe4d" stroke-width="4"/><text x="${x}" y="${y}" style="fill:#ffbe4d">${TXT.months.adarb}</text></g>`;
     } else
       h += `<path d="M${pt(112, s)}L${pt(140, s + 0.02)}L${pt(168, s - 0.018)}L${pt(200, s + 0.02)}L${pt(236, s - 0.012)}L${pt(270, s + 0.006)}" fill="none" stroke="#07222b" stroke-width="5" stroke-linejoin="round"/>`;
     const n = g.yarns();
-    h += `<circle r="100" fill="#0f4a57"/><svg x="-34" y="-62" width="68" height="68" fill="#ffbe4d" color="#ffbe4d"><use href="#i-yarn"/></svg><text y="36" style="fill:#fbfdfc;font-size:40px">${n} מתוך 12</text>`;
-    $('wheelbox').innerHTML = `<svg viewBox="-330 -330 660 660" role="group" aria-label="חודשי השנה">${h}</svg>`;
+    h += `<circle r="100" fill="#0f4a57"/><svg x="-34" y="-62" width="68" height="68" fill="#ffbe4d" color="#ffbe4d"><use href="#i-yarn"/></svg><text y="36" style="fill:#fbfdfc;font-size:40px">${TXT.yarnCount(n)}</text>`;
+    $('wheelbox').innerHTML = `<svg viewBox="-330 -330 660 660" role="group" aria-label="${TXT.wheel}">${h}</svg>`;
     $('year').hidden = false;
     $('yhome').hidden = g.mode === 'title';
-    $('rule').textContent = RULE;
-    $('fact').textContent = FACT;
-    $('yback').textContent = g.mode === 'title' ? 'סגירה' : 'חזרה למשחק';
+    $('rule').textContent = TXT.rule;
+    $('fact').textContent = TXT.fact;
+    keyed($('keys'), TXT.keys);
+    $('yback').textContent = g.mode === 'title' ? TXT.back.title : TXT.back.game;
     $('wheelbox')
       .querySelectorAll('[data-i]')
       .forEach(e => {
@@ -2092,6 +2096,7 @@ class YearWheel {
 let game;
 {
   Save.load();
+  speak(Save.d.lang);
   const start = d => {
     try {
       game = new Game();

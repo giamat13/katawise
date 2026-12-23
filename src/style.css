@@ -8,6 +8,7 @@
   --display: 'Handjet', 'Secular One', Arial, sans-serif;
   --book: 'Frank Ruhl Libre', 'David Libre', David, serif;
   --gap: max(16px, env(safe-area-inset-right, 0px));
+  --side: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --top: max(14px, env(safe-area-inset-top, 0px));
   --bot: max(16px, env(safe-area-inset-bottom, 0px));
 }
@@ -102,7 +103,7 @@ button:focus-visible,
 #where {
   position: absolute;
   top: var(--top);
-  right: var(--gap);
+  inset-inline-start: var(--side);
   font: 500 24px/1.1 var(--display);
   background: rgba(7, 34, 43, 0.72);
   padding: 9px 14px 10px;
@@ -118,7 +119,7 @@ button:focus-visible,
 #tools {
   position: absolute;
   top: var(--top);
-  left: max(16px, env(safe-area-inset-left, 0px));
+  inset-inline-end: var(--side);
   display: flex;
   gap: 6px;
 }
@@ -285,8 +286,25 @@ claude-share {
 #title claude-share {
   position: fixed;
   top: var(--top);
-  left: max(16px, env(safe-area-inset-left, 0px));
+  inset-inline-end: var(--side);
   pointer-events: auto;
+}
+
+/* English and Hebrew: on the title and in the calendar */
+#lang {
+  position: fixed;
+  top: var(--top);
+  inset-inline-start: var(--side);
+  display: none;
+  min-height: 46px;
+  padding: 4px 16px 6px;
+  font-size: 22px;
+  background: rgba(7, 34, 43, 0.72);
+  color: var(--paper);
+}
+[data-mode='title'] #lang,
+#year:not([hidden]) ~ #lang {
+  display: block;
 }
 
 /* title */
@@ -315,6 +333,9 @@ claude-share {
   margin: 0;
   letter-spacing: 0;
   text-shadow: 0 3px 0 var(--ink);
+}
+[lang='en'] #title h1 {
+  font-size: clamp(66px, min(12.5vw, 17vh), 128px);
 }
 #title p {
   font-size: clamp(19px, 2.3vw, 24px);
@@ -529,9 +550,14 @@ button.quiet {
     height: 44px;
   }
   #names span {
+    flex-direction: column;
     font-size: 17px;
     padding: 2px 5px 3px;
-    gap: 3px;
+    gap: 1px;
+  }
+  [lang='en'] #names span {
+    font-size: 15px;
+    padding: 2px 4px 3px;
   }
   #names svg {
     width: 13px;
@@ -607,8 +633,9 @@ button.quiet {
     width: 122px;
     height: 122px;
   }
-  #title h1 {
-    font-size: 44px;
+  #title h1,
+  [lang='en'] #title h1 {
+    font-size: 50px;
   }
   #title p {
     margin: 4px 0 10px;
