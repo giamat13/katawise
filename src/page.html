@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QXEL3TWSQF"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QXEL3TWSQF');
+// every click, named by the control; capture phase so a handler cannot swallow it
+addEventListener('click', e => {
+  const el = e.target.closest('button,[data-a]');
+  if (el) gtag('event', 'ui_click', { button: el.id || el.dataset.a, label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 60) });
+}, true);
+</script>
+
 <meta charset="utf-8">
 <title>Katawise</title>
 <meta name="claude:search" content="Katawise (אנה הלכה קטה?), a four-dimensional voxel puzzle game in English and Hebrew: walk, push crates and turn a 3D slice of a 4D world (tesseract, hypercube) through winter, spring, summer and autumn to find a cat. Twelve months, a secret one, a puzzle for every day, hints and music. משחק חידות בארבעה ממדים, באנגלית ובעברית, עם חתולה בשם קטה.">
