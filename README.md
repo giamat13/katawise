@@ -2,6 +2,8 @@
 
 A puzzle game in four real dimensions.
 
+![The title screen: a cat on a snowy island, under big letters that spell KATA](docs/title.jpg)
+
 Kata the cat gets out of locked houses because she knows one more direction. In this game that direction is the seasons. Turn the world, and winter, spring, summer and autumn stand side by side, so a wall that is shut in autumn can be walked around by way of winter.
 
 | Inside one season | The same house, turned: every stripe is a season |
