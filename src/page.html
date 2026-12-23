@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אנה הלכה קטה?</title>
+<meta name="claude:search" content="משחק חידות בארבעה ממדים. מחפשים חתולה בשם קטה על איים של קוביות, ומסובבים את העולם אל הממד הרביעי, שבו ארבע העונות עומדות זו לצד זו. A four-dimensional voxel puzzle game in Hebrew: walk, push crates and turn a 3D slice of a 4D world (tesseract, hypercube) through winter, spring, summer and autumn to find a cat. Twelve months, a secret one, a puzzle for every day, hints and music.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Handjet:wght@500;700&display=swap">
+<style>
+/*CSS*/
+</style>
+</head>
+<body data-mode="title">
+<canvas id="view" tabindex="0" aria-label="אי של קוביות. חיצים כדי ללכת, רווח כדי לסובב לממד הרביעי."></canvas>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-paw" viewBox="0 0 24 24"><path d="M12 11.2c-2.9 0-5.6 3-5.6 5.6 0 1.9 1.4 2.8 3 2.8 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.6 0 3-.9 3-2.8 0-2.600-2.700-5.600-5.600-5.600z"/><ellipse cx="5" cy="10.700" rx="1.900" ry="2.500"/><ellipse cx="9.300" cy="6.500" rx="2" ry="2.700"/><ellipse cx="14.700" cy="6.500" rx="2" ry="2.700"/><ellipse cx="19" cy="10.700" rx="1.900" ry="2.500"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M15 5l5 5-5 5M20 10H10a5.500 5.500 0 0 0 0 11h3" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.300-5.200M5 3.500V8h4.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-year" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2.400"/><path d="M12 3.500v17M3.500 12h17" stroke="currentColor" stroke-width="2.400"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="i-yarn" viewBox="0 0 24 24"><circle cx="12" cy="11.500" r="8"/><path d="M5.500 8.500c4 0 9 2.500 11.500 7M8 4.800c4 1 8.500 4.500 9.800 9M4.500 13.500c3 .2 6.500 2 8.500 5.200" fill="none" stroke="#07222b" stroke-opacity=".45" stroke-width="1.500" stroke-linecap="round"/><path d="M18 17c1.500 2 3 2.500 4 2" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
+<symbol id="i-cat" viewBox="0 0 24 24"><path d="M4 20V3.500l5.200 4.500h5.600L20 3.500V20z"/><path d="M7.500 12h2.800v3.200H7.500zM13.700 12h2.800v3.200h-2.800z" fill="#07222b"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M4 18L12 5l8 13z" fill="none" stroke="currentColor" stroke-width="0"/><path d="M12 2.800l2.700 5.900 6.400.7-4.800 4.300 1.400 6.300L12 16.800 6.300 20l1.400-6.300L2.900 9.400l6.400-.7z"/></symbol>
+</defs></svg>
+
+<div id="hud">
+  <div id="names" aria-hidden="true"></div>
+  <div id="where"><b id="month"></b> <span id="steps"></span></div>
+  <div id="tools">
+    <button id="b-hint" title="רמז (H)" aria-label="רמז"><svg><use href="#i-paw"/></svg></button>
+    <button id="b-undo" title="צעד אחורה (Z)" aria-label="צעד אחורה"><svg><use href="#i-undo"/></svg></button>
+    <button id="b-again" title="מהתחלה (R)" aria-label="להתחיל את החודש מחדש"><svg><use href="#i-again"/></svg></button>
+    <button id="b-sound" title="צליל (M)" aria-label="צליל"><svg><use id="u-sound" href="#i-sound"/></svg></button>
+    <button id="b-year" title="השנה (Esc)" aria-label="לוח השנה"><svg><use href="#i-year"/></svg></button>
+  </div>
+  <button id="dial" aria-label="לסובב אל הממד הרביעי"><canvas id="dialc"></canvas><span id="dialk">רווח</span></button>
+</div>
+<p id="say" role="status" aria-live="polite"></p>
+
+<section id="title" aria-label="מסך פתיחה">
+  <claude-share></claude-share>
+  <div id="titlebox">
+    <h1>אנה הלכה קטה?</h1>
+    <p>משחק חתולים בארבעה ממדים</p>
+    <div class="row"><button id="go" class="main">לצאת לחפש</button><button id="today">החידה של היום</button><button id="toyear">לוח השנה</button></div>
+    <p id="todayn"></p>
+  </div>
+</section>
+
+<section id="won" aria-label="סוף החודש" hidden>
+  <h2 id="wonline"></h2>
+  <ul><li id="m-cat"><svg><use href="#i-paw"/></svg><span>קטה</span></li><li id="m-yarn"><svg><use href="#i-yarn"/></svg><span>צמר</span></li><li id="m-par"><svg><use href="#i-star"/></svg><span>הכי קצר</span></li></ul>
+  <p id="wonsteps"></p>
+  <div id="route" role="img" aria-label="הדרך שלכם בין העונות"></div>
+  <div class="row"><button id="next" class="main"></button><button id="retry">עוד פעם</button><button id="copy" class="quiet">העתקת התוצאה</button><button id="home" class="quiet">מסך הפתיחה</button></div>
+</section>
+
+<section id="year" aria-label="לוח השנה" hidden>
+  <div id="wheelbox"></div>
+  <p id="rule"></p>
+  <p id="fact"></p>
+  <p id="keys"><kbd>חיצים</kbd> הולכים, <kbd>רווח</kbd> מסובב, <kbd>Z</kbd> צעד אחורה, <kbd>R</kbd> מהתחלה, <kbd>H</kbd> רמז, <kbd>M</kbd> צליל</p>
+  <div class="row"><button id="yback" class="main">חזרה</button><button id="yhome">מסך הפתיחה</button></div>
+</section>
+
+<section id="fail" hidden><h2>הדפדפן הזה לא מצליח להציג תלת־ממד</h2><p>המשחק צריך WebGL 2. נסו דפדפן מעודכן, או הפעילו האצת חומרה בהגדרות.</p></section>
+
+<script>
+/*JS*/
+</script>
+</body>
+</html>
