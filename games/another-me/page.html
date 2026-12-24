@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<!--ANALYTICS-->
+
+<meta charset="utf-8">
+<title>עוד אני</title>
+<meta name="claude:search" content="עוד אני, משחק חידות תלת-ממדי בעברית בלולאות זמן: הולכים באי מרחף, לוחצים לולאה, וההד שלך חוזר על מה שעשית ועוזר להגיע לשער הזהב. Another Me, a time-loop puzzle game in Hebrew: record yourself, loop, and team up with your own echoes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Handjet:wght@500;700&display=swap">
+<style>
+/*CSS*/
+</style>
+<style>
+:root { --ink: #151b3f; --sea: #2c3a7d; --coral: #ff7a5c; --pane: rgba(21, 27, 63, 0.76); }
+#where, #tools button, #tools button:hover { background: var(--pane); }
+#title claude-share { --claude-background: var(--pane); }
+#title { padding-top: 14vh; background: linear-gradient(to top, rgba(21, 27, 63, 0.95) 0, rgba(21, 27, 63, 0.84) 42%, rgba(21, 27, 63, 0.42) 72%, rgba(21, 27, 63, 0) 100%); }
+#title h1 { font-size: clamp(72px, min(14vw, 19vh), 136px); }
+#where { flex-wrap: wrap; column-gap: 14px; row-gap: 2px; max-width: min(520px, calc(100vw - 260px)); }
+#stars { display: inline-flex; align-items: center; gap: 2px; }
+#stars svg { width: 20px; height: 20px; }
+#stars span { margin-inline-start: 6px; opacity: 0.8; }
+.star { fill: currentColor; opacity: 0.25; }
+.star.on { fill: var(--gold); opacity: 1; }
+
+/* the loop button, the walks as notes, and the small buttons */
+#deck { position: absolute; bottom: var(--bot); left: 50%; transform: translateX(-50%); display: flex; align-items: stretch; gap: 10px; }
+#deck button { background: var(--pane); color: var(--paper); border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 68px; padding: 6px 18px; white-space: nowrap; }
+#deck button svg { width: 28px; height: 28px; fill: currentColor; flex: none; }
+#deck kbd { font: 500 17px/1 var(--display); opacity: 0.7; }
+.touch #deck kbd { display: none; }
+#deck #loop { background: var(--coral); color: #2a0d06; font-size: 30px; }
+#deck #loop svg { width: 42px; height: 42px; }
+#loop.spent { opacity: 0.55; }
+#loop.wake { animation: call 1.2s ease-in-out infinite; }
+@keyframes call { 50% { box-shadow: 0 0 0 9px rgba(255, 122, 92, 0.4); } }
+#left { display: flex; gap: 5px; }
+#left i { width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #2a0d06; background: var(--c); }
+#left i.used { background: none; opacity: 0.45; }
+#deck .wake:not(#loop) { background: var(--gold); color: var(--ink); }
+#score { position: relative; overflow: hidden; width: min(440px, 34vw); padding: 7px 0; border-radius: 14px; background: var(--pane); display: grid; align-content: center; gap: 3px; --t: 0; }
+#score p { margin: 0; height: 15px; display: grid; grid-template-columns: repeat(var(--n), 1fr); align-items: end; }
+#score i { height: 6px; margin: 0 1px calc(var(--y) * 2px); border-radius: 3px; background: var(--c); }
+#score i.rest { width: 4px; height: 4px; margin: 0 auto 5px; opacity: 0.55; }
+#score::after { content: ''; position: absolute; inset: 0 0 0 calc(var(--t) * 100%); background: rgba(21, 27, 63, 0.6); border-left: 2px solid var(--paper); }
+#say { bottom: calc(var(--bot) + 86px); border-radius: 10px; max-width: min(620px, calc(100vw - 32px)); }
+
+/* the end of an island */
+#won { padding-top: 18px; }
+#won .stars { display: flex; justify-content: center; gap: 6px; margin: 0 0 8px; }
+#won .stars svg { width: 54px; height: 54px; color: #b9c0da; opacity: 0.6; }
+#won .stars svg.on { color: #f0a32b; fill: #f0a32b; opacity: 1; animation: pop 0.45s backwards cubic-bezier(0.2, 1.6, 0.4, 1); }
+#won .stars svg:nth-child(2) { animation-delay: 0.16s; }
+#won .stars svg:nth-child(3) { animation-delay: 0.32s; }
+@keyframes pop { from { transform: scale(0) rotate(-40deg); } }
+#won p.line { margin-bottom: 16px; }
+button.quiet { background: #dfe3f3; }
+
+/* all the islands */
+#map { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: var(--top) var(--side) var(--bot); background: rgba(21, 27, 63, 0.97); animation: in 0.25s; }
+#worlds { display: flex; gap: 6px; overflow-x: auto; padding: 4px 4px 10px; flex: none; }
+#worlds button { flex: none; min-height: 46px; padding: 6px 14px 8px; font-size: 22px; background: rgba(251, 253, 252, 0.12); color: var(--paper); }
+#worlds button[aria-selected='true'] { background: var(--paper); color: var(--ink); }
+#worlds button.shut { opacity: 0.45; }
+#wname { margin: 0; text-align: center; font: 500 20px/1.3 var(--book); }
+#wname b { font: 700 38px/1 var(--display); margin-inline-end: 12px; }
+#isles { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-auto-rows: 124px; gap: 10px; align-content: start; padding: 4px; max-width: 1120px; width: 100%; margin: 0 auto; }
+#isles button { min-height: 0; padding: 8px 6px 7px; border-radius: 12px; background: rgba(251, 253, 252, 0.1); color: var(--paper); font-size: 20px; display: grid; grid-template-rows: 1fr auto; gap: 5px; justify-items: center; }
+#isles button:hover { background: rgba(251, 253, 252, 0.2); }
+#isles button.here { box-shadow: inset 0 0 0 3px var(--gold); }
+#isles button:disabled { opacity: 0.3; cursor: default; }
+#isles .plan { width: 100%; height: 100%; min-height: 0; }
+#isles span { display: flex; align-items: center; gap: 2px; }
+#isles span svg { width: 15px; height: 15px; }
+
+@media (max-width: 760px) {
+  #where { max-width: calc(100vw - 236px); }
+  #deck { left: var(--side); right: var(--side); transform: none; display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+  #score { grid-column: 1 / -1; width: auto; order: -1; padding: 5px 0; }
+  #score p { height: 12px; }
+  #score i { height: 5px; margin-bottom: calc(var(--y) * 1.5px); }
+  #deck button { min-height: 60px; padding: 6px 16px; }
+  #say, .touch #say { left: 50%; right: auto; bottom: calc(var(--bot) + 152px); transform: translate(-50%, 12px); max-width: calc(100vw - 32px); }
+  #say.on { transform: translate(-50%, 0); }
+  #isles { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); grid-auto-rows: 104px; gap: 8px; }
+}
+@media (max-width: 480px) { #steps { display: inline; } #where { font-size: 19px; } #where b { font-size: 22px; } }
+@media (max-height: 480px) {
+  #deck { left: var(--side); right: var(--side); transform: none; display: flex; justify-content: space-between; pointer-events: none; }
+  #score { display: none; }
+  #loop { margin-inline-end: auto; }
+  #say, .touch #say { left: 50%; right: auto; bottom: var(--bot); transform: translate(-50%, 12px); max-width: calc(100vw - 480px); }
+  #say.on { transform: translate(-50%, 0); }
+  #won .stars svg { width: 34px; height: 34px; }
+}
+</style>
+</head>
+<body data-mode="title">
+<canvas id="view" tabindex="0" aria-label="אי מרחף ברשת משבצות. חצים כדי ללכת, רווח כדי לחכות, אנטר ללולאה."></canvas>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-loop" viewBox="0 0 48 48"><path d="M40.500 25.500a16.500 16.500 0 1 1-4.300-12.600M37.500 4.500v9.200h-9.200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="28" r="6.800"/><circle cx="24" cy="15.500" r="2.600"/><path d="M24 16v7" stroke="currentColor" stroke-width="2.400"/></symbol>
+<symbol id="i-wait" viewBox="0 0 24 24"><path d="M7 3.500h10M7 20.500h10M8 4c0 5 8 6 8 8s-8 3-8 8M16 4c0 5-8 6-8 8s8 3 8 8" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M15 5l5 5-5 5M20 10H10a5.500 5.500 0 0 0 0 11h3" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.300-5.200M5 3.500V8h4.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-demo" viewBox="0 0 24 24"><path d="M9.500 21h5M12 3a6.500 6.500 0 0 0-3.800 11.800c.8.600 1.300 1.500 1.300 2.700h5c0-1.200.5-2.100 1.300-2.700A6.500 6.500 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.500" y="5.500" width="13" height="13" rx="2.500"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M4 5.500h5.500V11H4zM14.500 5.500H20V11h-5.500zM4 15h5.500v5.500H4zM14.500 15H20v5.500h-5.500z" transform="translate(0 -1)"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.800l2.700 5.900 6.400.7-4.800 4.300 1.400 6.300L12 16.800 6.300 20l1.400-6.300L2.900 9.400l6.400-.7z"/></symbol>
+</defs></svg>
+
+<div id="hud">
+  <div id="where"><b id="name"></b><span id="steps"></span><span id="stars"></span></div>
+  <div id="tools">
+    <button id="b-demo" title="להראות פתרון (H)" aria-label="להראות פתרון"><svg><use id="u-demo" href="#i-demo"/></svg></button>
+    <button id="b-again" title="להתחיל מחדש (R)" aria-label="להתחיל את האי מחדש"><svg><use href="#i-again"/></svg></button>
+    <button id="b-sound" title="צליל (M)" aria-label="צליל"><svg><use id="u-sound" href="#i-sound"/></svg></button>
+    <button id="b-map" title="כל האיים (Esc)" aria-label="כל האיים"><svg><use href="#i-map"/></svg></button>
+  </div>
+  <div id="deck">
+    <button id="loop" aria-label="לולאה: לחזור להתחלה ולהשאיר הד"><svg><use href="#i-loop"/></svg><span>לולאה</span><span id="left"></span><kbd>Enter</kbd></button>
+    <div id="score" dir="ltr" aria-hidden="true"></div>
+    <button id="wait" aria-label="לחכות תור"><svg><use href="#i-wait"/></svg><kbd>רווח</kbd></button>
+    <button id="undo" aria-label="לבטל צעד"><svg><use href="#i-undo"/></svg><kbd>Z</kbd></button>
+  </div>
+</div>
+<p id="say" role="status" aria-live="polite"></p>
+
+<section id="title" aria-label="מסך הפתיחה">
+  <claude-share></claude-share>
+  <div id="titlebox">
+    <h1>עוד אני</h1>
+    <p>יש חידות שאי אפשר לפתור לבד, אז פותרים אותן יחד עם עצמכם</p>
+    <div class="row"><button id="go" class="main"></button><button id="tomap">כל האיים</button><button id="games">עוד משחקים</button></div>
+  </div>
+</section>
+
+<section id="won" aria-label="האי נפתר" hidden>
+  <div class="stars" id="wonstars" role="img"></div>
+  <h2 id="wonline"></h2>
+  <p class="line" id="wonsteps"></p>
+  <div class="row"><button id="next" class="main">לאי הבא</button><button id="retry" class="quiet">עוד פעם</button><button id="wonmap" class="quiet">כל האיים</button></div>
+</section>
+
+<section id="map" aria-label="כל האיים" hidden>
+  <div id="worlds" role="tablist" aria-label="עולמות"></div>
+  <p id="wname"></p>
+  <div id="isles"></div>
+  <div class="row"><button id="mapback" class="main">לסגור</button><button id="home">למסך הפתיחה</button></div>
+</section>
+
+<section id="fail" hidden><h2>הדפדפן הזה לא יכול להציג תלת-ממד</h2><p>המשחק צריך WebGL 2. נסו דפדפן מעודכן, או הפעילו האצת חומרה בהגדרות.</p></section>
+
+<script>
+/*JS*/
+</script>
+</body>
+</html>

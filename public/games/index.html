@@ -41,7 +41,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #ffbe4d; outline-offs
 <p id="sub"></p>
 <ul id="games"></ul>
 <script>
-const GAMES = [{"id":"ana-halcha-kata","url":"../index.html","en":{"name":"Katawise","sub":"A cat game in four dimensions"},"he":{"name":"אנה הלכה קטה?","sub":"משחק חתולים בארבעה ממדים"}}];
+const GAMES = [{"id":"another-me","url":"../another-me/index.html","en":{"name":"Another Me","sub":"Time-loop puzzles with a team of yourself, in Hebrew"},"he":{"name":"עוד אני","sub":"חידות בלולאות זמן, בצוות עם עצמכם"}},{"id":"katawise","url":"../index.html","en":{"name":"Katawise","sub":"A cat game in four dimensions"},"he":{"name":"Katawise","sub":"משחק חתולים בארבעה ממדים"}}];
 const WORDS = {
   en: { dir: 'ltr', sub: 'Puzzle games with one more direction', other: ['he', 'עברית'] },
   he: { dir: 'rtl', sub: 'משחקי חידות עם עוד כיוון אחד', other: ['en', 'English'] },
@@ -58,7 +58,7 @@ const saved = id => {
     return JSON.parse(stored(id)).lang;
   } catch (e) {}
 };
-let lang = stored('katawise-lang') || GAMES.map(g => saved(g.id)).find(Boolean);
+let lang = stored('katawise-lang') || saved('ana-halcha-kata');
 function speak(l) {
   lang = WORDS[l] ? l : 'en';
   const t = WORDS[lang];

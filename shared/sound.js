@@ -3,6 +3,17 @@
    instrument over the same chords, and after a turn you hear all four at once,
    each one from the side where that season is standing.
    --------------------------------------------------------------- */
+/* what is played for 32 beats, in half tones above D */
+const CHORDS = [
+  [0, 4, 7, 11, 14],
+  [-3, 0, 4, 7, 12],
+  [5, 9, 12, 16, 19],
+  [7, 12, 14, 19, 21],
+  [4, 7, 12, 14, 19],
+  [5, 9, 12, 14, 21],
+  [2, 5, 9, 12, 16],
+  [7, 11, 14, 17, 21],
+];
 class Sound {
   constructor() {
     this.on = true;
@@ -177,18 +188,8 @@ class Sound {
     }
   }
   beat(k, t) {
-    const CH = [
-        [0, 4, 7, 11, 14],
-        [-3, 0, 4, 7, 12],
-        [5, 9, 12, 16, 19],
-        [7, 12, 14, 19, 21],
-        [4, 7, 12, 14, 19],
-        [5, 9, 12, 14, 21],
-        [2, 5, 9, 12, 16],
-        [7, 11, 14, 17, 21],
-      ],
-      bar = (k >> 5) % 8,
-      ch = CH[bar],
+    const bar = (k >> 5) % 8,
+      ch = CHORDS[bar],
       s = k & 15,
       hz = n => 146.83 * Math.pow(2, n / 12),
       r = Math.random;

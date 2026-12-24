@@ -18,7 +18,7 @@ const KID = 1.12,
   CAT = 1.22;
 
 const Save = {
-  key: 'ana-halcha-kata',
+  key: 'ana-halcha-kata', // the game's first name: people's progress is saved under it, so it must not change
   d: { done: {}, days: {}, bank: {}, sound: true, last: 0, met: {}, lang: 'en' },
   load() {
     try {
@@ -1359,36 +1359,8 @@ class Game {
     this.update(Math.min(raw, 0.05));
     this.draw();
   }
-  /* Keep it smooth: draw fewer pixels on a slow machine, and undo that if it did not help.
-     A screen shows whole frames only, so one small step may change nothing: three are tried before giving up. */
   adapt(raw) {
-    const f = this.frames,
-      E = this.stage.E,
-      least = 0.42;
-    if (raw < 0.001 || this.noAdapt || this.time < 1.5) return;
-    f.push(raw);
-    this.span = (this.span || 0) + raw;
-    if (f.length < 50 && !(f.length > 7 && this.span > 2)) return;
-    const m = f.slice().sort((a, b) => a - b)[f.length >> 1];
-    f.length = 0;
-    this.span = 0;
-    const less = k => {
-        E.scale = Math.max(least, E.scale * k);
-      },
-      t = this.tried;
-    if (t && m >= t.m * 0.93) {
-      if (t.n++ < 2 && E.scale > least) less(0.8);
-      else {
-        E.scale = t.scale;
-        this.noAdapt = true;
-      }
-      return;
-    }
-    this.tried = null;
-    if (m > 0.024 && E.scale > least) {
-      this.tried = { m, scale: E.scale, n: 0 };
-      less(m > 0.04 ? 0.7 : 0.84);
-    }
+    adapt(this, raw);
   }
   update(dt) {
     this.time += dt;

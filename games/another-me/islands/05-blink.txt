@@ -1,0 +1,243 @@
+@ blink-01 | רגע של חושך | 1
+// wait one turn: the beam goes dark and the echo's gate is waiting
+- - *v10 - -
+S . . R E
+r - - - -
+
+@ blink-02 | צל באמצע המסדרון | 1
+// an echo stands in the blinking beam, so the long way behind it can be walked at any time
+*>100 . . . .
+- E - - S
+
+@ blink-03 | נגיעה ובריחה | 1
+// the gate is also the beam's shutter: the echo presses the plate just when you need it and steps off again
+*>10 R . . R E
+- - S . - -
+- - . r - -
+
+@ blink-04 | מחסה וקצב | 1
+// an echo stops one beam for good, and behind it you still have to hit the dark turns of a second one
+*>11100 E . # . S
+- - . . . -
+- - *^ - - -
+
+@ blink-05 | שניים על המשקולת | 2
+// both echoes go to the heavy plate, and you cross the blinking beam in its dark turns on the way to the gate
+- *v10 - . .
+E - . . S
+R . r2 - -
+
+@ blink-06 | שתי ציפורים בצל אחד | 1
+// the echo's last cell is both your plate and your shield
+*>11100 . R S r .
+- . - - - -
+- E - - - -
+
+@ blink-07 | שליח אל הקרן | 2
+// the first echo holds a gate so that the second can go and stop a beam that is rarely dark
+- . r R
+. . - E
+- S - *^1110
+
+@ blink-08 | חוסם ופותח | 2
+// one echo blocks a blinking beam, the next one uses its shade to get to your plate
+- - - *v *v0110 -
+- E - . . .
+. R r . - S
+- - . . . .
+
+@ blink-09 | שני קצבים | 1
+// two facing beams with different rhythms: one echo holds one of them and your gate, you count the other
+- S - - E -
+*>110 . r . R *<11100
+- - - . - -
+
+@ blink-10 | ריקוד ההמתנה | 1
+// two slow beams are seldom dark together: both walks mark time, and the echo ends where it shades you from both
+E R *v110 - -
+- . r - -
+- - . . -
+- - *^0110 S .
+
+@ blink-11 | מפתח ואז שמשייה | 2
+// the first echo opens the gate, the second goes through it and waits for the dark to become your shade
+*>1110 E . B .
+- - - - .
+- - b S .
+
+@ blink-12 | גשר מתוך הקרן | 2
+// both echoes weigh down the bridge's heavy plate, one of them from inside the beam, where it shades you too
+- *>0110 . R= .
+- . r2 - .
+. . R - E
+- . S - -
+
+@ blink-13 | אחת לארבע | 2
+// the beam shines one turn in four: an echo stays in it and both echoes keep the bridge
+- - - E - -
+. r R= . *<1000 -
+- r # # . S
+- . . . . -
+
+@ blink-14 | שניים מקיפים את החצר | 2
+// both echoes go round to the heavy plate on the beam's beat, and the first also shades your way
+. . . . -
+. . - . .
+S - - - r2
+. - - R .
+- - - E *^100
+- - - . .
+
+@ blink-15 | מגן למגן | 2
+// the first echo stops one beam so that the second can go and stop the other
+*>110 . - E .
+- . - - .
+- S - R .
+*> . . r -
+
+@ blink-16 | שלושה על אבן אחת | 3
+// three echoes each find a dark turn of their own to stand together on the triple plate
+- - *v10 - -
+S . . r3 *v10
+- . - R E
+
+@ blink-17 | צל מעביר צל | 2
+// each echo shades the next one as far as the next beam
+- - - - .
+- *> . . .
+S . r *<011 .
+. . - E R
+
+@ blink-18 | שומר הסף | 2
+// the first echo holds your gate, the second goes through behind it to stop the other beam
+- *v011 - - -
+- r R . -
+S . *^ . E
+
+@ blink-19 | המגן והשומרים | 3
+// one echo takes the beam so that two others can slip behind it and keep your gate open together
+r - *v1110 - -
+r . . - .
+- - . . .
+E R S . -
+
+@ blink-20 | שלוש עבודות | 3
+// one echo opens a door for all, one holds your second colour, and the third waits for the dark
+. - - -
+r S R b
+- - . -
+- - . B
+- - *^011 E
+
+@ blink-21 | אחד נגד שניים | 2
+// the second echo ends on the one cell where it stops both beams at once
+- - *v . -
+S - . . -
+r R E . *<10
+- - . . -
+
+@ blink-22 | מגן וגם משקל | 2
+// the second echo walks in the first one's shade, stops another beam and adds its weight to the plate
+- - . S -
+- *>1110 . r2 .
+. . . # R
+*> . - E .
+
+@ blink-23 | שלושה פנסים ושני צללים | 2
+// three beams and two echoes: the second echo has to take care of two of them
+*v - *v . -
+R - . E .
+r . . . *<110
+. - . - -
+S - . - -
+
+@ blink-24 | גשר על שני קצבים | 2
+// the echoes shade each other through two rhythms on the way to the plates of your bridge
+- - - - *v110 E
+S - - - . R=
+r . - . r *<0110
+- . . . . -
+
+@ blink-25 | שלוש קרניים שני גיבורים | 2
+// each echo stops a beam and adds its weight, between the dark turns of a third
+- S - -
+*>1110 . r2 -
+*>10 . R E
+- . *^1110 .
+
+@ blink-26 | שער כפול צל כפול | 2
+// the second echo passes the first one's gate, takes a beam on itself and helps to open the last one
+S . - *v1110 -
+. R - E -
+. r . . *<1110
+
+@ blink-27 | תורנות כפולה | 3
+// two gates in a row, and the echoes take the jobs one after another
+b *v110 - -
+R b r2 -
+B - . .
+E - - S
+- - . .
+
+@ blink-28 | צל אחר צל | 3
+// two echoes stand one after the other in the same blinking beam before the gate's keepers can come
+*> b . . -
+- *>10 . B E
+. . . - -
+b S . . -
+
+@ blink-29 | להזיז את הצל | 3
+// a later echo uses the first one's shade to stand nearer the lamp and widen it for everyone
+*>1110 r2 . . -
+- . # S -
+. R # . .
+- . E - -
+
+@ blink-30 | כולם בשביל השער | 3
+// the first echo catches the beam, the others pass through its gate and all meet on the last plate
+. *v1110 b -
+R b b -
+. r # .
+S . B E
+
+@ blink-31 | מסרק האור | 2
+// facing beams over a comb: the echoes swap the jobs of shield and gatekeeper
+- - - - - E
+- b - R S B
+*>1110 . R r . *<110
+- . . - - -
+
+@ blink-32 | בין שני זרקורים | 2
+// beams face each other over your gate, and only the right dark turns let both sides be shaded
+*>011 . r R *<
+- S - . .
+- - - *^110 E
+
+@ blink-33 | שלושה לשני שערים | 3
+// one echo's shadow carries two more, who share the work on two gates
+*v011 - . - E
+. r R . B
+. # # . .
+r b S - -
+
+@ blink-34 | מדרגות של צל | 3
+// every echo uses the shade of those before it to push the shield one step further
+. - *v - .
+. - . . E
+S - . R -
+. r . *<011 -
+
+@ blink-35 | קו ההגנה | 3
+// the echoes set up a shield against each beam so that the last one can reach the second gate
+*> r . B r
+*>1110 b . - R
+- - S - .
+- - . - E
+
+@ blink-36 | הלב המהבהב | 3
+// three echoes catch, shade and open for each other, and every one of them must keep the beat
+- - - .
+*>110 S r b
+- r R -
+- - . B
+- - *^110 E

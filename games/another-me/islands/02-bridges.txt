@@ -1,0 +1,205 @@
+@ bridges-01 | מישהו מחזיק את הגשר | 1
+// The bridge stands only while somebody is on the plate, so the echo stays there.
+r . - - -
+. S R= . E
+
+@ bridges-02 | צעד אחר צעד | 1
+// A bridge of two colours: the echo steps from one plate to the other while you cross.
+r b . - - - - -
+- - S - - - - -
+- - . . R= B= . E
+
+@ bridges-03 | עברתי, עכשיו תורך | 2
+// The second echo crosses on the first one's bridge to reach the plate that builds yours.
+r S . R= . b
+- . - - - -
+- B= - - - -
+- E - - - -
+
+@ bridges-04 | שני גשרים ושער | 1
+// One echo moves between plates and holds two bridges and then a gate for you.
+- . R= .
+. r - B=
+S - - R
+b - - E
+
+@ bridges-05 | שער ואז גשר | 1
+// One echo serves a gate first and a bridge afterwards.
+. . R= B b
+E - - . .
+- r S . -
+
+@ bridges-06 | שניהם על המלאכה | 2
+// Only you cross, and it takes both echoes on two plates to raise your bridge.
+E - - - - - -
+. B= S . - - -
+- - - r . R= b
+- - - - . b .
+
+@ bridges-07 | ליווי קצר | 2
+// The first echo opens a gate for the second, and then the two of them build your bridge.
+. . R= S -
+. - - b r
+E - r B -
+
+@ bridges-08 | כתף אל כתף | 2
+// Both echoes hold one bridge together and then both hold one gate.
+B R= S -
+. - b r
+E - - r
+
+@ bridges-09 | מעביר ומצטרף | 2
+// The second echo crosses on the first one's bridge and joins it to hold your gate.
+E R S
+- - b
+r B= r
+
+@ bridges-10 | חצי ועוד חצי | 2
+// Both echoes raise your first bridge, and the second one stays to hold the next by itself.
+- - - r S - . E
+b b . . . B= R= -
+
+@ bridges-11 | אחד עובר, שניים בונים | 2
+// The second echo goes over the first one's bridge, and then both hold another one for you.
+- - . B= b - S
+- - . - R= - b
+E . . - . . r
+
+@ bridges-12 | טובה וחזרה | 2
+// The second echo crosses with help, then the pair holds one gate and the first echo alone another.
+- r - - r
+- . - - B=
+S b . . .
+. - - - -
+R B . E -
+
+@ bridges-13 | אותו שער פעמיים | 2
+// You follow the second echo through the same gate, and then need both of them for a bridge.
+E B= . b - -
+- - R - - b
+- S . . . .
+. . - - - -
+r - - - - -
+
+@ bridges-14 | איפה שהוא עבר | 2
+// You follow the second echo over the first one's bridge, and then the pair opens your gate.
+- r S b . .
+E - - - - R=
+. - - . . .
+B . b . - -
+
+@ bridges-15 | שני כפתורים לגשר | 2
+// The two echoes hold a bridge and then a gate, and you never wait for a single helper.
+B= B= b - . . r
+R - S r . - b
+E - - - - - -
+
+@ bridges-16 | שלושה על כפתורים | 3
+// All three echoes work for your bridge, and the third one has one more bridge to hold.
+r S - -
+b . . b
+- - B= b
+- - R= -
+- - . E
+
+@ bridges-17 | הראשון עסוק | 2
+// The first echo serves a gate and a bridge while the second one first takes a turn at its job.
+E B= R= - r . b
+- - b R . R S
+
+@ bridges-18 | שליש ואז כולם | 3
+// One echo alone builds the third one's bridge, and then all three raise yours.
+S b . y B= y
+- - . - - -
+E Y= . y - -
+
+@ bridges-19 | עומד על הגשר | 2
+// You cross one bridge only because an echo is still standing on it.
+- B Y= y S
+R r - . -
+E - b r -
+
+@ bridges-20 | גשר, שער, גשר | 2
+// After the second echo crosses, you need the pair, then the second alone, then the pair again.
+- - - E .
+y - - - B=
+b Y= r . R
+S - - - -
+b - - - -
+
+@ bridges-21 | שלשה ברכבת | 3
+// Two echoes each cross on the first one's bridge, and then all three open your gate.
+- - - - b b
+r - S R= . -
+. . . - - -
+b - B E - -
+
+@ bridges-22 | מעצור בשער | 2
+// An echo stands in a gate and holds it for you like a doorstop.
+r B Y y S
+R= - - - .
+. - - r .
+E - - b -
+
+@ bridges-23 | שני נוסעים | 3
+// Two echoes travel the same way on the first one's help, and together they open your gate.
+S B E -
+y - - b
+r Y= R b
+
+@ bridges-24 | שלוש משמרות | 3
+// Each of your crossings has other keepers: one echo, all three, then another one.
+- - - r y . b S
+E B= R= Y - r r -
+
+@ bridges-25 | זוג ואז שלישייה | 3
+// Two echoes make the bridge for the third, and then all three make another one.
+S y b . B= y .
+- . . - - . -
+E Y= y b - - -
+
+@ bridges-26 | שלושה בני לוויה | 3
+// Two echoes pass the first one's gate one after the other, and then all three hold your bridge.
+- - - r R= .
+S - - r - .
+b r . B - E
+
+@ bridges-27 | מחזיק מהאמצע | 2
+// You cross the same bridge twice, the second time only because an echo stands on it.
+- r - . B= Y - - E
+b . S y - r . R .
+
+@ bridges-28 | שלוש טובות בחבילה | 2
+// Once the second echo is across, the pair holds a gate, another gate and a bridge.
+S b . r - -
+Y y - - - -
+r - . . B= .
+. b R - - E
+
+@ bridges-29 | כל הדרך ביחד | 2
+// The pair helps you with two gates and a bridge in turn after the second echo joins.
+- - - R E
+- b - B= -
+- y - . r
+r . S Y -
+- b - - -
+
+@ bridges-30 | שרשרת איים | 3
+// Each echo helps the next one a step further, on an archipelago of four islets.
+S b r . B= y
+- - R= . . -
+E Y= b - y -
+
+@ bridges-31 | מגדל של טובות | 3
+// Every echo builds on the one before it, and the last bridge needs two of them.
+r B= b . .
+- - . - .
+- - r B S
+- - r - -
+- E R= - -
+
+@ bridges-32 | פסגת הארכיפלג | 3
+// The whole crew is needed step by step: each new echo adds its weight to the crossings ahead.
+b . R b - - -
+- r S - - - -
+y y Y b . B= E

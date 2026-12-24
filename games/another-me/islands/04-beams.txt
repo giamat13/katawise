@@ -1,0 +1,300 @@
+@ beams-01 | לתפוס את האור | 1
+// your echo stays where the beam hit it and shields you
+- *v - -
+S . . E
+
+@ beams-02 | לא כל מקום טוב | 1
+// where the echo is hit matters: the first spot shields you but only one spot also presses the plate
+- - - - E -
+- - - - R -
+*> . . . r .
+- . - - . .
+- S . - . -
+- - . . . -
+
+@ beams-03 | לא למהר ללחוץ | 1
+// the plate that opens your door also opens the shutter of the laser, so the echo presses it late
+- *v - - -
+- R - - -
+S . . R E
+r - - - -
+
+@ beams-04 | מעבר לתהום | 1
+// light flies over the sky, and the echo holds your bridge from inside the light
+- - - - E
+- - - - B=
+*> - - b .
+- - . . S
+
+@ beams-05 | מדליק על עצמו | 1
+// the plate that opens the shutter is in the light, so the echo lights itself and shields the way
+. . . - - - -
+S . b . . B *<
+- - . . E . .
+
+@ beams-06 | קיצור מואר | 2
+// the second echo uses the first one's door while the first stands in the light
+- S . - - - -
+- r . - . . -
+*> . R . E . .
+
+@ beams-07 | סיבוב סביב הפנס | 1
+// the echo presses the plate on its way and only then goes to catch the light
+. . . - -
+. # *v - .
+. r . - .
+. - . - .
+S R . . E
+
+@ beams-08 | אחד לשער ואחד לאור | 2
+// one echo holds the plate inside the light and another shields the crossing above it
+- - *v - -
+. - . . .
+. . . . B
+- S b # E
+- - . . -
+
+@ beams-09 | בדיוק בזמן | 1
+// the echo takes a detour to stand in the first light just as you open its shutter, and ends shielding the second
+- . . . . -
+. b - . B *<
+. . - S *< -
+E - - - - -
+
+@ beams-10 | לפני שנדלק | 2
+// both echoes weigh the heavy plate and you pass the laser while its shutter is still shut
+*> - . . . R E
+- - - - - . R
+- . . . r2 . -
+- - S . - - -
+
+@ beams-11 | שני שומרים | 2
+// two lights on a short way, one echo for each
+r - . S .
+- . E R -
+- - *^ - -
+
+@ beams-12 | צומת של אור | 1
+// the echo stops on the plate where the two lights meet and blocks both
+- - . - - - -
+- . . - - - -
+*> R . - . r .
+S - . - . - E
+. . . . . . -
+- . - - - *^ -
+
+@ beams-13 | מגדלור על הגשר | 2
+// the second echo catches the light standing on top of its own bridge
+S - - -
+. R= - .
+r . . .
+*^ - . .
+- - - E
+
+@ beams-14 | מי יחזיק לי | 2
+// one echo lends the door to the second, which catches the light beyond it
+. . E -
+- - . .
+. r R -
+. # *^ -
+. . . -
+S . . .
+
+@ beams-15 | פינה מוצלת | 2
+// one echo keeps the light and the second only needs to keep the door
+. . . b - - .
+- . # B . E .
+. . . # . . .
+. - . S - *< -
+
+@ beams-16 | גשר ושער בים | 1
+// one echo holds a bridge and a door on its way to catch the light
+E . B= R -
+- - - . b
+. r S # .
+*^ - . . .
+
+@ beams-17 | כל אחד והפנס שלו | 2
+// each echo takes care of a different laser
+. . . . . . .
+- S # # B # .
+- - *v . . . b
+- . . . . - -
+- - E *^ - - -
+
+@ beams-18 | צל ואז גשר | 2
+// the second echo goes through the first one's shade, catches the light and holds your way open
+- - - . -
+- - E . -
+- - *^ . .
+S . *v B= .
+- . . . b
+
+@ beams-19 | חדר לכל צבע | 2
+// two echoes keep the light so that the last walk has both doors
+- . - - - - -
+. . . . . . b
+B # . # . # .
+R E # S . r *<
+
+@ beams-20 | מפתח משותף | 2
+// a colour that needs both echoes, each standing in its own light
+- . . - - - -
+- r S *< - - -
+*> r . . R . -
+- - . - - . -
+- - . - - . E
+
+@ beams-21 | אחד שוער אחד מגן | 2
+// one echo only holds the door and the other only takes the light
+. . S - -
+b # *v - -
+. . R . -
+- B . # .
+*> . r . E
+. . . - -
+
+@ beams-22 | שניים על אבן | 2
+// the heavy plate needs the second echo and you while both lasers are already caught
+- - E . - *<
+- . . . . -
+- . *< . . .
+. . # R - -
+- . # S - -
+. r2 . . - -
+
+@ beams-23 | שני תריסים | 2
+// one door needs both echoes and another needs only the second
+- *v S . r
+- r . - .
+- b . - -
+. . - - E
+. R B . .
+
+@ beams-24 | כל אחד ופנסו | 3
+// every echo goes one cell further into the light than the one before
+- . - -
+S R . r
+. . E *<
+
+@ beams-25 | חילופי משמרות | 2
+// each echo shields a different stretch of the way
+- *v . - - .
+- . . . . .
+. r R . *< .
+S - - - . E
+- - - - . -
+- - - - . -
+
+@ beams-26 | חושך ואז צל | 2
+// a shuttered stretch is passed in the dark and the next one in the shade
+- - *> . E -
+- *> r . R .
+. . . # # .
+- . # . # .
+. . . . . S
+
+@ beams-27 | תור על המזח | 2
+// one echo opens the way and catches the light, the second goes through its shade to catch it again
+. . . . # . E *<
+. # . . . . - -
+. # # R - - - -
+r . S . - - - -
+
+@ beams-28 | סיבוב של שלושה | 3
+// the third echo needs the second one's door while the first one's shade is still on the way
+. . . - - -
+b . # *v - .
+- . . . . .
+- . *> B . S
+. . - E - -
+
+@ beams-29 | מסדרון של צללים | 2
+// the second echo goes through the first one's shade and door to stand further down the same light
+- - . - . - -
+- - . . . . -
+- . . # # . -
+- . *> R r . .
+S . - E - - .
+
+@ beams-30 | כל צל מוליד צל | 3
+// every echo goes through the last shade and leaves a new one
+- - - E *<
+- *> . . -
+S . R . *<
+- . r . -
+
+@ beams-31 | צל בתוך צל | 2
+// the second echo goes through the shade of the first to catch another laser
+- . . . - .
+- . # . . S
+*> r . . - .
+E R . . - -
+- *^ . . - -
+
+@ beams-32 | שלושה מול פנס | 3
+// the light is taken three times, and two colours wait at the end
+r . b - -
+- - . . .
+- . . . *<
+- . R B .
+- S - . E
+
+@ beams-33 | השוער הראשון | 3
+// the first echo only keeps the door, and the next two catch the light one after the other
+*> E - -
+*> R S *<
+- r . .
+. . - -
+
+@ beams-34 | גשרים מעל החושך | 3
+// the third walk needs two bridges, held by echoes that each caught the light on the way
+S b - - - - - -
+. # r - - . B= .
+. . . R= . . # .
+*^ - . - . - . E
+
+@ beams-35 | פנסים פנים אל פנים | 2
+// the first echo serves two colours in the shade it makes
+- - - E - S
+b . r R *< .
+. B # # . .
+. . . . . -
+
+@ beams-36 | דלת וצל אחד | 3
+// the first echo keeps both a door and a shade for everyone while the others go further into the light
+- E *< -
+*> R r -
+. . . S
+
+@ beams-37 | רכבת צללים | 3
+// three echoes, each getting one step further in the shade of the one before
+- . - - -
+- . S - -
+*> r . R *<
+- . - . -
+- - - E .
+
+@ beams-38 | קודם כולם על האבן | 3
+// each echo opens another stretch of light until two of them can weigh the heavy plate down
+- - . S *<
+- - r2 R .
+*> . . - E
+- - . - -
+- - *^ - -
+
+@ beams-39 | אבן של שניים | 3
+// three echoes open the light step by step until two of them hold the heavy plate
+- - .
+- . .
+*v . E
+r R *<
+. S *<
+
+@ beams-40 | סבך של קרניים | 3
+// three echoes pass the shade and the door from one to the next across two lasers
+- - . *v -
+- . . E .
+. *> . B -
+S . R b *<
+- r . . .

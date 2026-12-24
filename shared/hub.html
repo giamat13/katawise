@@ -47,7 +47,7 @@ const saved = id => {
     return JSON.parse(stored(id)).lang;
   } catch (e) {}
 };
-let lang = stored('katawise-lang') || GAMES.map(g => saved(g.id)).find(Boolean);
+let lang = stored('katawise-lang') || saved('ana-halcha-kata');
 function speak(l) {
   lang = WORDS[l] ? l : 'en';
   const t = WORDS[lang];

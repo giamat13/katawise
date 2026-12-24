@@ -1,0 +1,168 @@
+@ gates-01 | מישהו צריך להישאר | 1
+// Somebody must stay on the plate so that the gate is open for you.
+S . . R E
+- r - - -
+
+@ gates-02 | שער ועוד שער | 1
+// One echo serves two gates: it presses one plate and then moves on to the other.
+S . . R . B E
+r . b - - - -
+
+@ gates-03 | רגע, תחכה לי | 1
+// Your echo has to go back, so you stand in the passage and wait for it.
+r . S . b
+- - R - -
+- - B - -
+- - R - -
+- - E - -
+
+@ gates-04 | ארבע ידיים | 2
+// Two plates of one colour need two echoes at once.
+r . S . . r
+- - R - - -
+- - E - - -
+
+@ gates-05 | שרשרת טובות | 2
+// The first echo lets the second through a gate, and the second one opens yours.
+b . R S r
+- - - B -
+- - - . E
+
+@ gates-06 | אחד פותח לשניים | 2
+// The second echo needs the first, and you need each of them on a plate of its own colour.
+- b
+S R
+r B
+- E
+
+@ gates-07 | שלוש תחנות | 1
+// One echo visits three plates in the order in which you meet their gates.
+Y R . - -
+E - B - -
+- - . - r
+- - b y S
+
+@ gates-08 | קודם עוזרים לחבר | 2
+// The second echo passes thanks to the first and only then takes its place for you.
+S . - -
+r b . R
+b # # B
+- . E .
+
+@ gates-09 | אחד ואז שניים | 2
+// First the one echo opens the way, then the second joins it on a double colour.
+- . S . .
+b r . # R
+. - - . B
+. . - - E
+b - - - .
+
+@ gates-10 | שלושה זה מספיק | 3
+// Three plates of one colour: every echo has its own place.
+- . - - -
+r . . - -
+R - S - .
+E - r . r
+
+@ gates-11 | נפגשים על צבע אחד | 2
+// The second echo goes through the gate of the first, and then both of them hold one colour.
+E - . S -
+. - r . -
+B . b . .
+b R - . .
+
+@ gates-12 | ביחד ואז לבד | 2
+// Both echoes hold one colour, then one of them leaves to open another.
+. b . r -
+. S - . .
+- - - - r
+- E . B R
+
+@ gates-13 | פעם אחת כל אחד | 2
+// You need both echoes together once, and before that each of them alone.
+r y S . y
+- - . - b
+- - Y B -
+- - - R E
+
+@ gates-14 | שוב אותו שער | 2
+// You pass the gate of the first echo too, and then a colour that needs both.
+. b S -
+B # . .
+. r # r
+. R E -
+
+@ gates-15 | מתחילים ביחד | 2
+// Both echoes hold the first gate, and only the second holds the next one.
+- - - . E
+r - - R -
+B b . B S
+- - . . .
+
+@ gates-16 | עומד בפתח | 2
+// The first echo leaves its plate, and the gate stays open only because the second stands in it.
+b . r . -
+. - - - -
+S R B y -
+- Y - - -
+- E - - -
+
+@ gates-17 | מעצור אנושי | 2
+// The second echo ends inside a gate and holds it for you, while the first changes plates.
+b . r -
+- S - -
+- R B y
+- - Y -
+- - E -
+
+@ gates-18 | כל אחד תורם שער | 3
+// Every new echo gets through with the help of the earlier ones and opens one more gate.
+- - - . .
+- . . . -
+E # G r .
+. B g - R
+- . S - b
+
+@ gates-19 | קודם מעצור, אחר כך כפול | 2
+// The second echo is a doorstop on the way and then you need both echoes on one colour.
+- - - b -
+r y . S -
+- - - B .
+- - r Y R
+- - - - E
+
+@ gates-20 | שלושתנו ואז מעצור | 2
+// A doorstop first, and then one colour that needs both echoes at once.
+b y r .
+. . - -
+S R B y
+- - Y -
+- E . .
+
+@ gates-21 | שניים בשביל השלישי | 3
+// Two echoes open the way for the third, and then all three hold your gate.
+- r -
+. b r
+R b S
+b B -
+- E .
+
+@ gates-22 | זוגות מתחלפים | 3
+// Each gate on your way is held by another pair of echoes.
+- S g b B g -
+- R r # G # .
+. b - E . . .
+
+@ gates-23 | הד בתוך שער | 3
+// The second echo parks in a gate, so the other two are free for the plates.
+. b g -
+- S R G
+- r # b
+- - . b
+- E B -
+
+@ gates-24 | שרשרת ארוכה | 3
+// Each echo is let through by those before it, and the pairs change along your way.
+- S R g B . -
+- r - - - g .
+b b - - E G .

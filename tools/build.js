@@ -7,7 +7,8 @@ const fs = require('fs'),
 
 const root = path.join(__dirname, '..'),
   out = path.join(root, 'public');
-const ORDER = ['rules', 'levels', 'engine', 'world', 'figures', 'stage', 'sound', 'words', 'daily', 'game'];
+// a game that does not need one of these simply has no such file
+const ORDER = ['kit', 'rules', 'levels', 'engine', 'models', 'world', 'figures', 'stage', 'sound', 'words', 'daily', 'game'];
 const analytics = fs.readFileSync(path.join(root, 'shared', 'analytics.html'), 'utf8').trimEnd();
 const write = (file, page) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -21,7 +22,12 @@ const write = (file, page) => {
   for (const id of source.GAMES) {
     const { read, file } = source(id);
     const css = await tidy(read('style.css'), 'css');
-    const js = await tidy(ORDER.map(read).join('\n'), 'babel');
+    const js = await tidy(
+      ORDER.filter(name => fs.existsSync(file(name + '.js')))
+        .map(read)
+        .join('\n'),
+      'babel',
+    );
     const page = read('page.html')
       .replace('<!--ANALYTICS-->', () => analytics)
       .replace('/*CSS*/', () => css)

@@ -243,6 +243,19 @@ void main(){
   vP=p; gl_Position=uVP*vec4(p,1.);
 }`;
 
+/* Shapes made of triangles, for a game that models its world in Blender. They go through the same light as the boxes. */
+const VERTEX = 24; // bytes: place (3 floats), normal, colour, then material, sway, chance, glow
+const VS_MESH = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 iC; layout(location=3) in vec4 iM;
+uniform mat4 uVP, uM; uniform vec4 uSlice; uniform float uTime, uWind;
+out vec3 vP, vN, vL, vH; out vec4 vC; flat out vec4 vM; out float vW, vU;
+void main(){
+  vec3 p=(uM*vec4(aP,1.)).xyz; vN=normalize(mat3(uM)*aN); vL=vec3(0.); vH=vec3(1.); vC=iC; vM=vec4(floor(iM.x*255.+.5),iM.yzw);
+  float sw=iM.y*uWind; if(sw>0.){ float q=uTime*1.6+p.x*.9+p.z*.7; p+=vec3(sin(q)*.10,sin(q*1.3+2.)*.02,cos(q*.8+1.)*.06)*sw*max(aP.y,0.); }
+  vW=uSlice.y; vU=p.x; vP=p; gl_Position=uVP*vec4(p,1.);
+}`;
+
 /* Cut a soft window through anything standing between the camera and the hero. */
 const GLSL_WINDOW = `
 uniform vec3 uEye, uHero; uniform float uWin;
@@ -515,7 +528,7 @@ class Engine {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     this.w = this.h = 0;
     this.stores = this.stores || [];
-    for (const s of this.stores) this.upload(s, s.boxes);
+    for (const s of this.stores) s.mesh ? this.uploadMesh(s) : this.upload(s, s.boxes);
   }
   store(boxes) {
     const s = { boxes };
@@ -523,8 +536,40 @@ class Engine {
     this.upload(s, boxes);
     return s;
   }
+  /* mesh: { v: bytes, VERTEX for every vertex, i: triangles as a Uint32Array } */
+  storeMesh(mesh) {
+    const s = { mesh };
+    this.stores.push(s);
+    this.uploadMesh(s);
+    return s;
+  }
+  uploadMesh(s) {
+    const gl = this.gl,
+      P = this.P;
+    P.mainM ||= this.prog(VS_MESH, FS_MAIN, 'mainM');
+    P.preM ||= this.prog(VS_MESH, FS_PRE, 'preM');
+    P.shM ||= this.prog(VS_MESH, FS_SHADOW, 'shM');
+    s.vao = gl.createVertexArray();
+    gl.bindVertexArray(s.vao);
+    s.buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.buf);
+    gl.bufferData(gl.ARRAY_BUFFER, s.mesh.v, gl.STATIC_DRAW);
+    s.ix = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, s.ix);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, s.mesh.i, gl.STATIC_DRAW);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, VERTEX, 0);
+    gl.vertexAttribPointer(1, 3, gl.BYTE, true, VERTEX, 12);
+    gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, VERTEX, 16);
+    gl.vertexAttribPointer(3, 4, gl.UNSIGNED_BYTE, true, VERTEX, 20);
+    for (let i = 0; i < 4; i++) gl.enableVertexAttribArray(i);
+    gl.bindVertexArray(null);
+  }
   drop(s) {
     this.gl.deleteBuffer(s.buf);
+    if (s.mesh) {
+      this.gl.deleteBuffer(s.ix);
+      this.gl.deleteVertexArray(s.vao);
+    }
     this.stores = this.stores.filter(t => t !== s);
   }
   upload(s, boxes) {
@@ -609,7 +654,7 @@ class Engine {
     gl.vertexAttribPointer(4, 4, gl.UNSIGNED_BYTE, true, STRIDE, o + 32);
     gl.vertexAttribPointer(5, 4, gl.UNSIGNED_BYTE, true, STRIDE, o + 36);
   }
-  /* One pass over everything: sliced things first, then the figures. */
+  /* One pass over everything: sliced things first, then the figures, then the meshes. */
   scene(pair, F, set) {
     const gl = this.gl;
     gl.bindVertexArray(this.vao);
@@ -624,24 +669,35 @@ class Engine {
       this.bindInst(d.s, d.first);
       gl.drawElementsInstanced(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0, d.count);
     }
-    gl.useProgram(pair[1].p);
-    u = pair[1].u;
-    set(u);
     let veil = 0; // a ghost covers only some of the samples of every pixel
-    for (const d of F.actors) {
-      if ((d.noShadow && F.pass === 'sh') || (d.ghost && F.pass !== 'main')) continue;
-      if ((d.ghost || 0) !== veil) {
-        veil = d.ghost || 0;
-        if (veil) {
-          gl.enable(gl.SAMPLE_COVERAGE);
-          gl.sampleCoverage(veil, false);
-        } else gl.disable(gl.SAMPLE_COVERAGE);
+    for (const [list, prog] of [
+      [F.actors, pair[1]],
+      [F.meshes || [], pair[2]],
+    ]) {
+      if (!list.length) continue;
+      gl.useProgram(prog.p);
+      u = prog.u;
+      set(u);
+      for (const d of list) {
+        if ((d.noShadow && F.pass === 'sh') || (d.ghost && F.pass !== 'main')) continue;
+        if ((d.ghost || 0) !== veil) {
+          veil = d.ghost || 0;
+          if (veil) {
+            gl.enable(gl.SAMPLE_COVERAGE);
+            gl.sampleCoverage(veil, false);
+          } else gl.disable(gl.SAMPLE_COVERAGE);
+        }
+        gl.uniformMatrix4fv(u.uM, false, d.m);
+        if (u.uTint) gl.uniform4f(u.uTint, ...(d.tint || [0, 0, 0, 0]));
+        if (d.s.mesh) {
+          gl.bindVertexArray(d.s.vao);
+          gl.drawElements(gl.TRIANGLES, d.s.mesh.i.length, gl.UNSIGNED_INT, 0);
+          continue;
+        }
+        gl.uniform1f(u.uActW, d.aw || 0);
+        this.bindInst(d.s, d.first);
+        gl.drawElementsInstanced(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0, d.count);
       }
-      gl.uniformMatrix4fv(u.uM, false, d.m);
-      gl.uniform1f(u.uActW, d.aw || 0);
-      if (u.uTint) gl.uniform4f(u.uTint, ...(d.tint || [0, 0, 0, 0]));
-      this.bindInst(d.s, d.first);
-      gl.drawElementsInstanced(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0, d.count);
     }
     if (veil) gl.disable(gl.SAMPLE_COVERAGE);
   }
@@ -700,7 +756,7 @@ class Engine {
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(1.6, 3);
-    this.scene([P.sh, P.shA], F, u => {
+    this.scene([P.sh, P.shA, P.shM], F, u => {
       base(u);
       gl.uniformMatrix4fv(u.uVP, false, F.lvp);
     });
@@ -711,7 +767,7 @@ class Engine {
     gl.viewport(0, 0, T.pre.w, T.pre.h);
     gl.clearColor(0.5, 0.5, 1, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    this.scene([P.pre, P.preA], F, u => {
+    this.scene([P.pre, P.preA, P.preM], F, u => {
       base(u);
       gl.uniformMatrix4fv(u.uVP, false, F.vp);
       gl.uniformMatrix4fv(u.uV, false, F.v);
@@ -751,7 +807,7 @@ class Engine {
     F.pass = 'main';
     this.bind(0, this.shTex);
     this.bind(1, T.ao2.t);
-    this.scene([P.main, P.mainA], F, u => {
+    this.scene([P.main, P.mainA, P.mainM], F, u => {
       base(u);
       gl.uniformMatrix4fv(u.uVP, false, F.vp);
       gl.uniform1i(u.uSh, 0);

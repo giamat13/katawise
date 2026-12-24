@@ -1,0 +1,20 @@
+@ mirrors-01 | הפינה של האור | 1
+// the light comes round the corner, so the echo must catch it before the corner to shade the corridor after it
+*> . . \ -
+- . - . E
+- . - . -
+- S . . -
+
+@ mirrors-02 | להקדים את האור | 1
+// one echo standing early on the beam's way protects both of your crossings, the one before the mirror and the one after it
+. . . S . -
+*> . . . \ -
+- - . - . E
+- - . . . -
+
+@ mirrors-03 | הדלת של האור | 1
+// opening your gate also opens the way of the beam to your crossing, so the echo presses late
+*> R \ - -
+- - . - -
+S . . R E
+r . . - -

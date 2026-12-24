@@ -2,12 +2,13 @@
   "name": "katawise",
   "version": "1.0.0",
   "private": true,
-  "description": "A puzzle game in four real dimensions. The fourth one is the seasons.",
+  "description": "Puzzle games with one more direction.",
   "scripts": {
     "build": "node tools/build.js",
     "test": "node test/run.js",
-    "months": "node games/ana-halcha-kata/tools/months.js",
-    "days": "node games/ana-halcha-kata/tools/days.js"
+    "months": "node games/katawise/tools/months.js",
+    "days": "node games/katawise/tools/days.js",
+    "islands": "node games/another-me/tools/check.js"
   },
   "devDependencies": {
     "@fontsource/frank-ruhl-libre": "^5.3.1",

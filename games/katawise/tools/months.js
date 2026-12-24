@@ -1,6 +1,6 @@
 /* npm run months: solves every month, to Kata and to Kata with the yarn, and writes the lengths of the
    shortest answers into src/levels.js. Run it after changing a map. */
-const { load, read, write } = require('../../../tools/source')('ana-halcha-kata');
+const { load, read, write } = require('../../../tools/source')('katawise');
 const { parseLevel, startState, solve, LEVELS } = load(['rules', 'levels'], ['parseLevel', 'startState', 'solve', 'LEVELS']);
 
 const lines = LEVELS.map(def => {

@@ -212,7 +212,7 @@ const TEXT = {
 
   he: {
     dir: 'rtl',
-    title: 'אנה הלכה קטה?',
+    title: 'Katawise',
     other: { lang: 'en', name: 'English' },
     space: 'רווח',
     ana: 'אנה',
@@ -251,7 +251,7 @@ const TEXT = {
       dial: 'לסובב אל הממד הרביעי',
       space: 'רווח',
       titleScreen: 'מסך הפתיחה',
-      title: 'אנה הלכה קטה?',
+      title: 'Katawise',
       sub: 'משחק חתולים בארבעה ממדים',
       today: 'החידה של היום',
       games: 'עוד משחקים',
@@ -273,7 +273,7 @@ const TEXT = {
     could: (n, goal, yarn) => n + ' צעדים. אפשר ב־' + goal + (yarn ? ', עם הצמר.' : '.'),
     next: { day: 'עוד חידה', month: name => 'ל' + name, year: 'ללוח השנה' },
     copy: { done: 'הועתק', blocked: 'ההעתקה נחסמה' },
-    result: (name, n, goal) => ['אנה הלכה קטה? ' + name, n + ' צעדים, הכי קצר ' + goal],
+    result: (name, n, goal) => ['Katawise ' + name, n + ' צעדים, הכי קצר ' + goal],
     yarnCount: n => n + ' מתוך 12',
     found: ', נמצאה',
     now: 'עכשיו',

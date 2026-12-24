@@ -15,7 +15,7 @@ module.exports = async ({ check, open }) => {
         if (!!en !== !!he) missing.push(at);
         if (/undefined|NaN|\[object/.test(en + he)) broken.push(at);
         if (HEBREW.test(en) && !at.startsWith('.other')) hebrewInEnglish.push(at);
-        if (WORD.test(he.replace(/WebGL|Esc/g, '')) && !/^\.(other|dir)/.test(at)) englishInHebrew.push(at);
+        if (WORD.test(he.replace(/WebGL|Esc|Katawise/g, '')) && !/^\.(other|dir)/.test(at)) englishInHebrew.push(at);
         return;
       }
       if (en && typeof en === 'object')

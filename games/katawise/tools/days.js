@@ -7,7 +7,7 @@
                       ./bank LEVEL HOW_MANY SECONDS SEED > tools/mine/bank_LEVEL.txt     (levels 0 to 6) */
 const fs = require('fs'),
   path = require('path'),
-  { load, read, write } = require('../../../tools/source')('ana-halcha-kata');
+  { load, read, write } = require('../../../tools/source')('katawise');
 const { parseLevel, startState, solve, act } = load(['rules'], ['parseLevel', 'startState', 'solve', 'act']);
 
 const PER_LEVEL = +(process.argv[2] || 53),
