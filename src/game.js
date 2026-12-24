@@ -1712,11 +1712,14 @@ class Game {
         this.spots(p.x, p.z, 0, (u, f) => {
           if (f > 0.5) C.put('print', T(u, p.y, p.z, FACE[p.a], 0, 0, 1, 1, 1), null, true);
         });
+    let pw = V.w; // the year repeats across the slice, but the trail is drawn once, walking on from the kid
     this.trail.forEach((p, i) => {
-      const k = clamp((t - p.t) * 5, 0, 1);
+      const k = clamp((t - p.t) * 5, 0, 1),
+        at = (pw += near4(p.w - pw)) - V.w;
       if (k > 0)
-        this.spots(p.x, p.z, p.w, (u, f) =>
-          C.put(
+        this.spots(p.x, p.z, p.w, (u, f, dw) => {
+          if (Math.abs(dw - at) < 1)
+            C.put(
             'paw',
             T(
               u,
@@ -1729,10 +1732,10 @@ class Game {
               1,
               1.35 * f * k * (1 + 0.06 * Math.sin(t * 5 - i)),
             ),
-            null,
-            true,
-          ),
-        );
+              null,
+              true,
+            );
+        });
     });
     if (this.mouse && this.mode === 'play' && !this.anim && this.intro >= 1) {
       const h = this.pickCell(...this.mouse),
