@@ -29,8 +29,8 @@ const write = (file, page) => {
     const main = id === source.MAIN;
     if (main) write(path.join(out, 'index.html'), page.replace('<html ', '<html data-games="games/index.html" '));
     else write(path.join(out, id, 'index.html'), page);
-    fs.mkdirSync(path.join(out, id), { recursive: true });
-    fs.copyFileSync(file('card.jpg'), path.join(out, id, 'card.jpg'));
+    fs.mkdirSync(path.join(out, 'games'), { recursive: true });
+    fs.copyFileSync(file('card.jpg'), path.join(out, 'games', id + '.jpg'));
     games.push({ id, url: main ? '../index.html' : `../${id}/index.html`, ...JSON.parse(read('game.json')) });
   }
   const hub = fs
