@@ -5,140 +5,6 @@
 - . - . -
 - S . . -
 
-@ mirrors-03 | הדלת של האור | 1
-// opening your gate also opens the way of the beam to your crossing, so the echo presses late
-*> R \ - -
-- - . - -
-S . . R E
-r . . - -
-
-@ mirrors-04 | ? 4 | 2
-// a02: X1 | S1(1) X2m | S1(1) S2m(2)
-- # E . . - -
-. . . R . . #
-*> . / . . . *<
-# - . . . - .
-r # . S . . .
-
-@ mirrors-05 | ? 5 | 2
-// a14: - | Ga(1) X1m | Ga(1) S1m(2)
-S . # # # # #
-. . . . *v # #
-# . r # \ E -
-# # R . . . #
-
-@ mirrors-06 | ? 6 | 2
-// a15: S1m X1m | S1m S1m(1) Ga(1) X1m | S1m S1m(1) Ga(1) S1m(2)
-# # # # # # #
-# S . . # # #
-. . # r # # #
-# # . R E # #
-# *> . / - # #
-
-@ mirrors-07 | ? 7 | 2
-// a15: X1m | S1m(1) | S1m(1) Ga(2)
-# *> . \ r - -
-- . . . . . .
-- - # . . # .
-- - . S # . R
-- . . . - # E
-
-@ mirrors-08 | ? 8 | 2
-// a03: - | K1 X2m X1 | K1 S2m(2) S1(2) Ga(1)
-- - # *> \
-r . . . -
-# . *>110 . .
-. . # # .
-S # . E R
-
-@ mirrors-09 | ? 9 | 2
-// a03: K1m X1m | Ga(1) K1 X1 | Ga(1) K1 S1(2)
-*>110 E . . \
-. - R - .
-. . . - .
-S # . . .
-. r . . /
-
-@ mirrors-10 | ? 10 | 2
-// a04: X1m | S1m(1) Ba(1) X1 | S1m(1) Ba(1) S1m(2)
-# # *> . \ #
-- . B= . . #
-- . . # . E
-# b . S / #
-. . . . # #
-
-@ mirrors-11 | ? 11 | 2
-// a16: K1 X1 X2 | K1 S1(1) S2(1) K2 S1m(1) K1m | K1 S1(1) S2(1) K2 Ba(2) K3 S3
-*>1110 . . B B= E
-# *>10 S . . \
-- # . . . .
-# - # . *^011 b
-
-@ mirrors-13 | ? 13 | 2
-// a08: X1 | S1m(1) X2 | S1m(1) S2(2)
-# *> - . \ .
-# . . . . b
-S . *> B= . .
-. - # . # E
-
-@ mirrors-14 | ? 14 | 2
-// a07: S1m X1m | S1m S1m(1) Ga(1) X1 | S1m S1m(1) S1m(2)
-# *> R \ - #
-^ . . . . #
-. r ^ / . #
-. # . . . .
-. S - E # .
-
-@ mirrors-15 | ? 15 | 2
-// a07: S1m X1m | S1m Ga(1) X1 | S1m Ga(1) A S1m(2)
-. *> R \ # #
-. . R . - #
-. r v / # -
-. # . E # #
-S # # . # -
-
-@ mirrors-16 | ? 16 | 2
-// a24: K1 K2m X1m X2 | K1 K2m S1m(1) S2(1) Ga(1) X3 | K1 K2m S1m(1) S2(1) Ga(1) S3(2) K3
-# # . *v11100 S
-# # . . .
-# *>100 r / .
-*>011 . R . #
-# E # # #
-
-@ mirrors-17 | ? 17 | 3
-// a23: - | Ba(1) X1m | Ba(1) S1m(2) X2 | Ba(1) S1m(2) S2(3)
-# # . . # #
-# # # E *v -
-# # *> . - #
-# # # . / #
-# S r R= - -
-
-@ mirrors-18 | ? 18 | 3
-// a23: X1 | S1(1) Ba(1) X2m | S1(1) Ba(1) S2m(2) X2m | S1(1) Ba(1) S2m(2) S2m(3)
-# *> \ - . .
-# *v E . . .
-S - \ . # #
-. . . R= # #
-. r . . . #
-
-@ mirrors-19 | ? 19 | 3
-// a12: S1m X1m | S1m Ga(1) X1m X2 | S1m Ga(1) S1m(2) S2(2) X1m | S1m Ga(1) S1m(2) S2(2) S1m(3)
-- *> \ . # #
-# # . E # #
-*> . B # # #
-# . . # # #
-# . b # # -
-# . S # - -
-
-@ mirrors-20 | ? 20 | 3
-// a12: S1m | S1m Ga(1) X1m | S1m Ga(1) S1m(2) X1m | S1m Ga(1) S1m(2) S1m(3)
-*> - \ E # #
-# # . . # #
-# . B # # -
-# . . . # #
-# . # S # -
-# . b - - #
-
 @ mirrors-02 | להקדים את האור | 1
 // you cross the beam twice after the mirror, so the echo stands early, before the corner, and protects both crossings at once
 *> . . . \ -
@@ -146,3 +12,266 @@ S - \ . # #
 - . - @1 . E
 - . - - - -
 - S . . . @1
+
+@ mirrors-03 | הדלת של האור | 1
+// opening your gate also opens the way of the beam to your crossing, so the echo presses late
+*> R \ - -
+- - . - -
+S . . R E
+r . . - -
+
+@ mirrors-04 | גם שוער וגם צל | 1
+// a single echo opens your gate and also takes the light for you
+- - S . .
+- - . . -
+- r . R .
+- . # E \
+*> . . . /
+
+@ mirrors-05 | עוד לא לפתוח | 2
+// the shut gate keeps the light off your way, so the two who open it must wait until you have crossed
+- - . . .
+. . . E -
+R \ R *< -
+. r2 S - -
+
+@ mirrors-06 | שער, צל וקפיצה | 2
+// one echo holds the gate, one catches the light, and only then you can jump
+- *> . - \
+- . . . .
+r S . - .
+- - . R /
+E @1 - @1 -
+
+@ mirrors-07 | מטרייה ושוער | 2
+// one echo is your umbrella and the other your doorman
+*> . \ r - -
+. . . . . .
+- - . . # .
+- . S - . R
+. . . - - E
+
+@ mirrors-08 | אחד קופץ אחד נשאר | 2
+// one echo jumps over to block the beam while the other stays behind on the plate
+*> . . . \
+. # . - @1
+S . . - .
+- @1 r - .
+E R - - -
+
+@ mirrors-09 | השוער נשאר בחוץ | 2
+// the first echo only holds the gate, and the second goes through it to stand in the light for you
+S . - - - -
+. . . . *v -
+- . r # \ E
+- - R . . .
+
+@ mirrors-10 | צעד לפני הקודם | 2
+// the second echo goes into the light closer to the laser than the first, to shade what the first could not
+S . . . .
+. R . . \
+*> . . . /
+. # . . .
+. r E . .
+
+@ mirrors-11 | מראה לשניים | 2
+// two lasers share the mirrors from both sides: the first echo stops one, so that the second can go and stop the other
+- - E . . - -
+. . . R . . -
+*> . / . . . *<
+- - . . . - .
+r - . S . . .
+
+@ mirrors-12 | צל על צל | 2
+// the second laser can only be stopped from inside the shade of the first
+- *> - . \ .
+- . . . . b
+S . *> B= . .
+. - - . - E
+
+@ mirrors-13 | קודם צל אחר כך משקל | 2
+// the echo that blocks the beam is also half of the weight on the heavy plate
+*> . . . \
+. - r2 - .
+S . . R E
+- . . . -
+
+@ mirrors-14 | לתפוס לפני הפינה | 2
+// the first echo is caught past the corner, and the second, let through the gate, catches the beam before it
+*>110 E . . \
+. - R - .
+. . . - .
+S # . . .
+. r . . /
+
+@ mirrors-15 | חץ בתוך הצל | 2
+// an echo holds the gate from the light, and you leave through a one way lane that the second one shades
+. *> R \
+. . R .
+. r v /
+. - . E
+S - - .
+
+@ mirrors-16 | מחליפים משמרת | 3
+// the guard in the light is replaced, and then two echoes must share the weight of the gate
+*> \ - - .
+- . . E .
+. r # < R
+- . r S .
+. . . - -
+
+@ mirrors-17 | קריצה בחושך | 2
+// an echo slips past the blinking beam in the dark and then catches the steady one for you
+- - - *> \
+r . . . -
+- . *>110 . .
+. . # # .
+S - . E R
+
+@ mirrors-18 | צל ואחר כך משקל | 2
+// two echoes first shield you from two lasers and then weigh down the heavy plate together
+E - - - -
+. - - - -
+. - . *< -
+R r2 S . -
+- - \ . *<
+
+@ mirrors-19 | שניים על הכפתור | 3
+// two echoes are the weight on the heavy plate, so only a third can catch the light
+- - . - -
+- r2 . . .
+. S *> \ R
+- - - E .
+- - - . .
+
+@ mirrors-20 | הצל זז אחורה | 2
+// the echo that holds your bridge stands in the light, and the second moves the shade back toward the laser
+- - *> . \ -
+- . B= . . -
+- . . # . E
+- b . S / -
+. . . . - -
+
+@ mirrors-21 | שומר מחליף | 2
+// the first echo is caught far along the beam, and the second takes over the guard closer to the laser
+- S . . -
+. . # r -
+- - . R E
+- *> . / -
+
+@ mirrors-22 | שרשרת של צל | 3
+// a chain: the first echo holds the bridge, the second catches one laser, the third catches the other in its shade
+- . . -
+- - E *v
+- *> . -
+- - . /
+S r R= -
+
+@ mirrors-23 | כיכר של אור | 2
+// one echo stands where the light passes twice and stops both beams at once
+*>1110 r . \ -
+- - . . -
+- - *> S R
+- - - - E
+
+@ mirrors-24 | שתי קרניים, פינה אחת | 2
+// two lasers: the first echo stops one and then moves the shade of the mirrored one
+- *> S . -
+- . R r .
+. . # . -
+E . *> / -
+- . - - -
+
+@ mirrors-25 | קפיצה בין קרניים | 3
+// jump pads carry the echoes behind the mirrors, where each one can stop another leg of the light
+. . *v . .
+*v E . R -
+r . @1 . .
+. R S . .
+ @1 . / . .
+
+@ mirrors-26 | שלושה אורות וגשר | 2
+// three lasers and a bridge: the echoes cross on the dark beats and hand the shade on to each other
+*>1110 . . B B= E
+- *>10 S . . \
+- - . . . .
+- - - . *^011 b
+
+@ mirrors-27 | שני צבעים, שני אורות | 3
+// one echo stops the first laser, another keeps two gates open, and the last catches the second laser
+- - - *v - .
+- - - \ . E
+S r - - - .
+b . R B . .
+. *^ - - . -
+
+@ mirrors-28 | לפי הקצב | 2
+// two blinking lasers and a steady one: walk on the dark beats and leave an echo where the light never rests
+- - . *v11100 S
+- - . . .
+- *>100 r / .
+*>011 . R . -
+- E - - -
+
+@ mirrors-29 | מדרגות של אור | 3
+// every echo gets one leg of the beam further than the one before it, over the bridge the first one holds
+- *> \ - . .
+- *v E . . .
+S - \ . - -
+. . . R= - -
+. r . . . -
+
+@ mirrors-30 | מגן ומשקולת | 3
+// the echoes that shield you from two lasers are the same ones that must end up on the heavy plate
+- - . - - -
+- *v . - - -
+*> r2 . . - -
+- \ S . R E
+- - . - . -
+
+@ mirrors-31 | הולכים אל המקור | 3
+// the first echo holds the gate, and the next ones take the shade step by step back toward the lasers
+- *> \ .
+- - . E
+*> . B -
+- . . -
+- . b -
+- . S -
+
+@ mirrors-32 | טור אל הלייזר | 3
+// each echo comes one step closer to the laser than the one before, in the shade it left
+*> \ - -
+- E . .
+- R . -
+- r # S
+- . . .
+
+@ mirrors-33 | סולם של שלושה | 3
+// the first echo holds two gates, and the next two move the shade along the beam behind them
+. G E \
+. R - *^
+- r - -
+- . - -
+g S . -
+
+@ mirrors-34 | האור נכנס בשער | 3
+// the beam runs through your own gate: the echoes move its end back again and again before you pass
+*> . R r .
+- . . - S
+- E . - -
+*> . / - -
+
+@ mirrors-35 | שלוש פעימות | 2
+// three lasers that beat differently: every echo waits for its own dark turn and leaves the shade behind
+*>10 E . \ -
+- *>11100 R r -
+- - - . S
+- - - *^11000 -
+
+@ mirrors-36 | תורנות באור | 3
+// two lasers: the echoes take turns in the light, each one opening the way for the next
+- - - *v E
+- - - . .
+. . . R -
+*> r . / -
+- . . S -

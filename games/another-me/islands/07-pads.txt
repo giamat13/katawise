@@ -10,10 +10,241 @@ S . @1 - - -
 // the echo jumps to a plate on the other islet and opens the gate at home
  @1 . r - - - -
 - - - - - - -
-- - @1 . S . R E
+- - @1 S . R E
 
 @ pads-03 | כלוא באי | 1
 // you are thrown behind a gate, and somebody at home must let you out
 r . S @1
 - - - -
  @1 R . E
+
+@ pads-04 | שליח ושומר | 1
+// the echo crosses the pads to hold the gate, then comes back and stops the beam that would catch you
+*> - . - - E - S
+. . @1 . r R @1 .
+
+@ pads-05 | כל אחד לאי שלו | 2
+// two plates on other islets: each echo jumps to its own, and only then the gate at home is open
+ @2 r r - . . .
+- . - . . - @2
+E R S . - - -
+
+@ pads-06 | קפיצה אל הצל | 2
+// one echo holds the plate, the second jumps through the gate into the beam, you follow in its shade
+S . @1 - - @1 . .
+. - - - - - - R
+r . . *> . . . E
+
+@ pads-07 | אין דרך חזרה | 2
+// two plates behind a one-way arrow: each echo gets to its plate by its own round of jumps
+- r - - .
+. r < @1 S
+. - . - -
+- R E - -
+ @1 . - - -
+
+@ pads-08 | קיצור בשבילי | 2
+// the pads and arrows take the echoes to the plates, while you go through the gate that they hold
+. . < R - r . < @1
+E - . S @1 r - - -
+
+@ pads-09 | תורנות על האיים | 2
+// one echo holds the plate across the pads, the other jumps into the light, and only then can you go
+S @1 - . *v -
+- r - . . .
+- . . . - R
+- - - - E .
+- - @1 . - .
+
+@ pads-10 | האור חוזר | 2
+// the closed gate keeps the beam off; opening it lets the light back, so somebody has to stand in it
+. . . - - E - -
+. - S . - R . *<
+- - - @1 - - r .
+- - - - - - - @1
+
+@ pads-11 | שלושה בין הבזקים | 2
+// everybody jumps into a blinking beam between its flashes, two echoes for two plates and then you
+. @2 - S -
+- *>1100 . @2 -
+- r r R E
+- - - - .
+
+@ pads-12 | צל באי הרחוק | 2
+// the first echo stops the light on the far islet, the second hides behind it and reaches the plate
+ @1 . . - S
+- - . . .
+- - - - -
+- g . G -
+- @1 *< . E
+
+@ pads-13 | חצים ואיים | 2
+// arrows let each islet be left only one way, so the two echoes go round differently to their plates
+ @1 - R . r . - S @1
+. - E - - r . < .
+
+@ pads-14 | מדליקים וחוסמים | 2
+// behind the closed gate there is no light: one echo opens it, the next goes through and blocks the beam
+- @1 . - - - - -
+. . - r . - E -
+- . - . @1 S R *<
+
+@ pads-15 | שניים כבדים, אחד רחוק | 3
+// the heavy plate is at home and the light one across the pads, so the three echoes split
+. S - E . -
+r2 - - - R .
+. @1 . - @1 r
+
+@ pads-16 | גשר של חברים | 2
+// the first echo's plate lets the second cross a bridge, and together they open your gate
+E R - r . - -
+- @1 - . # S .
+- . . B= @1 b -
+- - . . - . -
+- - r - - - -
+
+@ pads-17 | משקל באי אחר | 3
+// a heavy plate and a light one on different islets: three echoes jump, you walk through
+E R . . S
+- . . @1 .
+. - - r2 R
+ @1 - r . -
+
+@ pads-18 | צבע אחרי צבע | 2
+// the first echo opens the way for the second, and both colours must be held for you
+. - r @2 . - -
+. g R - @2 . -
+- . - - - . -
+- G - - - g .
+- E - - - S -
+
+@ pads-19 | שתי קפיצות למשקולת | 3
+// two pairs of pads: two echoes must meet on the heavy plate while a third serves the other one
+. S . - -
+. - . - -
+- - . - -
+E R @2 - r2
+. - @2 . r
+
+@ pads-20 | שני צבעים בים | 2
+// a bridge and a gate of two colours: the echoes split between the islets to hold both
+. . - E - - @2
+R= B . . - r .
+b - - - - - -
+r @2 b - - - -
+- S . - - - -
+
+@ pads-21 | הצל זז קדימה | 2
+// the first echo's shade lets the second go further and take over the shield nearer to the exit
+- - - - S R @1 .
+- - . . r . - -
+*> E @1 . - . - -
+- - - . - . . -
+
+@ pads-22 | משקולת תחת הבזקים | 2
+// a blinking beam crosses the heavy plate: the first echo stays in it so that two can weigh it down
+. . . @1 - @1
+. - - *>110 r2 .
+. S - E R -
+. - - - - -
+
+@ pads-23 | קופצים מאחורי הגב | 3
+// two echoes make shade one behind the other, and the third jumps behind them to the plate
+r . - - -
+. # . . -
+ @1 *> @1 . .
+. - E R S
+
+@ pads-24 | שלושה בשורה | 3
+// three plates behind a one-way arrow: the pads are the way round, one echo for each plate
+. b b b
+^ # # B
+ @1 # # E
+- S . @1
+
+@ pads-25 | צעד לתוך האור | 2
+// one echo stops the light far away, the next passes the gate and stops it closer
+- g @1 -
+- - G .
+. E *< S
+. # . .
+. @1 . .
+
+@ pads-26 | המראה והקפיצה | 3
+// a mirror bends the beam through the islets: two echoes shield in turn so the third can hold the gate
+. - - - -
+. @1 - - -
+S # r @1 -
+- *> . / -
+- - R . E
+
+@ pads-27 | עוד אחד קדימה | 3
+// each echo goes one step further into the light than the one before it, the third one by pad
+- . - *v -
+. . . @1 -
+E - - R r
+- @1 . - S
+
+@ pads-28 | פותחים את החושך | 2
+// opening the gate also opens the way of the beam, so the echoes carry the shade along in turn
+- . @1 - - . - -
+- - - - . . . -
+- . @1 r R *< . .
+S . . - - - . E
+
+@ pads-29 | שלשלת איים | 3
+// gate, shade, shade, bridge: every body is let further by the one before it
+- . - . - - @1
+ @1 r R b - - .
+S - *^ . B= E -
+
+@ pads-30 | שני צבעים, שלושה חברים | 3
+// three echoes fill the plates of one colour and the last of them alone opens the other
+S . @1 . .
+- - - - -
+ @1 . . - -
+- r - - -
+. r r - -
+b . B R E
+
+@ pads-31 | מחכים לחושך | 2
+// a gate and a blinking beam together: the first echo waits for the dark and then shields the others
+- - - . - - E -
+*>110 . r r @1 . R .
+- . - - S - @1 .
+
+@ pads-32 | הדלת שבסוף | 3
+// one echo's gate lets the next two in, and all three are needed for the last gate
+- . - @1 r -
+ @1 b B # . S
+- - . r # R
+- - r - . E
+
+@ pads-33 | הבזקים על המשקולת | 2
+// two blinking beams around a heavy plate: the echoes shield each other from both
+. . @1 - - @1
+- . . *>110 r2 .
+. S - E R -
+- - - . *^110 -
+
+@ pads-34 | חומה שגדלה | 3
+// every echo stops the same light one step further on, until the third one reaches the plate
+- - E - -
+- . R - -
+*> r . . @1
+. @1 - - -
+S . - - -
+
+@ pads-35 | אור משני הצדדים | 2
+// two blinking beams from both ends: each echo finds its own dark moment and stays as a shield
+*>0110 . . r . R . *<1110
+- @1 # R - - . -
+- - @1 S - - E .
+
+@ pads-36 | משחק של מגינים | 3
+// three beams: the echoes take turns as shields, each covered by those before it
+- . @1 .
+- - - -
+- *> r @1
+. . R S
+- E *^ *^

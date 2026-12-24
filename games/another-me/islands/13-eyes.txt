@@ -1,0 +1,17 @@
+@ eyes-01 | להסתיר ממנה | 1
+// an echo steps into the beam, the eye sees no light and opens the gate
+*> . . r?
+S . . R
+- - - E
+
+@ eyes-02 | עין ורגל | 2
+// the gate needs both the shaded eye and the plate, one echo for each
+*> . . r? -
+S . . R E
+. . r - -
+
+@ eyes-03 | קריצה | 1
+// the beam blinks, so the eye's gate is open in the dark turns, while the echo holds the other gate
+*>10 . . . r? -
+S . . . R B
+b . - - - E
