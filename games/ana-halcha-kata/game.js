@@ -1125,7 +1125,7 @@ class Game {
       this.snd.click();
       this.title();
     });
-    on('games', () => (location.href = '../index.html'));
+    on('games', () => (location.href = document.documentElement.dataset.games || '../games/index.html'));
     on('today', () => {
       this.snd.click();
       this.leave(() => this.open(todayLevel()));

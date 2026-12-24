@@ -14,7 +14,7 @@ Ana and kata are the real names of the two directions along a fourth axis, the w
 
 ## Play
 
-Open `public/index.html` in a browser with WebGL 2 and pick a game. Each game is one file, and there is nothing to install. The game is in English, and the button in the corner switches it to Hebrew.
+Open `public/index.html` in a browser with WebGL 2 to play the main game; "More games" leads to the list. Each game is one file, and there is nothing to install. The game is in English, and the button in the corner switches it to Hebrew.
 
 | | Keyboard and mouse | Touch |
 |---|---|---|
@@ -66,7 +66,7 @@ A map is text. A digit is a height, `#` is a wall, `~` is water, `o` is a crate,
 
 משחק חידות בארבעה ממדים. החתולה קטה נעלמת מבתים נעולים, כי היא מכירה עוד כיוון אחד. במשחק הכיוון הזה הוא עונות השנה: מסובבים את העולם, וארבע העונות נפרשות זו ליד זו. קיר שסגור בסתיו אפשר לעקוף דרך החורף.
 
-כדי לשחק, פותחים את `public/index.html` בדפדפן ובוחרים משחק. אין מה להתקין. המשחק נפתח באנגלית, והכפתור בפינה מעביר לעברית.
+כדי לשחק, פותחים את `public/index.html` בדפדפן ומשחקים; הכפתור "עוד משחקים" מוביל לרשימת המשחקים. אין מה להתקין. המשחק נפתח באנגלית, והכפתור בפינה מעביר לעברית.
 
 חיצים הולכים, רווח מסובב, Z צעד אחורה, H רמז, R מהתחלה, Esc לוח השנה.
 

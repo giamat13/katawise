@@ -57,7 +57,7 @@ function speak(l) {
   $('lang').textContent = t.other[1];
   $('lang').lang = t.other[0];
   $('games').innerHTML = GAMES.map(
-    g => `<li><a href="${g.id}/index.html" data-a="${g.id}"><img src="${g.id}/card.jpg" alt=""><h2>${g[lang].name}</h2><p>${g[lang].sub}</p></a></li>`,
+    g => `<li><a href="../${g.id}/index.html" data-a="${g.id}"><img src="../${g.id}/card.jpg" alt=""><h2>${g[lang].name}</h2><p>${g[lang].sub}</p></a></li>`,
   ).join('');
 }
 $('lang').addEventListener('click', () => {

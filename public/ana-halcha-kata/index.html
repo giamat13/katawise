@@ -723,7 +723,7 @@ button.quiet {
   <div id="titlebox">
     <h1 data-t="title">Katawise</h1>
     <p data-t="sub">A cat game in four dimensions</p>
-    <div class="row"><button id="go" class="main">Go find her</button><button id="today" data-t="today">Today’s puzzle</button><button id="toyear" data-t="calendar">Calendar</button><button id="games" data-t="games">All games</button></div>
+    <div class="row"><button id="go" class="main">Go find her</button><button id="today" data-t="today">Today’s puzzle</button><button id="toyear" data-t="calendar">Calendar</button><button id="games" data-t="games">More games</button></div>
     <p id="todayn"></p>
   </div>
 </section>
@@ -4229,7 +4229,7 @@ const TEXT = {
       title: 'Katawise',
       sub: 'A cat game in four dimensions',
       today: 'Today’s puzzle',
-      games: 'All games',
+      games: 'More games',
       won: 'The end of the month',
       badgeCat: 'Kata',
       badgeYarn: 'Yarn',
@@ -4430,7 +4430,7 @@ const TEXT = {
       title: 'אנה הלכה קטה?',
       sub: 'משחק חתולים בארבעה ממדים',
       today: 'החידה של היום',
-      games: 'כל המשחקים',
+      games: 'עוד משחקים',
       won: 'סוף החודש',
       badgeCat: 'קטה',
       badgeYarn: 'צמר',
@@ -6246,7 +6246,7 @@ class Game {
       this.snd.click();
       this.title();
     });
-    on('games', () => (location.href = '../index.html'));
+    on('games', () => (location.href = document.documentElement.dataset.games || '../games/index.html'));
     on('today', () => {
       this.snd.click();
       this.leave(() => this.open(todayLevel()));
