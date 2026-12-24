@@ -23,3 +23,4 @@ module.exports = game => {
   return { file, load, read, write };
 };
 module.exports.GAMES = GAMES;
+module.exports.MAIN = 'ana-halcha-kata'; // the game on the front page, at public/index.html

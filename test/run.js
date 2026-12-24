@@ -8,7 +8,7 @@ const fs = require('fs'),
 
 const root = path.join(__dirname, '..'),
   shots = path.join(root, 'shots');
-const { GAMES } = require('../tools/source');
+const { GAMES, MAIN } = require('../tools/source');
 
 // [game, name, file] for test/*.js (the list of games) and games/<game>/test/*.js. shots only runs when named.
 const testsIn = (game, dir) =>
@@ -41,7 +41,7 @@ async function open(browser, game, { width = 500, height = 400, touch = false } 
     errors = [];
   p.on('pageerror', e => errors.push(e.message));
   await p.route('**/fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: fontCss() }));
-  await p.goto(pathToFileURL(path.join(root, 'public', game, 'index.html')).href);
+  await p.goto(pathToFileURL(path.join(root, 'public', game === MAIN ? '' : game, 'index.html')).href);
   if (!game) return { p, errors, close: () => context.close() };
   await p.waitForFunction(() => typeof game !== 'undefined' && !!game);
   /* The clock is stepped by hand, so that a slow renderer still sees every moment. */

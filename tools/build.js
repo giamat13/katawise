@@ -1,5 +1,5 @@
-/* npm run build: every folder in games/ becomes public/<name>/index.html, one page with nothing to install.
-   The MAIN game is also public/index.html, and public/games/index.html is the list of them all. The code is laid out for reading, not minified. */
+/* npm run build: every folder in games/ becomes public/<name>/index.html, one page with nothing to install,
+   except the MAIN game, which is public/index.html. public/games/index.html is the list of them all. The code is laid out for reading, not minified. */
 const fs = require('fs'),
   path = require('path'),
   prettier = require('prettier'),
@@ -7,7 +7,6 @@ const fs = require('fs'),
 
 const root = path.join(__dirname, '..'),
   out = path.join(root, 'public');
-const MAIN = 'ana-halcha-kata';
 const ORDER = ['rules', 'levels', 'engine', 'world', 'figures', 'stage', 'sound', 'words', 'daily', 'game'];
 const analytics = fs.readFileSync(path.join(root, 'shared', 'analytics.html'), 'utf8').trimEnd();
 const write = (file, page) => {
@@ -27,10 +26,12 @@ const write = (file, page) => {
       .replace('<!--ANALYTICS-->', () => analytics)
       .replace('/*CSS*/', () => css)
       .replace('/*JS*/', () => js);
-    write(path.join(out, id, 'index.html'), page);
-    if (id === MAIN) write(path.join(out, 'index.html'), page.replace('<html ', '<html data-games="games/index.html" '));
+    const main = id === source.MAIN;
+    if (main) write(path.join(out, 'index.html'), page.replace('<html ', '<html data-games="games/index.html" '));
+    else write(path.join(out, id, 'index.html'), page);
+    fs.mkdirSync(path.join(out, id), { recursive: true });
     fs.copyFileSync(file('card.jpg'), path.join(out, id, 'card.jpg'));
-    games.push({ id, ...JSON.parse(read('game.json')) });
+    games.push({ id, url: main ? '../index.html' : `../${id}/index.html`, ...JSON.parse(read('game.json')) });
   }
   const hub = fs
     .readFileSync(path.join(root, 'shared', 'hub.html'), 'utf8')
