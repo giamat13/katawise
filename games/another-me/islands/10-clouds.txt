@@ -1,0 +1,16 @@
+@ clouds-01 | מחכים לענן | 1
+// wait for the cloud and ride it across to the gate your echo holds
+r S ~> ~ ~ . R E
+
+@ clouds-02 | הקדמת הענן | 1
+// the echo takes the ferry first, so that its plate is down when you get to your gate
+r . ~ ~ ~< S
+- - - - - R
+- - - - - E
+
+@ clouds-03 | קודם השער, אז ההפלגה | 1
+// the echo ferries to its plate, and only its ride ending there opens the gate that stands before your own ferry
+r ~ ~< S - - - - -
+- - - . - - - - -
+- - - R . ~> ~ ~ E
+

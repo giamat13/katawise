@@ -3,199 +3,238 @@
 - - - +E
 S . . +.
 
+@ heights-02 | למעלה ביחד, למטה לבד | 1
+// climbing up takes a friend, coming down on the far side needs none
+S +R E
+r +. -
+
 @ heights-03 | על גב ההד | 2
 // an echo can climb only on an earlier echo
 - - +r - - -
 S . . . R E
 
-@ a05 | קודם שומר אחר כך מדרגה | 1
+@ heights-04 | הסלע עוצר את הקרן | 1
+// high rock stops the beam, so up there and past it is the safe way
+- - .
+r +. .
+S . R=
+. *^ E
+
+@ heights-05 | טסים אל הצוק | 1
+// the pads take both walkers around to the plate and to the foot of the door
+. @2 . . +E -
+. # # # R @2
+. . # S - r
+- . . . - -
+
+@ heights-06 | קודם שוער, אחר כך מדרגה | 1
 // the echo holds the gate open on its way and only then comes to the foot of the door
-# S # . .
-# . . r #
-# # R . .
+- S - . .
+- . . r -
+- - R . .
 +E . . . .
 
-@ a07 | טסים אל הצוק | 1
-// the pads take both walkers around to the plate and to the foot of the door
-. @2 . . +E #
-. # # # R @2
-. . # S # r
-# . . . # #
+@ heights-07 | כניסה מהצד הנכון | 1
+// the arrow enters the upper room from one side only, so the gate comes before the climb
+- . . . -
+r . # v +E
+. R . . .
+S . - - .
 
-@ a10 | שלוש קומות של טובות | 2
-// the second echo holds the upper gate for you after climbing on the first
-. S . # #
-. # # # #
-. . # +E #
-# . +R . #
-# r + # -
+@ heights-08 | קודם צל, אחר כך כתף | 1
+// the echo takes the beam for you and then serves as the step
+E . - - S
+. . . +R .
+- - . r .
+- - - *^ -
 
-@ a11 | גשר בשמיים | 2
-// a bridge in the upper floor that each echo must hold for the one after it
-# +E # S r .
-# . . +R= . -
-# # # + . #
+@ heights-09 | חץ בדרך לפסגה | 1
+// the arrow lets you by only one way, so the echo must be on the right side of it before it becomes a step
+. . . < .
+. # # . .
+. . # S -
+- . r +R +E
 
-@ a13 | ירידה חד סטרית | 2
+@ heights-10 | גשר למעלה, גשר למטה | 1
+// a plate and a bridge plate on both floors, the echo serves them in turn
++E +B= +R S . b
+- . r # . -
+- . . . . -
+
+@ heights-11 | מטריה עם כתפיים | 2
+// an echo steps into the beam and becomes both a shield and a step
+. - E -
+. . R -
+- . . *<
+- - S +r
+
+@ heights-12 | בזמן שאני בקרן | 2
+// an echo stands in the beam, another climbs, and the top gate is held for you
+. + +R E - -
+- . S - . .
+*> . . r . -
+
+@ heights-13 | מדרגות לולייניות | 2
+// a winding staircase where the second echo climbs on the first and then holds the gate at the top
+- - - - . +E
+- - - . +. +.
+- - . +. +R -
+- . . . - -
+S +. r - - -
+
+@ heights-14 | ירידה חד סטרית | 2
 // an arrow leads down to the terrace and each climb back needs an echo
 S . . - -
-- # . # #
-# - . > +
-# . +R +r +
-# . +E . .
+- - . - -
+- - . > +
+- . +R +r +
+- . +E . .
 
-@ a14 | המסרק | 2
+@ heights-15 | גשר לגשר | 2
+// one upper bridge, held for each other in turn
+r - +E -
+. - R= .
+. . +. -
+- . . .
+- - . S
+
+@ heights-16 | גשר בשמיים | 2
+// a bridge in the upper floor that each echo must hold for the one after it
++E - S r .
+. . +R= . -
+- - + . -
+
+@ heights-17 | שלוש קומות של טובות | 2
+// the second echo holds the upper gate for you after climbing on the first
+. S . -
+. - - -
+. . - +E
+- . +R .
+- r + -
+
+@ heights-18 | כבד על המרפסת | 3
+// two echoes are enough weight, but the third is the ladder
+. . S . .
+. # # # +r2
+. . +R E -
+
+@ heights-19 | יוצאים מהצל למעלה | 2
+// the first echo makes shade and the second climbs out of it to open the gate
+E R - - +r
+*> . S R .
+- . . . .
+
+@ heights-20 | שניים באותה קרן | 2
+// both echoes stand in the same beam, one behind the other, and each is also a step
+. . S - -
+. r +R . -
+. *^ - E .
+
+@ heights-21 | צל לשניים, פסגה לשלישי | 3
+// two echoes make a shade and hold the gates so the third can climb
+*> . . R .
+S r # . -
+. Y . +y E
+- . - . .
+
+@ heights-22 | המפתח שנשאר למטה | 2
+// the gates stand in the middle and the walkers swap between two colours on the ground
+. +E . - -
+- - R - -
+. y Y . .
+. S . . r
+
+@ heights-23 | שבלול עם גג | 2
+// round the spiral and up: the last echo takes over the second plate
+- - . S . .
+- - - - . y
+- Y +. r . .
+- . - # . -
++E +R . . - -
+
+@ heights-24 | דיאטה למרפסת | 2
+// arrows send the echoes on one way trips until both weigh on the heavy plate
+. - - - - -
+S - . r2 - -
+v . . +R . E
+. . - - - -
+
+@ heights-25 | החץ מפריד בינינו | 2
+// the arrow splits the walkers and the last one needs both echoes to climb
++E - . < S
+. - . r -
+. . +R + -
+
+@ heights-26 | מחליפים גשרים | 2
+// two bridges on the high floor, the echoes swap who holds which
+r . . -
+. . S b
+- + +B= -
+- - R= +E
+
+@ heights-27 | גשר מתחת, שער מעל | 2
+// a bridge below and a gate above, held in turns
+- - - . - -
+S + +. Y= R -
+. r . # +E .
+- - . y - -
+
+@ heights-28 | המסרק | 2
 // three teeth: each gate up or down is opened by the walker who was a step before
 +E . - y .
 . # . S .
 . Y +R . .
-. # r . #
-. # # # #
+. - r . -
+. - - - -
 
-@ a15 | מדרגות נעות | 2
-// a winding staircase where the second echo climbs on the first and then holds the gate at the top
-- - - - . +E
-- - - . +. +.
-- - . +. +R #
-- . . . - -
-S +. r - - -
-
-@ a17 | תחנת מעבר | 2
-// the gate has to be open before the jump between the terraces
-r . S @1 . . R
-# . - # # # .
-. . # - # +E .
-y +Y @1 # # . #
-
-@ a18 | קרן בין שלושתנו | 2
-// both echoes stand in the same beam, one behind the other, and each is also a step
-- # - # # #
-# . . S # #
-# . r +R . #
-# . *^ # E .
-
-@ a19 | המטריה של ההד | 2
-// an echo steps into the beam and becomes both a shield and a step
-- . # E # #
-# . . R # #
-# # . . *< -
-# # # S +r -
-
-@ a20 | גשר לגשר | 2
-// one upper bridge, held for each other in turn
-r # +E #
-. # R= .
-. . +. #
-# . . .
-# # . S
-
-@ a21 | שני גשרים בקומה | 2
-// two bridges up high in two colours, and the echoes hand them over
-- # # .
-+ +B= R= +E
-r . # #
-. . b -
-# - . S
-
-@ a22 | שבלול עם גג | 2
-// round the spiral and up: the last echo takes over the second plate
-# # . S . .
-# # - # . y
-# Y +. r . .
-# . - # . -
-+E +R . . - #
-
-@ b01 | חץ בדרך לפסגה | 1
-// the arrow lets you by only one way, so the echo must be on the right side of it before it becomes a step
-. . . < .
-. # # . .
-. . # S #
-# . r +R +E
-
-@ b02 | שני צבעים על הגג | 1
-// one echo lifts you up and then holds two colours one after the other
-# . . . b
-r . # # S
-+ +B +R E #
-
-@ b03 | צל ואז כתף | 1
-// the echo takes the beam for you and then serves as the step
-E . # # S
-. . . +R .
-# # . r .
-# # # *^ #
-
-@ b04 | גשר על הצוק | 1
-// a plate and a bridge plate on both floors, the echo serves them in turn
-+E +B= +R S . b
-- . r # . #
-- . . . . #
-
-@ b06 | חץ לתוך המגדל | 1
-// the arrow enters the upper room from one side only, so the gate comes before the climb
-# . . . #
-r . # v +E
-. R . . .
-S . # # .
-
-@ c01 | שלושה על סולם | 3
-// each echo climbs on the one before and keeps a gate open for the next
-S . r #
-+r # +y #
-# # Y #
-# # R +E
-
-@ c02 | תור בפינה | 3
-// the corner tower is climbed again and again while the colours change hands
-. . y #
-+r # R +Y
-. S # +R
-# # # E
-
-@ c03 | שלושה במשקל | 3
+@ heights-29 | שלושה במשקל | 3
 // the heaviest plate waits up high until all three echoes have climbed
 . . . . .
 S . - +R +r2
-r - # E #
+r - - E -
 
-@ c04 | כבד על המרפסת | 3
-// two echoes are enough weight, but the third is the ladder
-. . S . .
-. # # # +r2
-. . +R E #
+@ heights-30 | בין הבהוב להבהוב | 2
+// the blinking beam is timed so that each echo can climb and then make shade
+- r +. . -
+*>011 . . . R
+- . S - +E
 
-@ heights-02 | עולים יחד, יורדים לבד | 1
-// climbing up takes a friend, coming down on the far side needs none
-S +R E
-r +. -
+@ heights-31 | תחנת מעבר בצוק | 2
+// the gate has to be open before the jump between the terraces
+r . S @1 . . R
+- . - - - - .
+. . - - - +E .
+y +Y @1 - - . -
 
-@ heights-04 | בצל של הסלע | 1
-// high rock stops the beam, so what lies behind it is safe
-- . . r .
-E R +. S *<
-
-@ c06 | בקרן ובמרום | 3
-// two echoes make a shade and hold the gates so the third can climb
-*> . . R .
-S r # . #
-. Y . +y E
-- . # . .
-
-@ c07 | גשרים מתחלפים | 3
+@ heights-32 | גשרים במשמרות | 3
 // the last echo gets two bridges from those before and climbs on the first again
-# # . +E
+- - . +E
 +r +Y= # R=
 S . +y Y=
 
-@ c08 | חצים ומדרגות | 3
-// arrows force each walker a different way up before the plates fill
-+ +y # . #
-S +> +r +Y R
-. y # # +E
+@ heights-33 | שלושה על סולם | 3
+// each echo climbs on the one before and keeps a gate open for the next
+S . r -
++r - +y -
+- - Y -
+- - R +E
 
-@ c09 | שניים על משקולת | 3
+@ heights-34 | תור בפינה | 3
+// the corner tower is climbed again and again while the colours change hands
+. . y -
++r # R +Y
+. S - +R
+- - - E
+
+@ heights-35 | כל אחד והחץ שלו | 3
+// arrows force each walker a different way up before the plates fill
++ +y - . -
+S +> +r +Y R
+. y - - +E
+
+@ heights-36 | משקל ואז כתף | 3
 // every echo stands twice: once for weight and once for the next one
-+y . r2 # #
-# S +R Y #
-# y # +E #
++y . r2 -
+- S +R Y
+- y - +E
 

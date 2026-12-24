@@ -5,16 +5,144 @@
 - . - . -
 - S . . -
 
-@ mirrors-02 | להקדים את האור | 1
-// one echo standing early on the beam's way protects both of your crossings, the one before the mirror and the one after it
-. . . S . -
-*> . . . \ -
-- - . - . E
-- - . . . -
-
 @ mirrors-03 | הדלת של האור | 1
 // opening your gate also opens the way of the beam to your crossing, so the echo presses late
 *> R \ - -
 - - . - -
 S . . R E
 r . . - -
+
+@ mirrors-04 | ? 4 | 2
+// a02: X1 | S1(1) X2m | S1(1) S2m(2)
+- # E . . - -
+. . . R . . #
+*> . / . . . *<
+# - . . . - .
+r # . S . . .
+
+@ mirrors-05 | ? 5 | 2
+// a14: - | Ga(1) X1m | Ga(1) S1m(2)
+S . # # # # #
+. . . . *v # #
+# . r # \ E -
+# # R . . . #
+
+@ mirrors-06 | ? 6 | 2
+// a15: S1m X1m | S1m S1m(1) Ga(1) X1m | S1m S1m(1) Ga(1) S1m(2)
+# # # # # # #
+# S . . # # #
+. . # r # # #
+# # . R E # #
+# *> . / - # #
+
+@ mirrors-07 | ? 7 | 2
+// a15: X1m | S1m(1) | S1m(1) Ga(2)
+# *> . \ r - -
+- . . . . . .
+- - # . . # .
+- - . S # . R
+- . . . - # E
+
+@ mirrors-08 | ? 8 | 2
+// a03: - | K1 X2m X1 | K1 S2m(2) S1(2) Ga(1)
+- - # *> \
+r . . . -
+# . *>110 . .
+. . # # .
+S # . E R
+
+@ mirrors-09 | ? 9 | 2
+// a03: K1m X1m | Ga(1) K1 X1 | Ga(1) K1 S1(2)
+*>110 E . . \
+. - R - .
+. . . - .
+S # . . .
+. r . . /
+
+@ mirrors-10 | ? 10 | 2
+// a04: X1m | S1m(1) Ba(1) X1 | S1m(1) Ba(1) S1m(2)
+# # *> . \ #
+- . B= . . #
+- . . # . E
+# b . S / #
+. . . . # #
+
+@ mirrors-11 | ? 11 | 2
+// a16: K1 X1 X2 | K1 S1(1) S2(1) K2 S1m(1) K1m | K1 S1(1) S2(1) K2 Ba(2) K3 S3
+*>1110 . . B B= E
+# *>10 S . . \
+- # . . . .
+# - # . *^011 b
+
+@ mirrors-13 | ? 13 | 2
+// a08: X1 | S1m(1) X2 | S1m(1) S2(2)
+# *> - . \ .
+# . . . . b
+S . *> B= . .
+. - # . # E
+
+@ mirrors-14 | ? 14 | 2
+// a07: S1m X1m | S1m S1m(1) Ga(1) X1 | S1m S1m(1) S1m(2)
+# *> R \ - #
+^ . . . . #
+. r ^ / . #
+. # . . . .
+. S - E # .
+
+@ mirrors-15 | ? 15 | 2
+// a07: S1m X1m | S1m Ga(1) X1 | S1m Ga(1) A S1m(2)
+. *> R \ # #
+. . R . - #
+. r v / # -
+. # . E # #
+S # # . # -
+
+@ mirrors-16 | ? 16 | 2
+// a24: K1 K2m X1m X2 | K1 K2m S1m(1) S2(1) Ga(1) X3 | K1 K2m S1m(1) S2(1) Ga(1) S3(2) K3
+# # . *v11100 S
+# # . . .
+# *>100 r / .
+*>011 . R . #
+# E # # #
+
+@ mirrors-17 | ? 17 | 3
+// a23: - | Ba(1) X1m | Ba(1) S1m(2) X2 | Ba(1) S1m(2) S2(3)
+# # . . # #
+# # # E *v -
+# # *> . - #
+# # # . / #
+# S r R= - -
+
+@ mirrors-18 | ? 18 | 3
+// a23: X1 | S1(1) Ba(1) X2m | S1(1) Ba(1) S2m(2) X2m | S1(1) Ba(1) S2m(2) S2m(3)
+# *> \ - . .
+# *v E . . .
+S - \ . # #
+. . . R= # #
+. r . . . #
+
+@ mirrors-19 | ? 19 | 3
+// a12: S1m X1m | S1m Ga(1) X1m X2 | S1m Ga(1) S1m(2) S2(2) X1m | S1m Ga(1) S1m(2) S2(2) S1m(3)
+- *> \ . # #
+# # . E # #
+*> . B # # #
+# . . # # #
+# . b # # -
+# . S # - -
+
+@ mirrors-20 | ? 20 | 3
+// a12: S1m | S1m Ga(1) X1m | S1m Ga(1) S1m(2) X1m | S1m Ga(1) S1m(2) S1m(3)
+*> - \ E # #
+# # . . # #
+# . B # # -
+# . . . # #
+# . # S # -
+# . b - - #
+
+@ mirrors-02 | להקדים את האור | 1
+// you cross the beam twice after the mirror, so the echo stands early, before the corner, and protects both crossings at once
+*> . . . \ -
+- . - - . -
+- . - @1 . E
+- . - - - -
+- S . . . @1

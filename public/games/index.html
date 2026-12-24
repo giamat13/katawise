@@ -33,6 +33,11 @@ h2 { font: 700 34px/1.2 'Handjet', 'Secular One', Arial, sans-serif; padding: 12
 a p { padding: 0 12px 16px; }
 button { position: absolute; top: 14px; inset-inline-end: 16px; font: inherit; padding: 6px 14px; border: 0; border-radius: 10px; background: #fbfdfc; color: #07222b; cursor: pointer; }
 a:focus-visible, button:focus-visible { outline: 3px solid #ffbe4d; outline-offset: 3px; }
+#more h2 { padding: 48px 0 0; }
+#more ul { margin-top: 16px; gap: 16px; }
+#more li { width: 220px; }
+#more img { aspect-ratio: 8 / 5; }
+#more span { display: block; padding: 8px; }
 </style>
 </head>
 <body>
@@ -40,11 +45,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid #ffbe4d; outline-offs
 <h1>Katawise</h1>
 <p id="sub"></p>
 <ul id="games"></ul>
+<section id="more" hidden><h2 id="moretitle"></h2><ul id="morelist"></ul></section>
 <script>
 const GAMES = [{"id":"another-me","url":"../another-me/index.html","en":{"name":"Another Me","sub":"Time-loop puzzles with a team of yourself, in Hebrew"},"he":{"name":"עוד אני","sub":"חידות בלולאות זמן, בצוות עם עצמכם"}},{"id":"katawise","url":"../index.html","en":{"name":"Katawise","sub":"A cat game in four dimensions"},"he":{"name":"Katawise","sub":"משחק חתולים בארבעה ממדים"}}];
 const WORDS = {
-  en: { dir: 'ltr', sub: 'Puzzle games with one more direction', other: ['he', 'עברית'] },
-  he: { dir: 'rtl', sub: 'משחקי חידות עם עוד כיוון אחד', other: ['en', 'English'] },
+  en: { dir: 'ltr', sub: 'Puzzle games with one more direction', more: 'More games you’ll love', other: ['he', 'עברית'] },
+  he: { dir: 'rtl', sub: 'משחקי חידות עם עוד כיוון אחד', more: 'עוד משחקים שתאהב', other: ['en', 'English'] },
 };
 const $ = id => document.getElementById(id);
 const stored = key => {
@@ -65,6 +71,7 @@ function speak(l) {
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
   $('sub').textContent = t.sub;
+  $('moretitle').textContent = t.more;
   $('lang').textContent = t.other[1];
   $('lang').lang = t.other[0];
   $('games').innerHTML = GAMES.map(
@@ -78,6 +85,20 @@ $('lang').addEventListener('click', () => {
   } catch (e) {}
 });
 speak(lang);
+/* games by the same maker that giamat13.com picks as closest to these; the section stays hidden when it cannot be reached */
+fetch('https://giamat13.com/api/more?project=katawise')
+  .then(r => (r.ok ? r.json() : []))
+  .then(list => {
+    const shown = list.filter(g => g.image && g.name !== 'giamat13.github.io').slice(0, 6);
+    for (const g of shown) {
+      const card = Object.assign(document.createElement('a'), { href: g.url, target: '_blank', rel: 'noopener' });
+      card.append(Object.assign(document.createElement('img'), { src: g.image, alt: '', loading: 'lazy' }));
+      card.append(Object.assign(document.createElement('span'), { textContent: g.title, dir: 'auto' }));
+      $('morelist').appendChild(document.createElement('li')).append(card);
+    }
+    $('more').hidden = !shown.length;
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>

@@ -22,7 +22,7 @@ function readIslands(file) {
   return fs
     .readFileSync(file, 'utf8')
     .replace(/\r/g, '')
-    .split(/^@/m)
+    .split(/^@ /m)
     .slice(1)
     .map(block => {
       const [head, ...lines] = block.trim().split('\n');

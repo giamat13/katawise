@@ -17,7 +17,7 @@ Ana and kata are the real names of the two directions along a fourth axis, the w
 
 ## Play
 
-Open `public/index.html` in a browser with WebGL 2 to play the main game; "More games" leads to the list. Each game is one file, and there is nothing to install. The game is in English, and the button in the corner switches it to Hebrew.
+Open `public/index.html` in a browser with WebGL 2 to play the main game; "More games" leads to the list, which also recommends more games by the same maker (picked by `giamat13.com/api/more`). Each game is one file, and there is nothing to install. The game is in English, and the button in the corner switches it to Hebrew.
 
 | | Keyboard and mouse | Touch |
 |---|---|---|

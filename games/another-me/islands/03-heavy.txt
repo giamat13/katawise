@@ -1,0 +1,240 @@
+@ heavy-01 | ביחד זה נפתח | 2
+// Two echoes stand together on one heavy plate and then on another, while you pass its gate and its bridge.
+r2 . S . b2
+- - R - -
+- - B= - -
+- - E - -
+
+@ heavy-02 | על הדרך | 2
+// Echo 2 holds your first gate in passing, on its way to be the second weight.
+b . r2 # #
+. S B # E
+- - . . R=
+
+@ heavy-03 | לרוץ חזרה | 2
+// Echo 2 weighs the heavy plate for a moment and runs back to hold your bridge.
+b . R B= .
+S r2 . # .
+# # # . E
+
+@ heavy-04 | רגע, כבר חוזר | 2
+// Echo 2 leaves the heavy plate to open your bridge and comes back for the gate.
+# # # # # #
+# . r2 . B= #
+# S b # R E
+
+@ heavy-05 | הלוך ושוב והלוך | 2
+// Both echoes go from one heavy plate to a second one and back to the first.
+# g2 # R E .
+. S R G # #
+# r2 . # # #
+
+@ heavy-06 | סיבוב עבודה | 2
+// Echo 1 does three jobs on one tour: lets the others in, is the second weight and ends on the last plate.
+# E # . b g
+# G R r2 B S
+# # # # # #
+# # # # # #
+- - # # # #
+
+@ heavy-07 | שני תורנים | 2
+// The blue gate opens for you twice, by one echo and then by the other, each on its way to the heavy plate.
+# . . . .
+# . # S -
+. b r2 B -
+# - . # E
+. . . B R
+
+@ heavy-08 | נדנדה כבדה | 2
+// Both echoes swing twice between two heavy plates and you pass a gate at every stop.
+b2 . r2 . #
+. . R S -
+B # # . #
+R B . - -
+- E # # -
+
+@ heavy-09 | עכשיו תורך להחזיק | 2
+// Echo 1 lets echo 2 in, and after the heavy bridge echo 2 does the same for you.
+b . . # # #
+. # S # # E
+r2 . B R= B .
+
+@ heavy-10 | יוצאים וחוזרים | 2
+// Echo 1 goes back and forth so that echo 2 can go out, open your gate and return to the heavy plate.
+R . . #
+E # G .
+# . b S
+g B r2 #
+# # g #
+
+@ heavy-11 | עוד צעד אחד | 2
+// Both echoes dance on two plates, and at the end echo 2 leaves for the blue plate while echo 1 holds its gate.
+S g # # #
+. r2 # # #
+# G R B #
+# b # E .
+# # # . #
+
+@ heavy-12 | עוד פעם, בשבילך | 2
+// Echo 1 steps back from the heavy plate so that echo 2 can get through, and both return to their work.
+# b # # #
+g r2 # # .
+S G R B .
+# b # # E
+# # # # #
+
+@ heavy-13 | פתיחה משותפת | 2
+// Both echoes start on the heavy plate for your green gate and then split the work.
+# g2 S # . E
+r . G # # R
+# b B . r .
+
+@ heavy-14 | שולחים שליח | 2
+// Echo 1 returns to the heavy plate and then sends echo 2 ahead through the blue gate, which serves you twice.
+# g2 S # E .
+r . G # # .
+# b . B r R
+
+@ heavy-15 | מי שמקדים | 2
+// Echo 2 is early, opens your green gate meanwhile and returns to the heavy plate.
+# # # # -
+# b R B E
+# G # # .
+b . . S #
+g r2 . # #
+
+@ heavy-16 | רגל בדלת | 2
+// Echo 1 sends echo 2 through the gates, and whoever stands in a door keeps it open for you.
+. . b . .
+. # # B r2
+g . . G R
+# S # # E
+# . # # #
+
+@ heavy-17 | שוער ושני סבלים | 3
+// Echo 1 holds the blue gate and the other two go through it to be the weight for your gate.
+b . . B r2 #
+S # . # # E
+. . . R . .
+
+@ heavy-18 | מעבר לשער הכבד | 3
+// Two echoes are the weight and the third goes through their gate to the green plate that opens yours.
+r2 . . S . . .
+- - - R - - -
+# # - g - - -
+# - - G - - -
+- - - E - - -
+
+@ heavy-19 | שלושה, ואחד חוזר | 3
+// Three echoes make a weight of three, and the last to arrive steps back to open your second gate.
+# # # # #
+. . . R B
+S b r3 - E
+
+@ heavy-20 | אותו צבע, שני משקלים | 3
+// Your gate needs a heavy plate and a light one at once: two echoes on the heavy, the third goes through blue to the light.
+# # # . . . R #
+# r2 . b S # . #
+r B # . # E . #
+
+@ heavy-21 | חסר עוד אחד | 3
+// The blue gate wants a light plate and a heavy one together: one echo for the light, two for the heavy.
+b2 . . b .
+# # # . r
+E B R . S
+
+@ heavy-22 | ההשלמה של הראשון | 3
+// Echo 1 lets the two through and then returns to the light blue plate to complete their weight.
+. . S . #
+# b # . #
+# r # . B
+b2 R # # E
+
+@ heavy-23 | מחכים לאיטי | 3
+// You cross the heavy bridge only when the slowest of three is there, and it then goes back for your gate.
+b S . # # # E
+. # . . # R= B
+. r3 # . . . #
+
+@ heavy-24 | יוצאים מהמשמרת | 3
+// Two echoes open the heavy gate for the third, and then echo 2 leaves its post to join it at the blue plate.
+# # . # .
+# . . R b
+S r2 # - B
+b - - # E
+
+@ heavy-25 | משלים את החבורה | 3
+// Echo 1 holds blue for the others and then crosses to the light red plate that completes their heavy one.
+E R . .
+# b B r2
+# . # .
+r S # .
+
+@ heavy-26 | עוברים תחנה | 3
+// Echoes 2 and 3 first serve the red plates and then move together to the yellow heavy plate.
+. . r r2
+S y2 # #
+# R Y E
+
+@ heavy-27 | שלושתם בכל מקום | 3
+// All three crowd on the plate of three, and before and after it they spread out over the green plates.
+- g S G .
+r3 g # - R
+# # . E G
+
+@ heavy-28 | הולך ושב | 3
+// Echo 1 holds green while the others come to the plate of three, and later echo 3 goes back to hold green for you.
+- - - # #
+# - g . .
+# # r3 G .
+E G R # S
+
+@ heavy-29 | גם היחיד שוקל | 3
+// Two echoes move between two heavy plates while the third slips through to the light blue one.
+# . R r2 S
+# b # . b2
+# # . # B
+# E . . R
+
+@ heavy-30 | גשר הלוך, גשר חזור | 3
+// Echo 1 holds the blue bridge while all gather on the plate of three, then echo 3 returns to hold blue for you.
+S B= . r3 R= B #
+. . b # # E #
+# # . . . # #
+
+@ heavy-31 | המטוטלת | 3
+// Two echoes swing between heavy plates, the third goes to a second blue plate, and only all three open blue.
+# . R . b
+. b2 S # B
+r2 # # E R
+
+@ heavy-32 | מחליפים זוגות | 3
+// A pair holds green for the third, all three weigh the red, and then another pair goes back to green.
+- . . # #
+# . g g .
+. # r3 G S
+E G R # .
+
+@ heavy-33 | איחור אופנתי | 3
+// Echo 3 crosses the bridge of the first two, presses another blue plate and only then joins them as the third weight.
+. S B= # # E .
+. # . . . # .
+b r3 # # . B R=
+
+@ heavy-34 | הקצב של הראשון | 3
+// Echo 1 paces between two plates, echo 2 uses that on its way, and so the third gets through to the last one.
+b2 r # E .
+S R . B -
+# g . G b
+
+@ heavy-35 | מרוץ שליחים | 3
+// A relay: echo 1 opens for echo 2, echo 2 for echo 3, and the old posts are manned again for you.
+r b2 # E B
+S R # # b
+# g . G .
+
+@ heavy-36 | כל אחד למקומו | 3
+// The last gate wants several plates at once, and each echo reaches its own only after serving the others.
+S R . g #
+r g # # E
+b2 B . g G

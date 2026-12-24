@@ -1,0 +1,19 @@
+@ pads-01 | קופצים ביחד | 1
+// your echo jumps to the other islet and holds the plate there, then you jump after it
+S . @1 - - -
+- - - - - -
+- - - @1 r .
+- - - - . R
+- - - - - E
+
+@ pads-02 | שלט רחוק | 1
+// the echo jumps to a plate on the other islet and opens the gate at home
+ @1 . r - - - -
+- - - - - - -
+- - @1 . S . R E
+
+@ pads-03 | כלוא באי | 1
+// you are thrown behind a gate, and somebody at home must let you out
+r . S @1
+- - - -
+ @1 R . E

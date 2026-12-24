@@ -1,0 +1,19 @@
+@ levers-01 | מושכים בדרך | 1
+// the echo pulls the lever on a short detour and goes on to stand on its own plate
+- - S . . R B E
+r! . . . b - - -
+
+@ levers-02 | לא לפני שעברתי | 1
+// the lever also lets a beam through, so the echo pulls it only after you have passed that spot
+- - *v - - - - -
+- - R - - - - -
+S . . . R . B E
+. . . - - - - -
+r! . b - - - - -
+
+@ levers-03 | ידית לכל אחד | 1
+// the echo pulls one lever and goes on to its plate, and you pull the other one yourself
+r! . . S . R b!
+y - - B - - -
+- - - Y - - -
+- - - E - - -
