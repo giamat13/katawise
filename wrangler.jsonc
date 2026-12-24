@@ -1,6 +1,6 @@
 {
   "name": "katawise",
   "compatibility_date": "2026-12-23",
-  "assets": { "directory": "." },
+  "assets": { "directory": "./public" },
   "routes": [{ "pattern": "katawise.giamat13.com", "custom_domain": true }]
 }

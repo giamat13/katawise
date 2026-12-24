@@ -1,6 +1,6 @@
 # Katawise
 
-A puzzle game in four real dimensions.
+Puzzle games with one more direction. Each game lives in its own folder in `games/`. For now there is one, a puzzle game in four real dimensions.
 
 ![The title screen: a cat on a snowy island, under big letters that spell KATA](docs/title.jpg)
 
@@ -14,7 +14,7 @@ Ana and kata are the real names of the two directions along a fourth axis, the w
 
 ## Play
 
-Open `index.html` in a browser with WebGL 2. It is one file, and there is nothing to install. The game is in English, and the button in the corner switches it to Hebrew.
+Open `public/index.html` in a browser with WebGL 2 and pick a game. Each game is one file, and there is nothing to install. The game is in English, and the button in the corner switches it to Hebrew.
 
 | | Keyboard and mouse | Touch |
 |---|---|---|
@@ -39,26 +39,26 @@ The music is made while you play. The four seasons play the same chords on diffe
 
 | File | What is in it |
 |---|---|
-| `src/rules.js` | The rules, and the solver that hints and tests use |
-| `src/levels.js` | The months: four maps each, one for every season |
-| `src/daily.js` | The daily puzzles |
-| `src/words.js` | Every word in the game, in English and in Hebrew |
-| `src/engine.js` | WebGL 2, shaders, and the cut through the fourth dimension |
-| `src/world.js`, `src/figures.js`, `src/stage.js` | Turning a map into blocks, the kid and the cat, camera and light |
-| `src/sound.js` | Music and sounds, all synthesized |
-| `src/game.js` | Input, animation, hints, menus, saving |
+| `shared/rules.js` | The rules, and the solver that hints and tests use |
+| `games/ana-halcha-kata/levels.js` | The months: four maps each, one for every season |
+| `games/ana-halcha-kata/daily.js` | The daily puzzles |
+| `games/ana-halcha-kata/words.js` | Every word in the game, in English and in Hebrew |
+| `shared/engine.js` | WebGL 2, shaders, and the cut through the fourth dimension |
+| `shared/world.js`, `shared/figures.js`, `shared/stage.js` | Turning a map into blocks, the kid and the cat, camera and light |
+| `shared/sound.js` | Music and sounds, all synthesized |
+| `games/ana-halcha-kata/game.js` | Input, animation, hints, menus, saving |
 
 ## Change it
 
 ```
 npm install
-npm run build     joins src/ into index.html
+npm run build     builds public/ from games/ and shared/
 npm test          plays the game in Chrome: every month, a sample of the days, both languages
 npm run months    after changing a map: solves every month and writes down the shortest answers
 npm run days      puts the puzzles from tools/mine/ into the game
 ```
 
-A map is text. A digit is a height, `#` is a wall, `~` is water, `o` is a crate, `H` is where you start and `K` is Kata. The rest is explained at the top of `src/levels.js`.
+A map is text. A digit is a height, `#` is a wall, `~` is water, `o` is a crate, `H` is where you start and `K` is Kata. The rest is explained at the top of `games/ana-halcha-kata/levels.js`.
 
 <div dir="rtl">
 
@@ -66,7 +66,7 @@ A map is text. A digit is a height, `#` is a wall, `~` is water, `o` is a crate,
 
 משחק חידות בארבעה ממדים. החתולה קטה נעלמת מבתים נעולים, כי היא מכירה עוד כיוון אחד. במשחק הכיוון הזה הוא עונות השנה: מסובבים את העולם, וארבע העונות נפרשות זו ליד זו. קיר שסגור בסתיו אפשר לעקוף דרך החורף.
 
-כדי לשחק, פותחים את `index.html` בדפדפן. אין מה להתקין. המשחק נפתח באנגלית, והכפתור בפינה מעביר לעברית.
+כדי לשחק, פותחים את `public/index.html` בדפדפן ובוחרים משחק. אין מה להתקין. המשחק נפתח באנגלית, והכפתור בפינה מעביר לעברית.
 
 חיצים הולכים, רווח מסובב, Z צעד אחורה, H רמז, R מהתחלה, Esc לוח השנה.
 

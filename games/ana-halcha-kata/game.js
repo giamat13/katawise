@@ -24,6 +24,7 @@ const Save = {
     try {
       const t = JSON.parse(localStorage.getItem(this.key));
       if (t && t.done) Object.assign(this.d, t);
+      this.d.lang = localStorage.getItem('katawise-lang') || this.d.lang;
     } catch (e) {}
   },
   put() {
@@ -122,6 +123,9 @@ class Game {
     speak(lang);
     Save.d.lang = LANG;
     Save.put();
+    try {
+      localStorage.setItem('katawise-lang', LANG);
+    } catch (e) {}
     this.labels();
     this.say('');
     this.caps = [];
@@ -1121,6 +1125,7 @@ class Game {
       this.snd.click();
       this.title();
     });
+    on('games', () => (location.href = '../index.html'));
     on('today', () => {
       this.snd.click();
       this.leave(() => this.open(todayLevel()));

@@ -1,4 +1,4 @@
-/* npm test               every test, in the Chrome that is installed on this computer
+/* npm test               every test of every game, and of the list of games, in the Chrome that is installed on this computer
    npm test -- months     only the ones that are named
    npm test -- shots he   pictures of the main screens, in Hebrew, into shots/ */
 const fs = require('fs'),
@@ -8,7 +8,15 @@ const fs = require('fs'),
 
 const root = path.join(__dirname, '..'),
   shots = path.join(root, 'shots');
-const ALL = ['words', 'teach', 'months', 'days', 'controls', 'slow', 'lost', 'sound'];
+const { GAMES } = require('../tools/source');
+
+// [game, name, file] for test/*.js (the list of games) and games/<game>/test/*.js. shots only runs when named.
+const testsIn = (game, dir) =>
+  fs
+    .readdirSync(dir)
+    .filter(f => f.endsWith('.js') && f !== 'run.js')
+    .map(f => [game, f.slice(0, -3), path.join(dir, f)]);
+const ALL = [...testsIn('', __dirname), ...GAMES.flatMap(id => testsIn(id, path.join(root, 'games', id, 'test')))];
 
 /* The two typefaces, from node_modules, so that the tests also work without a network. */
 const FONTS = [
@@ -27,13 +35,14 @@ const fontCss = () =>
     ),
   ).join('');
 
-async function open(browser, { width = 500, height = 400, touch = false } = {}) {
+async function open(browser, game, { width = 500, height = 400, touch = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, locale: 'he-IL' });
   const p = await context.newPage(),
     errors = [];
   p.on('pageerror', e => errors.push(e.message));
   await p.route('**/fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: fontCss() }));
-  await p.goto(pathToFileURL(path.join(root, 'index.html')).href);
+  await p.goto(pathToFileURL(path.join(root, 'public', game, 'index.html')).href);
+  if (!game) return { p, errors, close: () => context.close() };
   await p.waitForFunction(() => typeof game !== 'undefined' && !!game);
   /* The clock is stepped by hand, so that a slow renderer still sees every moment. */
   await p.evaluate(() => {
@@ -60,26 +69,26 @@ async function open(browser, { width = 500, height = 400, touch = false } = {}) 
 
 (async () => {
   const args = process.argv.slice(2),
-    names = args.filter(a => fs.existsSync(path.join(__dirname, a + '.js'))),
+    names = args.filter(a => ALL.some(t => t[1] === a)),
     rest = args.filter(a => !names.includes(a));
   const browser = await chromium.launch({
     ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }),
     args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'],
   });
   let failed = 0;
-  for (const name of names.length ? names : ALL) {
+  for (const [game, name, file] of ALL.filter(t => (names.length ? names.includes(t[1]) : t[1] !== 'shots'))) {
     const check = (what, ok, detail = '') => {
       if (!ok) failed++;
       console.log(`  ${ok ? 'ok  ' : 'FAIL'}  ${what}${detail !== '' ? '  (' + detail + ')' : ''}`);
     };
-    console.log(name);
+    console.log(game ? game + ': ' + name : name);
     const pages = [];
     try {
-      await require(path.join(__dirname, name + '.js'))({
+      await require(file)({
         check,
         args: rest,
         open: async o => {
-          const page = await open(browser, o);
+          const page = await open(browser, game, o);
           pages.push(page);
           return page;
         },

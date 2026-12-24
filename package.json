@@ -6,8 +6,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "test": "node test/run.js",
-    "months": "node tools/months.js",
-    "days": "node tools/days.js"
+    "months": "node games/ana-halcha-kata/tools/months.js",
+    "days": "node games/ana-halcha-kata/tools/days.js"
   },
   "devDependencies": {
     "@fontsource/frank-ruhl-libre": "^5.3.1",

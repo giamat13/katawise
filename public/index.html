@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QXEL3TWSQF"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QXEL3TWSQF');
+// every click, named by the control; capture phase so a handler cannot swallow it
+addEventListener('click', e => {
+  const el = e.target.closest('button,[data-a]');
+  if (el) gtag('event', 'ui_click', { button: el.id || el.dataset.a, label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 60) });
+}, true);
+</script>
+
+<meta charset="utf-8">
+<title>Katawise</title>
+<meta name="description" content="Katawise: puzzle games with one more direction. משחקי חידות עם עוד כיוון אחד.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Handjet:wght@500;700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: #0f4a57; color: #fbfdfc; font: 500 18px/1.4 'Frank Ruhl Libre', 'David Libre', David, serif; text-align: center; padding: 72px 16px 32px; }
+h1 { font: 700 clamp(56px, 16vw, 112px)/1 'Handjet', 'Secular One', Arial, sans-serif; }
+ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 32px; }
+li { width: min(360px, 100%); }
+a { display: block; background: #fbfdfc; color: #07222b; border-radius: 16px; overflow: hidden; text-decoration: none; box-shadow: 0 6px 0 #07222b; }
+a:hover { transform: translateY(-2px); }
+img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+h2 { font: 700 34px/1.2 'Handjet', 'Secular One', Arial, sans-serif; padding: 12px 12px 0; }
+a p { padding: 0 12px 16px; }
+button { position: absolute; top: 14px; inset-inline-end: 16px; font: inherit; padding: 6px 14px; border: 0; border-radius: 10px; background: #fbfdfc; color: #07222b; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 3px solid #ffbe4d; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<button id="lang"></button>
+<h1>Katawise</h1>
+<p id="sub"></p>
+<ul id="games"></ul>
+<script>
+const GAMES = [{"id":"ana-halcha-kata","en":{"name":"Katawise","sub":"A cat game in four dimensions"},"he":{"name":"אנה הלכה קטה?","sub":"משחק חתולים בארבעה ממדים"}}];
+const WORDS = {
+  en: { dir: 'ltr', sub: 'Puzzle games with one more direction', other: ['he', 'עברית'] },
+  he: { dir: 'rtl', sub: 'משחקי חידות עם עוד כיוון אחד', other: ['en', 'English'] },
+};
+const $ = id => document.getElementById(id);
+const stored = key => {
+  try {
+    return localStorage.getItem(key);
+  } catch (e) {}
+};
+/* people who chose a language before there was a list have it only in a game's save */
+const saved = id => {
+  try {
+    return JSON.parse(stored(id)).lang;
+  } catch (e) {}
+};
+let lang = stored('katawise-lang') || GAMES.map(g => saved(g.id)).find(Boolean);
+function speak(l) {
+  lang = WORDS[l] ? l : 'en';
+  const t = WORDS[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  $('sub').textContent = t.sub;
+  $('lang').textContent = t.other[1];
+  $('lang').lang = t.other[0];
+  $('games').innerHTML = GAMES.map(
+    g => `<li><a href="${g.id}/index.html" data-a="${g.id}"><img src="${g.id}/card.jpg" alt=""><h2>${g[lang].name}</h2><p>${g[lang].sub}</p></a></li>`,
+  ).join('');
+}
+$('lang').addEventListener('click', () => {
+  speak(WORDS[lang].other[0]);
+  try {
+    localStorage.setItem('katawise-lang', lang);
+  } catch (e) {}
+});
+speak(lang);
+</script>
+</body>
+</html>

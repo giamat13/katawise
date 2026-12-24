@@ -723,7 +723,7 @@ button.quiet {
   <div id="titlebox">
     <h1 data-t="title">Katawise</h1>
     <p data-t="sub">A cat game in four dimensions</p>
-    <div class="row"><button id="go" class="main">Go find her</button><button id="today" data-t="today">Today’s puzzle</button><button id="toyear" data-t="calendar">Calendar</button></div>
+    <div class="row"><button id="go" class="main">Go find her</button><button id="today" data-t="today">Today’s puzzle</button><button id="toyear" data-t="calendar">Calendar</button><button id="games" data-t="games">All games</button></div>
     <p id="todayn"></p>
   </div>
 </section>
@@ -4229,6 +4229,7 @@ const TEXT = {
       title: 'Katawise',
       sub: 'A cat game in four dimensions',
       today: 'Today’s puzzle',
+      games: 'All games',
       won: 'The end of the month',
       badgeCat: 'Kata',
       badgeYarn: 'Yarn',
@@ -4429,6 +4430,7 @@ const TEXT = {
       title: 'אנה הלכה קטה?',
       sub: 'משחק חתולים בארבעה ממדים',
       today: 'החידה של היום',
+      games: 'כל המשחקים',
       won: 'סוף החודש',
       badgeCat: 'קטה',
       badgeYarn: 'צמר',
@@ -5143,6 +5145,7 @@ const Save = {
     try {
       const t = JSON.parse(localStorage.getItem(this.key));
       if (t && t.done) Object.assign(this.d, t);
+      this.d.lang = localStorage.getItem('katawise-lang') || this.d.lang;
     } catch (e) {}
   },
   put() {
@@ -5241,6 +5244,9 @@ class Game {
     speak(lang);
     Save.d.lang = LANG;
     Save.put();
+    try {
+      localStorage.setItem('katawise-lang', LANG);
+    } catch (e) {}
     this.labels();
     this.say('');
     this.caps = [];
@@ -6240,6 +6246,7 @@ class Game {
       this.snd.click();
       this.title();
     });
+    on('games', () => (location.href = '../index.html'));
     on('today', () => {
       this.snd.click();
       this.leave(() => this.open(todayLevel()));
